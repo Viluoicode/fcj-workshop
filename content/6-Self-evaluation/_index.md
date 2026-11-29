@@ -1,36 +1,37 @@
 ---
 title: "Self-Assessment"
-date: 2024-01-01
+date: 2026-11-27
 weight: 6
 chapter: false
 pre: " <b> 6. </b> "
 ---
 
+I did my internship in the First Cloud AI Journey program at **Amazon Web Services Vietnam Co., Ltd.** from **3 July 2026** to **30 December 2026**.
 
-During my internship at **[Company/Organization Name]** from **[start date]** to **[end date]**, I had the opportunity to learn, practice, and apply the knowledge acquired in school to a real-world working environment.  
-I participated in **[briefly describe the main project or task]**, through which I improved my skills in **[list skills: programming, analysis, reporting, communication, etc.]**.  
+In the first phase (Weeks 1–12) I studied the core AWS services through labs and events. In the second phase (Weeks 13–24) I built two projects: **Job Market AWS Pipeline** (a job-posting data pipeline with Glue, Step Functions and Iceberg, written in Terraform) and **OnTime Radar** (a serverless delivery SLA service, written with SAM).
 
-In terms of work ethic, I always strived to complete tasks well, complied with workplace regulations, and actively engaged with colleagues to improve work efficiency.
+Where I improved most is learning on my own and working through documentation. Most AWS documentation is in English, so I used AI to translate and explain the harder parts, and that helped me understand them better. I also got better at planning my work for the day.
 
-To objectively reflect on my internship period, I would like to evaluate myself based on the following criteria:
+What I am not happy with is that when I got stuck, I mostly asked AI or friends in my group and held back from asking the helpers. I do not think that is good, and it comes from not being confident enough yet.
 
-| No. | Criteria                            | Description                                                                                      | Good | Fair | Average |
-| --- | ----------------------------------- | ------------------------------------------------------------------------------------------------ | ---- | ---- | ------- |
-| 1   | **Professional knowledge & skills** | Understanding of the field, applying knowledge in practice, proficiency with tools, work quality | ✅    | ☐    | ☐       |
-| 2   | **Ability to learn**                | Ability to absorb new knowledge and learn quickly                                                | ☐    | ✅    | ☐       |
-| 3   | **Proactiveness**                   | Taking initiative, seeking out tasks without waiting for instructions                            | ✅    | ☐    | ☐       |
-| 4   | **Sense of responsibility**         | Completing tasks on time and ensuring quality                                                    | ✅    | ☐    | ☐       |
-| 5   | **Discipline**                      | Adhering to schedules, rules, and work processes                                                 | ☐    | ☐    | ✅       |
-| 6   | **Progressive mindset**             | Willingness to receive feedback and improve oneself                                              | ☐    | ✅    | ☐       |
-| 7   | **Communication**                   | Presenting ideas and reporting work clearly                                                      | ☐    | ✅    | ☐       |
-| 8   | **Teamwork**                        | Working effectively with colleagues and participating in teams                                   | ✅    | ☐    | ☐       |
-| 9   | **Professional conduct**            | Respecting colleagues, partners, and the work environment                                        | ✅    | ☐    | ☐       |
-| 10  | **Problem-solving skills**          | Identifying problems, proposing solutions, and showing creativity                                | ☐    | ✅    | ☐       |
-| 11  | **Contribution to project/team**    | Work effectiveness, innovative ideas, recognition from the team                                  | ✅    | ☐    | ☐       |
-| 12  | **Overall**                         | General evaluation of the entire internship period                                               | ✅    | ☐    | ☐       |
+| No. | Criteria | Description | Good | Fair | Average |
+|---|---|---|---|---|---|
+| 1 | **Professional knowledge & skills** | Understanding AWS services and applying them in a real project | ☐ | ✅ | ☐ |
+| 2 | **Ability to learn** | Picking up new knowledge | ✅ | ☐ | ☐ |
+| 3 | **Proactiveness** | Finding work without waiting to be told | ✅ | ☐ | ☐ |
+| 4 | **Sense of responsibility** | Finishing on time with good quality | ✅ | ☐ | ☐ |
+| 5 | **Discipline** | Schedules, rules, processes | ✅ | ☐ | ☐ |
+| 6 | **Progressive mindset** | Taking feedback and acting on it | ☐ | ✅ | ☐ |
+| 7 | **Communication** | Presenting and reporting clearly | ☐ | ✅ | ☐ |
+| 8 | **Teamwork** | Working with others | ✅ | ☐ | ☐ |
+| 9 | **Professional conduct** | Respect for colleagues and the workplace | ✅ | ☐ | ☐ |
+| 10 | **Problem-solving** | Finding the cause and a fix | ✅ | ☐ | ☐ |
+| 11 | **Contribution to project/team** | Effectiveness and initiative | ☐ | ✅ | ☐ |
+| 12 | **Overall** | General assessment | ✅ | ☐ | ☐ |
 
 ### Needs Improvement
 
-* Strengthen discipline and strictly comply with the rules and regulations of the company or any organization  
-* Improve problem-solving thinking  
-* Enhance communication skills in both daily interactions and professional contexts, including handling situations effectively
+- **Asking for help earlier:** when I get stuck, I need to ask the helpers sooner instead of relying only on AI or friends in my group.
+- **Security and networking:** AWS KMS and Amazon VPC are the two areas I have not fully understood and still have to re-read.
+- **Reading the documentation before asking AI:** I got used to having AI translate whole documentation pages. I want to read the English version first and only ask AI about the parts I really cannot follow, so that my technical English gets better.
+- **Asking for feedback early:** I tend to wait until something is finished before showing it to anyone. Next time I want a mentor or helper to look at the first rough version, so problems are fixed early and I redo less.

@@ -8,26 +8,22 @@ pre: " <b> 1.3. </b> "
 
 ### Mục tiêu tuần 3:
 
-* Hiểu AWS IAM và cách kiểm soát quyền truy cập tài nguyên AWS.
-* Phân biệt user, group, role và policy.
-* Áp dụng các nguyên tắc bảo mật tài khoản và quyền tối thiểu.
+* Tìm hiểu IAM, vì gần như dịch vụ AWS nào cũng cần đến quyền truy cập.
+* Nắm sự khác nhau giữa user, group, role và policy.
 
-### Các công việc cần triển khai trong tuần này:
+### Các công việc đã thực hiện trong tuần:
 
 | Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
 | --- | --- | --- | --- | --- |
-| 2 | - Lên văn phòng và xem lại hai video của các sự kiện trước trên kênh YouTube **AWS Study Group** <br> - Đọc lại và hệ thống hóa phần tài liệu học tập được chia sẻ trên Notion | 13/07/2026 | 13/07/2026 | |
-| 3 | - Học IAM cơ bản: authentication, authorization, IAM user và user group | 14/07/2026 | 14/07/2026 | <https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html> |
-| 4 | - Đọc và tìm hiểu khái niệm IAM policy và cấu trúc cơ bản của JSON policy: Effect, Action, Resource và Condition | 15/07/2026 | 15/07/2026 | <https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html> |
-| 5 | - Tìm hiểu IAM role và temporary credentials <br> - Phân biệt IAM user với IAM role | 16/07/2026 | 16/07/2026 | <https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html> |
-| 6 | - Tìm hiểu nguyên tắc least privilege, MFA, password policy, access key và các thực hành bảo mật IAM cơ bản | 17/07/2026 | 17/07/2026 | <https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html> |
+| 2 | - Lên văn phòng, xem lại hai video sự kiện trước trên kênh YouTube **AWS Study Group** <br> - Đọc lại tài liệu học được chia sẻ trên Notion và ghi chú những phần liên quan tới IAM | 13/07/2026 | 13/07/2026 | |
+| 3 | - Đọc về authentication và authorization, IAM user và user group | 14/07/2026 | 14/07/2026 | <https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html> |
+| 4 | - Đọc cấu trúc một IAM policy dạng JSON (Effect, Action, Resource, Condition) và thử đọc vài policy mẫu trong tài liệu | 15/07/2026 | 15/07/2026 | <https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html> |
+| 5 | - Đọc về IAM role và temporary credentials, ghi chú chỗ khác nhau giữa user và role | 16/07/2026 | 16/07/2026 | <https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html> |
+| 6 | - Đọc phần best practices: least privilege, MFA, password policy và cách quản lý access key | 17/07/2026 | 17/07/2026 | <https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html> |
 
 ### Kết quả đạt được trong tuần 3:
 
-* Ôn lại kiến thức được chia sẻ trong hai video sự kiện trước và tổng hợp các nội dung học tập chính.
-* Xem lại tài liệu trên Notion và hệ thống hóa kiến thức cần thiết cho các chủ đề AWS IAM tiếp theo.
-* Hiểu sự khác nhau giữa IAM user, group, role và policy.
-* Hiểu authentication và authorization trong AWS.
-* Hiểu cấu trúc cơ bản của một IAM policy (Effect, Action, Resource, Condition).
-* Hiểu vì sao ứng dụng và dịch vụ AWS nên sử dụng role thay cho access key dài hạn.
-* Hiểu nguyên tắc least privilege và vai trò của MFA.
+* Nắm được cách chia vai: user dành cho người, role dành cho dịch vụ hoặc ai cần quyền tạm thời, còn policy là nơi ghi quyền cụ thể.
+* Đọc được các policy đơn giản. Với policy có Condition hoặc nhiều statement đan nhau thì mình vẫn phải tra tài liệu.
+* Hiểu lý do nên dùng role thay vì để access key lâu dài trong code.
+* Ghi chú từ video và Notion giúp mình có danh sách chủ đề cần học cho các tuần sau.

@@ -8,26 +8,22 @@ pre: " <b> 1.8. </b> "
 
 ### Week 8 Objectives:
 
-* Understand serverless computing and event-driven architecture.
-* Learn the fundamental components of AWS Lambda.
-* Understand how Lambda integrates with other AWS services.
+* Learn what serverless means and how AWS Lambda works.
+* Create a simple Lambda myself to see it run.
 
-### Tasks to be carried out this week:
+### Tasks completed this week:
 
 | Day | Task | Start Date | Completion Date | Reference Material |
 | --- | --- | --- | --- | --- |
-| Mon | - Learn serverless-computing concepts <br> - Compare AWS Lambda with continuously running EC2 instances | 17/08/2026 | 17/08/2026 | <https://aws.amazon.com/serverless/> |
-| Tue | - Visit the office and connect with other interns to discuss the transition from traditional compute to serverless architecture <br> - Read introductory documentation on AWS Lambda and event-driven architecture <br> - Review the main Lambda components: function, runtime, handler, execution role, memory, timeout, and event source <br> - Examine a basic serverless flow using API Gateway or S3 as an event source, Lambda for processing, and CloudWatch for logs <br> - Organize notes and prepare questions for the hands-on Lambda topics of the following days | 18/08/2026 | 18/08/2026 | <https://docs.aws.amazon.com/lambda/latest/dg/welcome.html> |
-| Wed | - Learn Lambda fundamentals: functions, runtime, handler, execution role, memory, timeout, environment variables, and logs | 19/08/2026 | 19/08/2026 | <https://docs.aws.amazon.com/lambda/latest/dg/welcome.html> |
-| Thu | - Learn event-driven architecture and common Lambda triggers, including S3, EventBridge, and API Gateway | 20/08/2026 | 20/08/2026 | <https://docs.aws.amazon.com/lambda/latest/dg/lambda-services.html> |
-| Fri | - Create a simple Lambda function and test it with sample events <br> - Inspect its CloudWatch logs and review basic Lambda pricing | 21/08/2026 | 21/08/2026 | <https://docs.aws.amazon.com/lambda/latest/dg/getting-started.html> |
+| Mon | - Read about serverless and compared Lambda with an EC2 instance that runs all day | 17/08/2026 | 17/08/2026 | <https://aws.amazon.com/serverless/> |
+| Tue | - Went to the office and talked with the other interns about how serverless differs from a traditional server <br> - Read the Lambda introduction and the idea of event-driven design <br> - Looked at a simple flow: API Gateway or S3 calls Lambda, and the logs go to CloudWatch | 18/08/2026 | 18/08/2026 | <https://docs.aws.amazon.com/lambda/latest/dg/welcome.html> |
+| Wed | - Read more closely about function settings: runtime, handler, execution role, memory, timeout, environment variables | 19/08/2026 | 19/08/2026 | <https://docs.aws.amazon.com/lambda/latest/dg/welcome.html> |
+| Thu | - Read about the services that can trigger Lambda, such as S3, EventBridge, and API Gateway | 20/08/2026 | 20/08/2026 | <https://docs.aws.amazon.com/lambda/latest/dg/lambda-services.html> |
+| Fri | - Created a simple Lambda in the console and ran it with a sample event <br> - Opened its logs in CloudWatch and read how Lambda is billed | 21/08/2026 | 21/08/2026 | <https://docs.aws.amazon.com/lambda/latest/dg/getting-started.html> |
 
 ### Week 8 Achievements:
 
-* Connected with other interns and discussed the differences between continuously running compute and serverless execution.
-* Reviewed the AWS Lambda and event-driven architecture documentation needed for the following learning activities.
-* Understood the serverless execution model at a conceptual level.
-* Understood the basic difference between workloads suited to Lambda and to EC2.
-* Understood Lambda runtime, handler, execution role, timeout, and environment variables.
-* Understood the common event sources that can trigger Lambda.
-* Created and tested a basic Lambda function and inspected its logs.
+* The biggest difference is clear: Lambda only runs, and only costs money, when an event arrives, while EC2 keeps running even when nobody uses it.
+* Created and ran a function and found its logs in CloudWatch.
+* The execution role is where I got confused: the function's permissions come from the role attached to it, not from the user logged in to the console.
+* Cold starts and how to tune memory and timeout are still unclear to me; I expect to meet them again in the project.

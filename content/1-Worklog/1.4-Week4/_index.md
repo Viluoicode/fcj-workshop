@@ -8,26 +8,22 @@ pre: " <b> 1.4. </b> "
 
 ### Week 4 Objectives:
 
-* Understand virtual servers and Amazon EC2.
-* Learn the main components required to launch an EC2 instance.
-* Understand basic access, storage, security, and pricing concepts for EC2.
+* Get to know Amazon EC2, the most basic virtual server service on AWS.
+* Learn what has to be decided when creating an instance: AMI, instance type, network, and storage.
 
-### Tasks to be carried out this week:
+### Tasks completed this week:
 
 | Day | Task | Start Date | Completion Date | Reference Material |
 | --- | --- | --- | --- | --- |
-| Mon | - Read about the concepts of EC2: instances, instance families, vCPU, memory, and common compute use cases | 20/07/2026 | 20/07/2026 | <https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html> |
-| Tue | - Learn Amazon Machine Images, instance lifecycle, user data, and the basic EC2 launch process | 21/07/2026 | 21/07/2026 | <https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/AMIs.html> |
-| Wed | - Visit the office and connect with other interns from the same university <br> - Create a group together on the internship Portal to support communication and coordination <br> - Introduce ourselves, discuss the internship experience, and exchange initial learning plans <br> - Review the office rules and workplace guidelines together | 22/07/2026 | 22/07/2026 | |
-| Thu | - Learn Security Groups, key pairs, public/private IP addresses, Elastic IP addresses, and EC2 connection methods | 23/07/2026 | 23/07/2026 | <https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-security-groups.html> |
-| Fri | - Read about the concepts of EBS: volume types, snapshots, and the relationship between EC2 instances and EBS volumes | 24/07/2026 | 24/07/2026 | <https://docs.aws.amazon.com/ebs/latest/userguide/what-is-ebs.html> |
+| Mon | - Read about EC2: what an instance is, the instance families (general purpose, compute, memory...), and what kind of work each one suits | 20/07/2026 | 20/07/2026 | <https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html> |
+| Tue | - Read about AMIs, the instance lifecycle (running, stopped, terminated), and user data | 21/07/2026 | 21/07/2026 | <https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/AMIs.html> |
+| Wed | - Went to the office and met the interns from my university <br> - Set up a group on the Portal so we could keep in touch <br> - Talked about how the internship was going and went over the office rules together | 22/07/2026 | 22/07/2026 | |
+| Thu | - Read about Security Groups, key pairs, public and private IPs, Elastic IPs, and the ways to connect to an instance | 23/07/2026 | 23/07/2026 | <https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-security-groups.html> |
+| Fri | - Read about EBS: volume types, snapshots, and how volumes attach to instances | 24/07/2026 | 24/07/2026 | <https://docs.aws.amazon.com/ebs/latest/userguide/what-is-ebs.html> |
 
 ### Week 4 Achievements:
 
-* Connected with other interns from the same university and established a group on the Portal for future coordination.
-* Became more familiar with fellow interns through discussion and reviewed the office rules together.
-* Understood the purpose and core components of Amazon EC2.
-* Understood, at a conceptual level, which common instance families suit which workloads.
-* Understood AMIs and the EC2 instance lifecycle.
-* Understood the role of Security Groups and key pairs in controlling instance access.
-* Understood the relationship between EC2, EBS, and snapshots.
+* I know the main steps to launch a server on EC2 and what each step asks me to choose.
+* The list of instance types is long; I only remember the main families and would still need to look things up to pick one.
+* Got the key idea: stopping an instance keeps the EBS data, terminating can lose it, so snapshots are the way to back it up.
+* Now have a group with the interns from my university to ask each other questions.

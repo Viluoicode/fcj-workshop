@@ -8,20 +8,17 @@ pre: " <b> 1.1. </b> "
 
 ### Week 1 Objectives:
 
-* Become familiar with the internship environment, workplace, and team members.
-* Understand the company's background, main areas of operation, and organizational structure.
-* Learn about the company's partner ecosystem and how it collaborates with partners and customers.
-* Understand the basic working process, communication channels, and expectations for the internship.
+* First day at the office: find my place, meet people, and learn what the internship will cover.
+* Get a rough idea of what the company does and how it works with partners.
 
-### Tasks to be carried out this week:
+### Tasks completed this week:
 
 | Day | Task | Start Date | Completion Date | Reference Material |
 | --- | --- | --- | --- | --- |
-| Fri | - Visit the office and become familiar with the workplace, team members, and internship environment <br> - Read introductory materials about the company, its history, main services, customers, and areas of operation <br> - Learn about the company's technology and business partners and how these partnerships support its activities <br> - Understand the company's basic operating model, team coordination, communication channels, and reporting process <br> - Review workplace rules, internship expectations, and the initial learning direction | 03/07/2026 | 03/07/2026 | |
+| Fri | - First day at the office: got a desk and said hello to the team and the other interns <br> - Read the company introduction: what it does, who its customers are, and its main services <br> - Listened to an introduction to the company's partners and how they work together <br> - Asked about communication channels, progress reporting, and the internship rules | 03/07/2026 | 03/07/2026 | |
 
 ### Week 1 Achievements:
 
-* Became familiar with the office environment and the people involved in the internship program.
-* Gained an overview of the company, its main services, customers, and areas of operation.
-* Understood the role of the company's partners and how collaboration supports business and technical activities.
-* Identified the initial learning direction and prepared for the AWS foundational study phase.
+* I know where I work, who to contact, and how to report progress each week.
+* I have a general picture of the company. The partner side I have only heard about so far and cannot picture clearly yet.
+* Settled on a learning path for the coming weeks: cloud basics first, then AWS services one at a time.

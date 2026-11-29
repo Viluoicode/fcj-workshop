@@ -8,22 +8,21 @@ pre: " <b> 1.20. </b> "
 
 ### Week 20 Objectives:
 
-* Consolidate Project 1 documentation and workshop structure.
-* Prepare bilingual project content and operational guidance.
-* Identify missing evidence before final submission.
+* Pull together the Project 1 documents and set up the Workshop section.
+* Write down what evidence is still missing before submission.
 
 ### Tasks completed this week:
 
 | Day | Task | Start Date | Completion Date | Reference Material |
 | --- | --- | --- | --- | --- |
-| Mon | - Review the repository documentation map and organize the project report into overview, architecture, implementation, validation, and operations | 09/11/2026 | 09/11/2026 |  |
-| Tue | - Write the project overview, problem statement, scope, service-selection rationale, security, and monitoring sections | 10/11/2026 | 10/11/2026 |  |
-| Wed | - Prepare the bilingual Workshop structure and map repository code and documentation to each implementation step | 11/11/2026 | 11/11/2026 |  |
-| Thu | - Review worklog consistency, record AI-assisted development transparently, and list missing screenshots, diagram, pricing estimate, and personal reflection | 12/11/2026 | 12/11/2026 |  |
-| Fri | - Complete the initial bilingual Project 1 workshop, verify Hugo navigation and rendering, and prepare the remaining evidence checklist for final submission | 13/11/2026 | 13/11/2026 | <https://gohugo.io/documentation/> |
+| Mon | - Looked at the documentation map in the repository and split the report into overview, architecture, implementation, validation, and operations | 09/11/2026 | 09/11/2026 | |
+| Tue | - Wrote the project overview: problem, scope, why each service was chosen, security, and monitoring | 10/11/2026 | 10/11/2026 | |
+| Wed | - Set up the bilingual Workshop structure and linked the code and docs in the repository to each step | 11/11/2026 | 11/11/2026 | |
+| Thu | - Reread the worklog for consistency and noted clearly where AI assistance was used <br> - Listed the missing screenshots, diagrams, cost estimate, and reflections | 12/11/2026 | 12/11/2026 | |
+| Fri | - Finished the first version of the Project 1 Workshop, checked the menu and rendering in Hugo, and made a checklist of the remaining evidence | 13/11/2026 | 13/11/2026 | <https://gohugo.io/documentation/> |
 
 ### Week 20 Achievements:
 
-* Consolidated the available technical material for the bilingual Project 1 workshop.
-* Defined the remaining evidence and personal-input items required for final submission.
-* Completed the initial Project 1 documentation and verified the Hugo website structure.
+* A first bilingual version of the Project 1 Workshop that renders correctly in Hugo.
+* Writing the project up for someone else was harder than expected: a lot of what I knew had never been written down.
+* A list of what is still missing: console screenshots, a cost estimate, and my personal reflections.

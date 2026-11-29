@@ -8,20 +8,22 @@ pre: " <b> 1.18. </b> "
 
 ### Mục tiêu tuần 18:
 
-* Rà soát monitoring, dashboard reader và ranh giới bảo mật của dự án đã triển khai.
+* Xem lại phần giám sát, dashboard reader và ranh giới bảo mật của Job Market.
+* Tham dự Community Day ngày 31/10.
 
 ### Các công việc đã thực hiện trong tuần:
 
 | Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
 | --- | --- | --- | --- | --- |
-| 2 | - Rà soát Lambda health monitor và việc so sánh identity giữa pipeline completion, trạng thái Silver và ingestion manifest | 26/10/2026 | 26/10/2026 | <https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html> |
-| 3 | - Rà soát metric CloudWatch (Healthy, SourceSuccessRatio), alarm và thông báo SNS | 27/10/2026 | 27/10/2026 | <https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html> |
-| 4 | - Rà soát dashboard reader role và các giới hạn (Gold đã publish, metadata, Athena, Catalog, kết quả, pipeline lock) | 28/10/2026 | 28/10/2026 | <https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html> |
-| 5 | - Rà soát các kiểm tra của dashboard trước và sau khi đọc Athena (publication cũ, đang chạy hoặc đã thay đổi) | 29/10/2026 | 29/10/2026 | <https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html> |
-| 6 | - *(chưa cập nhật)* | 30/10/2026 | 30/10/2026 | |
-| 7 | - Tham dự First Cloud AI Journey: Community Day tại Bitexco Financial Tower: sáu phiên về lộ trình học AWS, quy trình phát triển phần mềm có AI, game serverless xây dựng trong kỳ thực tập, Lambda Web Adapter, xử lý bất đồng bộ với SQS và đóng góp mã nguồn mở cho AWS CDK | 31/10/2026 | 31/10/2026 | <https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html> |
+| 2 | - Xem lại Lambda health monitor: cách nó so định danh giữa lượt chạy pipeline, trạng thái Silver và manifest ingestion | 26/10/2026 | 26/10/2026 | <https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html> |
+| 3 | - Xem lại metric CloudWatch (Healthy, SourceSuccessRatio), alarm và thông báo qua SNS | 27/10/2026 | 27/10/2026 | <https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html> |
+| 4 | - Xem lại role của dashboard reader và những gì nó được phép đọc: Gold đã publish, metadata, Athena, Catalog, kết quả truy vấn và pipeline lock | 28/10/2026 | 28/10/2026 | <https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html> |
+| 5 | - Xem lại các bước kiểm tra của dashboard trước và sau khi đọc Athena: publication đã cũ, đang chạy dở hay vừa bị thay | 29/10/2026 | 29/10/2026 | <https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html> |
+| 6 | - Xem trước agenda của Community Day ngày mai <br> - Ôn lại SQS (visibility timeout, DLQ, long polling) để theo kịp phiên về xử lý bất đồng bộ | 30/10/2026 | 30/10/2026 | <https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html> |
+| 7 | - Tham dự First Cloud AI Journey: Community Day tại Bitexco Financial Tower. Sáu phiên: lộ trình học AWS, phát triển phần mềm cùng AI, game serverless của một bạn thực tập sinh, Lambda Web Adapter, xử lý bất đồng bộ với SQS và đóng góp mã nguồn mở cho AWS CDK | 31/10/2026 | 31/10/2026 | <https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html> |
 
 ### Kết quả đạt được trong tuần 18:
 
-* Tham dự Community Day và ghi lại các thực hành với SQS (visibility timeout, DLQ, consumer idempotent) để áp dụng vào dự án của mình.
-* Xác minh cách monitoring và dashboard reader phát hiện publication cũ hoặc không nhất quán.
+* Hiểu rõ hơn cách health monitor và dashboard reader nhận ra khi dữ liệu đã cũ hoặc không nhất quán.
+* Phiên về SQS ở Community Day cho mình ba điểm để kiểm tra lại trong dự án: visibility timeout phải dài hơn thời gian xử lý, phải có DLQ, và consumer phải chịu được message bị gửi lặp.
+* Câu chuyện 863.000 request trong phiên game serverless làm mình để ý hơn tới chi phí khi dùng một dịch vụ sai mục đích.

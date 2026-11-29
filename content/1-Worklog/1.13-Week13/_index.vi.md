@@ -8,22 +8,23 @@ pre: " <b> 1.13. </b> "
 
 ### Mục tiêu tuần 13:
 
-* Chính thức hóa Project 1 (prototype bắt đầu từ cuối tháng 6/2026, trước thực tập) bằng việc xác định lại bài toán dữ liệu tuyển dụng và phạm vi dự án.
-* Ôn lại Infrastructure as Code và lựa chọn phương pháp triển khai có thể tái sử dụng.
-* Thiết kế kiến trúc AWS data pipeline ban đầu.
+* Đưa Job Market (prototype mình tự làm từ cuối tháng 6/2026, trước kỳ thực tập) thành dự án chính thức: xác định lại bài toán và phạm vi.
+* Chọn cách viết hạ tầng bằng code để có thể dựng lại nhiều lần.
+* Vẽ kiến trúc ban đầu trên AWS.
 
 ### Các công việc đã thực hiện trong tuần:
 
 | Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
 | --- | --- | --- | --- | --- |
-| 2 | - Ôn lại Infrastructure as Code và so sánh template có thể tái sử dụng với việc tạo tài nguyên thủ công trên AWS Console | 21/09/2026 | 21/09/2026 | <https://docs.aws.amazon.com/whitepapers/latest/aws-overview/introduction.html> |
-| 3 | - Lên văn phòng, kết nối với các bạn thực tập sinh, trao đổi định hướng dự án và đọc tài liệu về kiến trúc data pipeline trên AWS | 22/09/2026 | 22/09/2026 | <https://docs.aws.amazon.com/whitepapers/latest/aws-overview/introduction.html> |
-| 4 | - Phân tích bốn nền tảng API công khai gồm Greenhouse, Lever, Ashby và Arbeitnow; xác định sự khác nhau giữa các schema | 23/09/2026 | 23/09/2026 | <https://docs.aws.amazon.com/whitepapers/latest/aws-overview/introduction.html> |
-| 5 | - Xác định yêu cầu dự án: ingestion hằng ngày, traceability, freshness, lifecycle, data quality, analytics và monitoring | 24/09/2026 | 24/09/2026 | <https://docs.aws.amazon.com/whitepapers/latest/aws-overview/introduction.html> |
-| 6 | - Phác thảo kiến trúc Bronze-Silver-Gold và ánh xạ từng dịch vụ AWS với trách nhiệm tương ứng | 25/09/2026 | 25/09/2026 | <https://docs.aws.amazon.com/whitepapers/latest/aws-overview/introduction.html> |
+| 2 | - Ôn lại Infrastructure as Code, so sánh việc viết template với việc bấm tạo tài nguyên bằng tay trên console | 21/09/2026 | 21/09/2026 | <https://docs.aws.amazon.com/whitepapers/latest/aws-overview/introduction.html> |
+| 3 | - Lên văn phòng, trao đổi với các bạn về hướng dự án <br> - Đọc tài liệu về cách dựng data pipeline trên AWS | 22/09/2026 | 22/09/2026 | <https://docs.aws.amazon.com/whitepapers/latest/aws-overview/introduction.html> |
+| 4 | - Xem API công khai của bốn nền tảng tuyển dụng (Greenhouse, Lever, Ashby, Arbeitnow), ghi lại chỗ dữ liệu mỗi bên khác nhau | 23/09/2026 | 23/09/2026 | <https://developers.greenhouse.io/job-board.html> |
+| 5 | - Viết ra yêu cầu của dự án: lấy dữ liệu hằng ngày, truy được nguồn gốc, biết dữ liệu mới hay cũ, kiểm tra chất lượng, phân tích và giám sát | 24/09/2026 | 24/09/2026 | <https://docs.aws.amazon.com/whitepapers/latest/aws-overview/introduction.html> |
+| 6 | - Phác thảo kiến trúc ba tầng Bronze, Silver, Gold và gán mỗi việc cho một dịch vụ AWS | 25/09/2026 | 25/09/2026 | <https://docs.aws.amazon.com/glue/latest/dg/what-is-glue.html> |
 
 ### Kết quả đạt được trong tuần 13:
 
-* Xác định bài toán, phạm vi, đối tượng sử dụng và tiêu chí hoàn thành cho Project 1.
-* Lựa chọn kiến trúc batch serverless sử dụng S3, Glue, Step Functions, Athena và các dịch vụ hỗ trợ.
-* Hoàn thành kiến trúc ban đầu và các giai đoạn triển khai dự án.
+* Bài toán và phạm vi của Project 1 rõ hơn, có tiêu chí để biết khi nào thì xem là xong.
+* Chọn hướng batch serverless với S3, Glue, Step Functions và Athena, vì dữ liệu chỉ cần cập nhật mỗi ngày một lần và mình không muốn phải duy trì server.
+* Bốn nguồn trả dữ liệu theo bốn kiểu khác nhau, nên phần chuẩn hóa nhiều khả năng sẽ tốn công nhất.
+* Có bản kiến trúc đầu tiên, nhưng mới trên giấy; chắc chắn sẽ phải sửa khi bắt tay vào làm.

@@ -8,26 +8,22 @@ pre: " <b> 1.6. </b> "
 
 ### Mục tiêu tuần 6:
 
-* Nắm các khái niệm mạng cơ bản làm nền cho AWS ở mức khái niệm.
-* Tìm hiểu những thành phần chính của Amazon VPC.
-* Hiểu ý tưởng về cách tài nguyên trong mạng public và private kết nối với nhau.
+* Ôn lại kiến thức mạng (IP, CIDR, subnet) vì đây là nền để đọc phần VPC.
+* Đọc về Amazon VPC để biết một mạng trên AWS gồm những thành phần nào và chúng nối với nhau ra sao.
 
-### Các công việc cần triển khai trong tuần này:
+### Các công việc đã thực hiện trong tuần:
 
 | Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
 | --- | --- | --- | --- | --- |
-| 2 | - Đọc và tìm hiểu các khái niệm mạng nền tảng ở mức cơ bản: địa chỉ IP, IPv4, CIDR, subnet, routing, port, protocol và DNS | 03/08/2026 | 03/08/2026 | <https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html> |
-| 3 | - Lên văn phòng, kết nối với các bạn thực tập sinh và trao đổi về tiến độ, kinh nghiệm học tập <br> - Thảo luận các khái niệm networking đã học đầu tuần và làm rõ những thuật ngữ còn chưa hiểu <br> - Đọc tài liệu được chia sẻ về Amazon VPC, subnet, route table và thiết kế mạng public/private <br> - Hệ thống lại ghi chú và chuẩn bị câu hỏi cho các chủ đề VPC tiếp theo trong tuần | 04/08/2026 | 04/08/2026 | <https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html> |
-| 4 | - Tìm hiểu khái niệm Amazon VPC: VPC, public subnet, private subnet, route table và Availability Zone | 05/08/2026 | 05/08/2026 | <https://docs.aws.amazon.com/vpc/latest/userguide/configure-subnets.html> |
-| 5 | - Tìm hiểu vai trò của Internet Gateway, NAT Gateway, public/private IP và ý tưởng về cách tài nguyên AWS truy cập Internet | 06/08/2026 | 06/08/2026 | <https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Internet_Gateway.html> |
-| 6 | - Tìm hiểu điểm khác nhau giữa Security Group và Network ACL <br> - Phác thảo sơ đồ VPC cơ bản gồm public subnet và private subnet để tự kiểm tra lại những gì đã học | 07/08/2026 | 07/08/2026 | <https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html> |
+| 2 | - Ôn lại địa chỉ IPv4, cách đọc CIDR (/16, /24), subnet, port và DNS <br> - Tự tính thử vài dải IP để quen với cách chia subnet | 03/08/2026 | 03/08/2026 | <https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html> |
+| 3 | - Lên văn phòng, nói chuyện với các bạn thực tập sinh xem mỗi người đang học tới đâu <br> - Hỏi lại chỗ còn rối từ hôm thứ 2, chủ yếu là cách chia dải IP cho subnet <br> - Đọc tài liệu VPC được chia sẻ trong nhóm, ghi lại vài câu hỏi để tự tìm tiếp | 04/08/2026 | 04/08/2026 | <https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html> |
+| 4 | - Đọc về VPC, public subnet, private subnet và route table <br> - Ghi chú lại một điểm dễ nhầm: mỗi subnet chỉ nằm trong một Availability Zone | 05/08/2026 | 05/08/2026 | <https://docs.aws.amazon.com/vpc/latest/userguide/configure-subnets.html> |
+| 5 | - Đọc về Internet Gateway và NAT Gateway, cố trả lời câu hỏi: vì sao máy trong private subnet vẫn ra Internet được còn bên ngoài thì không gọi vào được | 06/08/2026 | 06/08/2026 | <https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Internet_Gateway.html> |
+| 6 | - Đọc về Security Group và Network ACL <br> - Phác thảo một sơ đồ VPC có một public subnet và một private subnet rồi so lại với hình trong tài liệu | 07/08/2026 | 07/08/2026 | <https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html> |
 
 ### Kết quả đạt được trong tuần 6:
 
-* Trao đổi tiến độ học tập với các bạn thực tập sinh và làm rõ một số khái niệm networking nền tảng qua thảo luận.
-* Đọc, hệ thống hóa tài liệu Amazon VPC cần thiết cho các nội dung còn lại trong tuần.
-* Hiểu các khái niệm IP, CIDR, subnet, routing, port và DNS ở mức cơ bản.
-* Hiểu các thành phần chính của Amazon VPC và vai trò của từng thành phần.
-* Hiểu sự khác nhau giữa public subnet và private subnet.
-* Hiểu vai trò của Internet Gateway và NAT Gateway.
-* Hiểu điểm khác nhau cơ bản giữa Security Group và Network ACL.
+* Nắm được ý chính: VPC là mạng riêng của mình trên AWS, và một subnet được gọi là public khi route table của nó có đường ra Internet Gateway.
+* Cách đọc CIDR rõ hơn sau buổi trao đổi ở văn phòng; trước đó mình chủ yếu nhớ công thức chứ chưa hiểu.
+* Biết NAT Gateway dùng để máy trong private subnet đi ra ngoài, nhưng chưa nắm chi phí của nó và khi nào nên dùng VPC endpoint thay thế.
+* VPC là phần mình thấy khó nhất từ đầu thực tập. Route table, Security Group và Network ACL cùng tác động lên một kết nối, nên khi gặp tình huống cụ thể mình vẫn chưa tự lần ra được kết nối bị chặn ở đâu. Mình đánh dấu phần này để quay lại khi làm dự án.

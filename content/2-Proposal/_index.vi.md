@@ -1,128 +1,136 @@
 ---
 title: "Đề xuất dự án"
-date: 2026-11-16
+date: 2026-09-21
 weight: 2
 chapter: false
 pre: " <b> 2. </b> "
 ---
 
-# Đề xuất dự án - OnTime Radar (Shipment SLA Service)
+# Đề xuất dự án - Job Market AWS Pipeline
 
 ## 1. Tóm tắt
 
-OnTime Radar là dịch vụ serverless trên AWS dành cho các shop bán hàng online giao hàng qua nhiều hãng vận chuyển. Hệ thống nhận webhook trạng thái từ mọi hãng, biến chúng thành một dòng thời gian đáng tin cậy cho mỗi vận đơn, gửi email cảnh báo cho nhân viên khi đơn bắt đầu giao trễ, và báo cáo tỷ lệ giao đúng hạn theo hãng và khu vực. Dashboard web có đăng nhập cung cấp đúng thứ mà CSKH và quản lý mỗi người cần.
+Job Market AWS Pipeline là một pipeline dữ liệu chạy mỗi đêm trên AWS. Nó lấy tin tuyển dụng từ API công khai của các nền tảng tuyển dụng, lưu lại bản gốc, làm sạch và loại trùng, rồi đưa ra các bảng phân tích để trả lời những câu hỏi như: vai trò nào đang được tuyển nhiều, công ty nào tuyển nhiều nhất, bao nhiêu tin cho phép làm remote.
 
-Dự án chạy với lưu lượng thật. Một job chạy theo lịch phát lại khoảng 98.000 đơn hàng lịch sử của bộ dữ liệu thương mại điện tử công khai Olist dưới dạng webhook của hãng, mỗi 15 phút một lần, nên hệ thống được kiểm chứng với khối lượng sát thực tế chứ không chỉ vài request làm tay.
-
-Đây là dự án thứ hai trong kỳ thực tập. Dự án đầu tiên là Job Market AWS Pipeline (pipeline dữ liệu dạng batch), được giữ lại trong mục Workshop như một case study bổ sung.
+Ý tưởng và bản prototype đầu tiên do em tự làm từ cuối tháng 6/2026, trước kỳ thực tập. Pipeline đã chạy trên AWS theo lịch hằng đêm từ ngày 15/09/2026. Trong giai đoạn dự án của kỳ thực tập (từ Tuần 13), em dùng kiến thức của 12 tuần lý thuyết để xác định lại phạm vi, thiết kế lại kiến trúc, siết bảo mật, thêm kiểm tra chất lượng dữ liệu, giám sát và test.
 
 ## 2. Vấn đề
 
-Một shop online vừa và nhỏ ở Việt Nam thường dùng hai đến bốn hãng vận chuyển cùng lúc. Mỗi hãng có bộ mã trạng thái, trang tra cứu và định dạng webhook riêng. Shop phải trả giá cho điều này hằng ngày:
+Muốn biết thị trường đang tuyển gì, cách đơn giản nhất là viết script tải tin về. Nhưng một script chạy thành công chưa nói lên được nhiều:
 
-| Khó khăn | Hậu quả |
+| Khó khăn | Hậu quả nếu bỏ qua |
 |---|---|
-| Nhân viên phải xem nhiều trang của các hãng để theo dõi một đơn | trả lời khách chậm |
-| Đơn trễ chỉ được phát hiện khi khách phàn nàn | đánh giá xấu và hoàn hàng |
-| Không có số liệu đúng hạn theo hãng hay khu vực | chọn hãng theo cảm tính, không có gì để đàm phán |
-| Webhook đến hai lần hoặc sai thứ tự | trạng thái đơn nhảy lùi và nhân viên mất niềm tin vào hệ thống |
+| Mỗi nền tảng (Greenhouse, Lever, Ashby, Arbeitnow) trả dữ liệu theo cấu trúc riêng | không gộp và so sánh được giữa các nguồn |
+| Một nguồn có thể lỗi, đổi địa chỉ hoặc trả về rỗng | số tin giảm mà không biết là do thị trường hay do nguồn hỏng |
+| Cùng một tin xuất hiện nhiều lần, hoặc bị gỡ rồi đăng lại | số liệu bị đếm trùng |
+| Dữ liệu chưa kiểm tra đã được đưa ra dùng | báo cáo sai mà không ai hay |
+| Chạy bằng máy cá nhân | quên chạy, hoặc hai lượt chạy ghi đè lên nhau |
 
 ## 3. Mục tiêu và tiêu chí thành công
 
 ### Mục tiêu
 
-1. Nhận webhook từ ba hãng (GHN, GHTK, J&T; định dạng mô phỏng) và quy về một bộ tám trạng thái chung.
-2. Xử lý sự kiện của từng vận đơn theo đúng thứ tự, bỏ qua bản trùng và từ chối thay đổi trạng thái vô lý.
-3. Trả về toàn bộ dòng thời gian của một vận đơn trong một lần gọi API.
-4. Phát hiện tỷ lệ giao trễ tăng cao và gửi email cho đội vận hành.
-5. Báo cáo tỷ lệ đúng hạn theo hãng, khu vực và tuần.
-6. Cung cấp dashboard web với hai vai trò: CSKH và quản lý.
-7. Triển khai mọi thứ bằng code, tự động, không dùng access key dài hạn.
+1. Tự động lấy tin tuyển dụng mỗi ngày từ một danh sách board cấu hình sẵn, không phụ thuộc máy cá nhân.
+2. Giữ bản gốc của mỗi lần lấy để truy lại được nguồn gốc dữ liệu.
+3. Chuẩn hóa về một cấu trúc chung, loại trùng và theo dõi vòng đời của từng tin (xuất hiện lần đầu, lần cuối, còn mở hay đã đóng).
+4. Chỉ công bố dữ liệu sau khi đã qua kiểm tra chất lượng.
+5. Tạo bảng phân tích truy vấn được bằng SQL theo vai trò, công ty, địa điểm và hình thức làm việc.
+6. Không cho hai lượt chạy cùng ghi, và tự gỡ khóa khi một lượt bị dừng giữa chừng.
+7. Báo cho em biết khi pipeline lỗi hoặc dữ liệu đã cũ, mà không cần ngồi canh.
+8. Toàn bộ hạ tầng viết bằng Terraform, dựng lại và gỡ bỏ được.
 
 ### Tiêu chí thành công
 
 | Tiêu chí | Cách kiểm chứng |
 |---|---|
-| Trạng thái cuối không sai khi sự kiện bị trùng hoặc xáo trộn | Kiểm thử chaos trên API đã deploy: 0 sai lệch so với bộ đáp án độc lập |
-| Không mất sự kiện | Replayer `Failed = 0`; dead-letter queue trống |
-| Sự cố giao trễ đến được người phụ trách mà không cần ai ngồi canh màn hình | Alarm → email SNS, đã thử bằng script demo |
-| Tài khoản CSKH không xem được báo cáo quản lý | Kiểm tra ma trận quyền 401/403 trên API thật |
-| Chạy báo cáo tốn ít chi phí | Giới hạn 1 GB mỗi truy vấn Athena; đo tỷ lệ dùng cache |
-| Hệ thống dựng lại và gỡ bỏ được từ code | Một SAM template; có hướng dẫn dọn dẹp |
+| Pipeline chạy ổn định theo lịch | Lịch sử Step Functions: số lượt thành công trên tổng số lượt |
+| Không công bố dữ liệu chưa kiểm tra | Con trỏ "latest" chỉ đổi khi Glue Data Quality đạt; có test cho trường hợp không đạt |
+| Phát hiện được nguồn lỗi | Metric tỷ lệ nguồn thành công và alarm qua SNS |
+| Hai lượt chạy không ghi đè nhau | Khóa trên DynamoDB; Lambda dọn khóa bị kẹt |
+| Quyền truy cập ở mức tối thiểu | Mỗi job một role; kiểm tra bằng IAM Access Analyzer và Checkov trong CI |
+| Chi phí thấp và đo được | Đối chiếu chi phí mỗi lượt chạy với Cost Explorer |
 
 ## 4. Kiến trúc đề xuất
 
-![Kiến trúc OnTime Radar: webhook qua API Gateway, SQS FIFO, Lambda processor, DynamoDB và S3; dashboard trên CloudFront với Cognito; báo cáo Athena; cảnh báo CloudWatch và SNS; GitHub Actions deploy qua OIDC](../../images/5-Workshop/5.1-OnTimeRadar/architecture.png)
+![Kiến trúc Job Market AWS Pipeline: EventBridge kích hoạt Step Functions lúc 01:00, Step Functions giữ khóa trên DynamoDB và chạy ba Glue job (ingest, bronze sang silver, silver sang gold); dữ liệu nằm trong S3 data lake gồm bronze, silver, gold_iceberg và control; Athena đọc qua Data Catalog; Lambda health check, CloudWatch alarm và SNS gửi email; dashboard Streamlit chạy local, chỉ đọc qua AssumeRole](../../images/5-Workshop/5.1-JobMarket/architecture.png)
 
-Hệ thống có ba luồng:
+Hệ thống chạy ở Region ap-southeast-1 và có ba luồng chính:
 
-- **Sự kiện vào:** webhook của hãng → API Gateway → adapter trên Lambda → SQS FIFO (mỗi vận đơn một nhóm) → Lambda processor → DynamoDB (trạng thái + lịch sử trong một transaction) và event lake trên S3.
-- **Dashboard cho nhân viên:** trình duyệt → CloudFront → website trên S3 private; đăng nhập bằng Cognito; API Gateway kiểm tra token; tra cứu đọc DynamoDB, còn báo cáo chạy bằng Athena trên event lake.
-- **Cảnh báo:** metric từ processor → CloudWatch alarm theo tỷ lệ trễ và theo dead-letter queue → email SNS.
-
-Triển khai: GitHub Actions chạy test, chờ tôi duyệt, nhận role tạm thời qua OIDC rồi chạy `sam deploy`.
+- **Luồng dữ liệu:** EventBridge kích hoạt Step Functions lúc 01:00 mỗi ngày. Step Functions lấy khóa trên DynamoDB rồi lần lượt chạy ba Glue job: lấy tin từ các API vào `bronze/`, làm sạch và kiểm tra chất lượng vào `silver/`, rồi ghi các bảng phân tích dạng Apache Iceberg vào `gold_iceberg/`. Cuối lượt, pipeline ghi lại phiên bản đã công bố vào `control/`.
+- **Luồng đọc:** dashboard Streamlit chạy trên máy em, nhận một role chỉ-đọc qua AssumeRole, rồi truy vấn bảng Gold bằng Athena thông qua Glue Data Catalog.
+- **Luồng giám sát:** một Lambda health check chạy 15 phút một lần, đọc trạng thái trong `control/` và đẩy metric lên CloudWatch. Alarm gửi email qua SNS. AWS Budgets gửi email khi chi phí đạt 80% ngân sách tháng.
 
 ## 5. Dịch vụ AWS và lý do lựa chọn
 
-| Dịch vụ | Vai trò trong hệ thống | Vì sao chọn |
+| Dịch vụ | Vai trò | Vì sao chọn |
 |---|---|---|
-| Amazon API Gateway (HTTP API) | cổng vào cho webhook và dashboard | kiểm tra JWT, giới hạn tốc độ, CORS mà không cần server |
-| AWS Lambda (.NET 10, arm64) | adapter, processor, replayer | trả tiền theo lượt dùng; arm64 rẻ hơn khoảng 20% |
-| Amazon SQS FIFO + DLQ | giữ đúng thứ tự sự kiện của từng vận đơn | thứ tự theo message group, các nhóm chạy song song |
-| Amazon DynamoDB (on-demand) | trạng thái hiện tại và lịch sử | transaction và ghi có điều kiện để đảm bảo idempotent |
-| Amazon S3 | event lake, bộ dữ liệu, file website | rẻ và bền |
-| AWS Glue Data Catalog + Amazon Athena | báo cáo SLA bằng SQL | không cần database server; partition projection nên không cần crawler |
-| Amazon EventBridge Scheduler | chạy replayer mỗi 15 phút | lịch chạy được quản lý sẵn, đơn giản |
-| Amazon Cognito | đăng nhập và phân quyền nhân viên | đăng nhập được quản lý sẵn, có nhóm, MFA tùy chọn |
-| Amazon CloudFront | phục vụ dashboard qua HTTPS | giữ bucket private bằng OAC, thêm header bảo mật |
-| Amazon CloudWatch + Amazon SNS | metric, log, alarm, email | có sẵn và rẻ ở quy mô này |
-| AWS IAM + AWS SAM / CloudFormation | phân quyền và hạ tầng dưới dạng code | quyền tối thiểu, permissions boundary, deploy lặp lại được |
+| Amazon S3 | data lake chia theo prefix bronze, silver, gold_iceberg, control | rẻ, bền, tách tầng rõ ràng |
+| AWS Glue (Python Shell và Spark) | lấy dữ liệu và biến đổi | không cần quản lý server; Python Shell đủ nhẹ cho việc gọi API |
+| AWS Glue Data Quality | bảy quy tắc kiểm tra tầng Silver | chặn dữ liệu xấu trước khi công bố |
+| Apache Iceberg + Glue Data Catalog | bảng Gold | mỗi lần ghi là một snapshot, đọc lại được đúng phiên bản đã công bố |
+| AWS Step Functions | điều phối các bước | có sẵn retry, timeout và lịch sử từng lượt chạy |
+| Amazon EventBridge | lịch chạy hằng ngày và lịch health check | đơn giản, không cần server |
+| Amazon DynamoDB | khóa ghi | ghi có điều kiện để chỉ một lượt chạy được giữ khóa |
+| AWS Lambda | dọn khóa bị kẹt, health check | việc nhỏ, chạy ngắn |
+| Amazon Athena | truy vấn SQL trên Gold | trả tiền theo dữ liệu quét, có giới hạn quét theo workgroup |
+| Amazon CloudWatch + Amazon SNS | metric, alarm, email | có sẵn, rẻ ở quy mô này |
+| AWS Budgets | cảnh báo chi phí | báo sớm trước khi vượt ngân sách |
+| AWS IAM | mỗi job một role, dashboard một role chỉ-đọc | quyền tối thiểu, lỗi ở một job không lan sang job khác |
+
+Hạ tầng được viết bằng Terraform, state lưu trên S3. CI chạy test, ruff và Checkov trước khi thay đổi được đưa lên.
 
 ## 6. Bảo mật và vận hành
 
-- Nhân viên đăng nhập qua Cognito (authorization code + PKCE). Gateway từ chối token sai (401), còn Lambda từ chối sai vai trò (403).
-- Hãng vận chuyển xác thực bằng webhook secret. Đầu vào được kiểm tra, đầu vào sai nhận 400.
-- Bucket website là private, CloudFront thêm HSTS, CSP và các header bảo mật khác, và CORS chỉ cho phép request GET từ chính domain của dashboard.
-- Mọi role đều gắn permissions boundary. Việc deploy dùng OIDC có bước duyệt, không lưu access key ở bất cứ đâu.
-- Giới hạn API 10 request mỗi giây cho mỗi route để bảo vệ số Lambda chạy đồng thời của tài khoản.
-- Một script kiểm tra sức khỏe hằng ngày và hai alarm bao quát replayer, hàng đợi, các Lambda, event lake, API và website.
+- Mỗi Glue job, Step Functions, EventBridge, health check và dashboard có role riêng, chỉ được chạm vào đúng prefix và tài nguyên cần thiết.
+- Bucket để private, có mã hóa và versioning, chỉ chấp nhận kết nối HTTPS.
+- Dashboard chỉ đọc phiên bản đã công bố, và từ chối hiển thị khi dữ liệu đã cũ, đang chạy dở hoặc vừa bị thay.
+- Khóa trên DynamoDB không cho hai lượt chạy cùng ghi; Lambda lock janitor tự gỡ khóa khi lượt chạy giữ khóa đã kết thúc.
+- Dữ liệu tạm có thời hạn lưu: Bronze 30 ngày, kết quả Athena 7 ngày, log Glue 30 ngày.
+- Workgroup Athena có giới hạn dữ liệu quét để một truy vấn viết sai không tốn nhiều tiền.
 
 ## 7. Tiến độ
 
-Dự án bắt đầu ngày 16/11/2026 (Tuần 21). Hạn nộp Workshop là trước ngày 16/12.
-
 | Tuần | Thời gian | Công việc | Trạng thái |
 |---|---|---|---|
-| 21 | 16/11 – 22/11 | Webhook, xử lý FIFO, DynamoDB, event lake S3, replayer, báo cáo Athena, Cognito, dashboard trên CloudFront, alarm, CI/CD qua OIDC, sửa các điểm từ review bảo mật | Đã xong |
-| 22 | 23/11 – 27/11 | Kiểm thử chaos trên API đã deploy, ghi nhận giới hạn đã biết, thu thập bằng chứng | Đang làm |
-| 23 | 30/11 – 04/12 | Báo cáo chi phí (Cost Explorer + Pricing Calculator), video demo | Dự kiến |
-| 24 | 07/12 – 11/12 | Rà soát Workshop lần cuối, báo cáo và nộp bài | Dự kiến |
+| Trước thực tập | cuối 06/2026 | Prototype đầu tiên | Đã có |
+| 13 | 21/09 – 25/09 | Xác định lại bài toán, phạm vi, yêu cầu và kiến trúc trên AWS | Đã xong |
+| 14 | 28/09 – 02/10 | Test tự động, dashboard reader, tách role theo từng bước, kiểm tra bảo mật | Đã xong |
+| 15–16 | 05/10 – 16/10 | Rà soát Silver (định danh, vòng đời, chất lượng) và Gold, Catalog, Athena | Đã xong |
+| 17–18 | 19/10 – 30/10 | Sơ đồ kiến trúc, đối chiếu với Terraform, rà soát giám sát | Đã xong |
+| 19–20 | 02/11 – 13/11 | Rà soát toàn bộ dự án, viết tài liệu Workshop | Đã xong |
+| 21–22 | 16/11 – 27/11 | Terraform state trên S3, lock janitor, Checkov, lấy dữ liệu song song, chuyển Gold sang Iceberg và bỏ crawler | Đã xong |
+| 23 | 30/11 – 04/12 | Đo lại chi phí sau khi bỏ crawler, lưu bản AWS Pricing Calculator, bổ sung ảnh console | Dự kiến |
+| 24 | 07/12 – 11/12 | Rà soát Workshop lần cuối và nộp bài | Dự kiến |
 
 ## 8. Ngân sách
 
-Với replayer gửi khoảng 1.900 đơn (khoảng 9.000 sự kiện) mỗi ngày, ước tính ban đầu là **3–5 USD mỗi tháng**, chủ yếu là lượt ghi DynamoDB. Thiết kế giữ chi phí thấp nhờ dịch vụ serverless trên arm64, DynamoDB on-demand, không VPC hay NAT gateway, giới hạn 1 GB mỗi truy vấn Athena, cache báo cáo hai lớp và giữ log 14 ngày.
+Chi phí được đo bằng script `scripts/run_metrics.py` trên 7 lượt chạy (14–20/11/2026) và đối chiếu với Cost Explorer, tính theo giá niêm yết trước khi trừ credit:
 
-Đây là ước tính, không phải hóa đơn. Báo cáo cuối sẽ có số liệu đo được từ Cost Explorer và bản ước tính AWS Pricing Calculator đã lưu dựa trên số liệu đó.
+| Hạng mục | Mỗi lượt chạy |
+|---|---:|
+| Glue job (3 job) | khoảng 0,064 USD |
+| Glue crawler | khoảng 0,049 USD |
+| Lambda, Step Functions, EventBridge, alarm | trong free tier |
+| S3, DynamoDB | vài cent mỗi ngày |
+
+Với một lượt mỗi ngày, phần Glue tốn khoảng **3,4 USD mỗi tháng**. Từ ngày 23/11 crawler đã được bỏ, nên chi phí ước tính còn khoảng **2 USD mỗi tháng**. Con số này sẽ được đo lại ở Tuần 23 và lưu thành bản AWS Pricing Calculator.
 
 ## 9. Rủi ro và cách giảm thiểu
 
 | Rủi ro | Cách giảm thiểu |
 |---|---|
-| Webhook trùng hoặc sai thứ tự | FIFO theo vận đơn, event ID cố định, kiểm tra version và quy tắc trạng thái |
-| Một message lỗi liên tục | Partial batch failure; sau 5 lần lỗi chuyển sang DLQ và bật alarm |
-| Đợt dồn tải chiếm hết Lambda (10 với tài khoản mới) | Giới hạn tốc độ API và giới hạn số luồng của processor; dự kiến xin nâng quota |
-| Báo động quá nhiều | Alarm theo *tỷ lệ* trễ kéo dài, không theo số đếm thô |
-| Lộ thông tin dùng để deploy | Không lưu key; OIDC gắn với ID của repository và environment đã duyệt; permissions boundary |
-| Truy vấn chạy mất kiểm soát tốn tiền | Workgroup Athena giới hạn 1 GB mỗi truy vấn |
-| Số liệu gây hiểu nhầm | Loại vận đơn demo và kiểm thử; ghi rõ giới hạn của các trường giả lập và dữ liệu Brazil |
-| Code do AI tạo ra bị sai | Review code, hơn 200 test tự động có mutation test, và kiểm thử chaos trên hệ thống thật |
+| Nguồn đổi API hoặc đổi nền tảng | Metric tỷ lệ nguồn thành công và alarm. Thực tế đã có một nguồn chuyển từ Lever sang Ashby và trả lỗi 404 từ 6/11 mà em phát hiện muộn, nên cần thêm cảnh báo khi một nguồn trả về rỗng |
+| Công bố dữ liệu sai | Bảy quy tắc Glue Data Quality; chỉ đổi con trỏ "latest" khi đạt |
+| Hai lượt chạy chồng nhau | Khóa DynamoDB và Lambda lock janitor |
+| Chi phí tăng ngoài ý muốn | Giới hạn quét Athena, thời hạn lưu dữ liệu, Budgets cảnh báo ở 80% |
+| Quyền quá rộng | Mỗi job một role, IAM Access Analyzer, Checkov trong CI |
+| Code do AI gợi ý bị sai | Em tự review, test tự động, và kiểm tra hành vi thật trên AWS trước khi chấp nhận |
+| Hiểu nhầm số liệu | Ghi rõ dữ liệu chỉ là mẫu từ 36 board đã cấu hình, không đại diện cho toàn bộ thị trường |
 
 ## 10. Sản phẩm bàn giao
 
-- Mã nguồn, SAM template và workflow CI/CD trong repository `ontime-radar`.
-- Sơ đồ kiến trúc (draw.io, icon AWS).
-- Hệ thống đang chạy với dashboard web, alarm và phát lại dữ liệu hằng ngày.
-- Workshop song ngữ gồm các bước triển khai, kiểm thử, chi phí và dọn dẹp.
-- Bằng chứng: kết quả daily-check, báo cáo kiểm thử chaos và ảnh chụp màn hình.
-- Video demo *(đang làm)*.
-- Báo cáo chi phí *(đang làm)*.
+- Repository mã nguồn: Terraform, script Glue, Lambda, dashboard Streamlit và test: <https://github.com/Viluoicode/Job-Market-Pipeline-cloud>
+- Sơ đồ kiến trúc draw.io (bản export ở mục 4).
+- Workshop từng bước ở mục 5.1 của báo cáo này.
+- Bằng chứng chạy thật: 68/68 lượt chạy theo lịch thành công từ 15/09 đến 21/11/2026; snapshot ngày 21/11 có 8.672 tin đang mở từ 467 công ty, lấy đủ 36/36 board.
+- Bảng chi phí đo được và bản AWS Pricing Calculator (bổ sung ở Tuần 23).

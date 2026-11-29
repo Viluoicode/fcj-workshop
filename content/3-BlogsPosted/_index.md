@@ -1,19 +1,22 @@
 ---
 title: "Blogs Posted"
-date: 2024-01-01
+date: 2026-11-27
 weight: 3
 chapter: false
 pre: " <b> 3. </b> "
 ---
 
+The posts below were published on [AWS Study Group](https://www.facebook.com/groups/awsstudygroupfcj) during the internship.
 
-This section will list and introduce the blogs you have posted to [AWS Study Group](https://www.facebook.com/groups/awsstudygroupfcj). For example:
+### [Blog 1 - "It works on my machine": lessons from moving a project to AWS](3.1-Blog1/)
 
-###  [Blog 1 - SESSION POLICIES IN AMAZON EKS POD IDENTITY](3.1-Blog1/)
-This blog introduces the newly added session policies feature in Amazon EKS Pod Identity, which allows you to narrow IAM permissions flexibly and precisely for each pod without needing to create multiple separate IAM roles. This is an important step forward that helps apply the principle of least privilege more effectively in large-scale Kubernetes environments.
+Times when code that ran fine locally failed on AWS in the Job Market project: IAM blocking a Spark marker file, different PySpark versions on my laptop and on Glue, and time zones. I picked this topic because beginners hit these problems often, yet they are rarely written about.
 
-###  [Blog 2 - ...](3.2-Blog2/)
-This blog introduces the newly added session policies feature in Amazon EKS Pod Identity, which allows you to narrow IAM permissions flexibly and precisely for each pod without needing to create multiple separate IAM roles. This is an important step forward that helps apply the principle of least privilege more effectively in large-scale Kubernetes environments.
+### [Blog 2 - Terraform or AWS SAM? Notes from using both](3.2-Blog2/)
 
-###  [Blog 3 - ...](3.3-Blog3/)
-This blog introduces the newly added session policies feature in Amazon EKS Pod Identity, which allows you to narrow IAM permissions flexibly and precisely for each pod without needing to create multiple separate IAM roles. This is an important step forward that helps apply the principle of least privilege more effectively in large-scale Kubernetes environments.
+A comparison of Terraform (Job Market) and AWS SAM (OnTime Radar) from real use: how state is kept, `terraform plan`, the 40-resource SAM stack, a `.gitignore` mistake that nearly leaked a secret, and turning schedules off for the first deployment. I picked the topic because "which tool should I use" is a common question for people new to infrastructure as code.
+
+### [Blog 3 - *(To add: title)*](3.3-Blog3/)
+
+*(To add: 2–3 sentences on what the post covers and why you picked the topic.)*
+

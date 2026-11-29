@@ -1,28 +1,41 @@
 ---
 title: "Blog 1"
-date: 2024-01-01
+date: 2026-11-27
 weight: 1
 chapter: false
 pre: " <b> 3.1. </b> "
 ---
 
-# SESSION POLICIES TRONG AMAZON EKS POD IDENTITY
+# "Trên máy mình chạy được mà": mấy bài học khi đưa dự án lên AWS
 
-Amazon EKS Pod Identity vừa bổ sung tính năng session policies, cho phép bạn thu hẹp quyền IAM một cách linh hoạt và chính xác cho từng pod mà không cần tạo thêm nhiều IAM roles riêng biệt. Đây là bước tiến quan trọng giúp áp dụng nguyên tắc least privilege hiệu quả hơn trong môi trường Kubernetes quy mô lớn.
+| | |
+|---|---|
+| **Ngày đăng** | 27/11/2026 |
+| **Link bài trên AWS Study Group** | [Xem bài trên AWS Study Group](https://www.facebook.com/groups/awsstudygroupfcj/permalink/2351506108947681/) |
+| **Loại bài** | Bài tự viết, dựa trên dự án Job Market AWS Pipeline (mục 5.1) |
 
-Các điểm chính cần nắm:
+## Bài viết nói về gì
 
-* Session policy là một IAM policy inline được chỉ định khi tạo hoặc cập nhật Pod Identity association.
-* Quyền hiệu quả = intersection (giao) giữa permissions của IAM role và session policy → session policy chỉ có thể thu hẹp, không thể mở rộng quyền.
-* Giúp tránh tình trạng over-permissioning khi reuse chung một IAM role cho nhiều workloads có nhu cầu khác nhau.
-* Hỗ trợ cả same-account và cross-account (qua IAM role chaining).
-* Giảm đáng kể số lượng IAM roles cần quản lý, tránh chạm giới hạn quota IAM trong cluster lớn.
-* Cấu hình dễ dàng qua AWS Management Console, AWS CLI hoặc AWS SDK khi tạo association giữa Kubernetes ServiceAccount và IAM role.
+Bài kể lại những lần code đã chạy ổn trên máy cá nhân nhưng lại lỗi khi đưa lên AWS, trong lúc tôi làm pipeline thu thập và phân tích tin tuyển dụng (S3, Glue, Step Functions, Athena). Người đọc mà tôi hướng tới là các bạn mới học AWS, nên bài ít thuật ngữ và tập trung vào câu chuyện.
 
-Tính năng này đặc biệt hữu ích khi bạn có nhiều ứng dụng chạy trên cùng một IAM role nhưng cần giới hạn quyền khác nhau (ví dụ: một pod chỉ đọc S3 bucket cụ thể, pod khác chỉ gọi một số API nhất định).
+![Sơ đồ kiến trúc Job Market AWS Pipeline](../../../images/5-Workshop/5.1-JobMarket/architecture.png)
 
-...Hình ảnh...
+## Các ý chính
 
-...Link...
+**1. Chạy lần đầu thì được, chạy lại thì bị chặn.** Mỗi Glue job chỉ được ghi vào đúng thư mục của nó. Lần ghi đầu trong ngày không sao, nhưng khi chạy lại để ghi đè, Spark tạo thêm một file đánh dấu nằm ngoài thư mục được cấp quyền, nên bị `AccessDenied`. Thay vì mở quyền cho cả bucket, tôi chỉ cho phép thêm đúng mấy file đánh dấu đó.
 
-...Hướng dẫn...
+![Lượt chạy lại bị lỗi AccessDenied trên Glue console; account ID đã được che](../../../images/5-Workshop/5.1-JobMarket/glue-accessdenied.jpg)
+
+**2. Cùng một đoạn code, máy chạy được còn AWS thì không.** Máy tôi chạy Spark 3.5, còn Glue 4.0 chạy PySpark 3.3, bản có một lỗi đã được sửa ở bản mới hơn. Test trên máy vì vậy không bắt được. Lỗi này không gây hại vì lúc đó bản mới đang chạy song song với bản cũ để so sánh. Tôi sửa cách ghi và thêm một test mô phỏng đúng phiên bản trên AWS.
+
+![Bản ghi lỗi Column is not iterable, dòng code đã sửa và kết quả test trước và sau](../../../images/5-Workshop/5.1-JobMarket/iceberg-spark33.png)
+
+**3. Những khác biệt nhỏ khác giữa máy và AWS:** máy theo giờ Việt Nam còn AWS theo UTC, nên lượt chạy 1 giờ sáng ở Việt Nam vẫn thuộc ngày hôm trước; công cụ lint muốn dùng cú pháp Python mới mà Glue (Python 3.9) chưa hỗ trợ; và trên AWS mỗi phần chỉ được làm đúng việc của nó.
+
+**4. Ba bước tôi luôn làm trước khi đưa lên AWS:** test với đúng phiên bản AWS đang dùng, kiểm tra trước quyền của từng job, và chạy bản mới song song với bản cũ rồi so kết quả trước khi chuyển hẳn.
+
+![Kết quả script kiểm tra quyền IAM](../../../images/5-Workshop/5.1-JobMarket/check-permissions.png)
+
+## Điều tôi học được khi viết bài
+
+Khi viết lại cho người mới đọc, tôi phải tự giải thích được vì sao lỗi xảy ra mà không dựa vào thuật ngữ. Việc đó giúp tôi hiểu rõ hơn rằng code chạy được trên máy chỉ chứng minh logic đúng, còn môi trường chạy (phiên bản, quyền, múi giờ) là một phần của hệ thống và cũng cần được kiểm tra.

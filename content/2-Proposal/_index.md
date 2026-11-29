@@ -1,128 +1,136 @@
 ---
-title: "Project Proposal"
-date: 2026-11-16
+title: "Proposal"
+date: 2026-09-21
 weight: 2
 chapter: false
 pre: " <b> 2. </b> "
 ---
 
-# Project Proposal - OnTime Radar (Shipment SLA Service)
+# Project Proposal - Job Market AWS Pipeline
 
 ## 1. Summary
 
-OnTime Radar is a serverless service on AWS for online shops that ship through several carriers. It receives status webhooks from every carrier, turns them into one trustworthy timeline per shipment, warns staff by email when deliveries start running late, and reports the on-time rate per carrier and region. A web dashboard with login gives customer service and managers what each of them needs.
+Job Market AWS Pipeline is a data pipeline that runs every night on AWS. It pulls job postings from the public APIs of several hiring platforms, keeps the raw copy, cleans and de-duplicates the data, and produces analysis tables that answer questions such as which roles are in demand, which companies hire the most, and how many postings allow remote work.
 
-The project runs on real traffic. A scheduled job replays about 98,000 historical orders from the public Olist e-commerce dataset as carrier webhooks, every 15 minutes, so the system is tested on realistic volume rather than a few hand-made requests.
-
-This is my second internship project. The first one, Job Market AWS Pipeline (a batch data pipeline), is kept in the Workshop as an additional case study.
+I came up with the idea and built a first prototype on my own in late June 2026, before the internship. The pipeline has been running on AWS on a nightly schedule since 15 September 2026. In the project phase of the internship (from Week 13), I used what I learned in the twelve theory weeks to redefine the scope, redesign the architecture, tighten security, and add data quality checks, monitoring, and tests.
 
 ## 2. Problem
 
-A small or medium online shop in Vietnam often uses two to four carriers at the same time. Every carrier uses its own status codes, its own tracking website, and its own webhook format. The shop pays for this every day:
+The easiest way to see what the market is hiring for is a script that downloads postings. But a script that finishes without errors does not tell you much:
 
-| Pain | Consequence |
+| Difficulty | What goes wrong if it is ignored |
 |---|---|
-| Staff check several carrier websites to track one order | slow answers to customers |
-| A late parcel is noticed only when the customer complains | bad reviews and returns |
-| There is no on-time data per carrier or region | carriers are chosen by feel, and there is nothing to negotiate with |
-| Webhooks arrive twice or in the wrong order | the order status jumps backwards and staff stop trusting it |
+| Each platform (Greenhouse, Lever, Ashby, Arbeitnow) returns data in its own shape | sources cannot be combined or compared |
+| A source can fail, move, or return nothing | the count drops and nobody knows whether the market or the source changed |
+| The same posting shows up several times, or is removed and re-posted | numbers are double-counted |
+| Unchecked data gets used | reports are wrong and nobody notices |
+| Running it on a personal laptop | runs get forgotten, or two runs overwrite each other |
 
-## 3. Objectives and Success Criteria
+## 3. Objectives and success criteria
 
 ### Objectives
 
-1. Accept webhooks from three carriers (GHN, GHTK, J&T; simulated formats) and map them onto one set of eight statuses.
-2. Process each shipment's events in order, ignore duplicates, and refuse impossible status changes.
-3. Give a full shipment timeline in one API call.
-4. Detect a rising late-delivery rate and email the operations team.
-5. Report the on-time rate by carrier, region, and week.
-6. Provide a web dashboard with two roles: customer service and manager.
-7. Deploy everything as code, automatically, without long-lived access keys.
+1. Collect postings every day from a configured list of boards, without depending on a personal machine.
+2. Keep the raw copy of every collection so any record can be traced back to its source.
+3. Normalise everything into one structure, remove duplicates, and track each posting's lifecycle (first seen, last seen, open or closed).
+4. Publish data only after it passes quality checks.
+5. Build analysis tables that can be queried in SQL by role, company, location, and work mode.
+6. Never let two runs write at the same time, and release the lock automatically when a run stops halfway.
+7. Tell me when the pipeline fails or the data goes stale, without anyone watching a screen.
+8. Write all infrastructure in Terraform so it can be rebuilt and torn down.
 
 ### Success criteria
 
 | Criterion | How it is checked |
 |---|---|
-| No wrong final status when events are duplicated or shuffled | Chaos test against the deployed API: 0 differences from an independent answer key |
-| No event lost | Replayer `Failed = 0`; dead-letter queue empty |
-| A late-delivery problem reaches a person without anyone watching a screen | Alarm → SNS email, tested with the demo script |
-| A customer-service account cannot see management reports | 401/403 permission matrix checked on the live API |
-| Reports cost little to run | Athena query cap of 1 GB; cache hit rate measured |
-| The system can be rebuilt and removed from code | One SAM template; documented cleanup |
+| The pipeline runs reliably on schedule | Step Functions history: successful runs out of total runs |
+| Unchecked data is never published | The "latest" pointer only moves when Glue Data Quality passes; there is a test for the failing case |
+| A broken source is noticed | Source success-rate metric and an alarm through SNS |
+| Two runs never overwrite each other | DynamoDB lock; a Lambda clears stuck locks |
+| Permissions are minimal | One role per job; checked with IAM Access Analyzer and Checkov in CI |
+| Cost is low and measured | Cost per run compared with Cost Explorer |
 
-## 4. Proposed Architecture
+## 4. Proposed architecture
 
-![OnTime Radar architecture: webhooks through API Gateway, SQS FIFO, Lambda processor, DynamoDB and S3; dashboard on CloudFront with Cognito; Athena reports; CloudWatch and SNS alerts; GitHub Actions deploys through OIDC](../images/5-Workshop/5.1-OnTimeRadar/architecture.png)
+![Job Market AWS Pipeline architecture: EventBridge starts Step Functions at 01:00, Step Functions holds a lock in DynamoDB and runs three Glue jobs (ingest, bronze to silver, silver to gold); data sits in an S3 data lake with bronze, silver, gold_iceberg and control prefixes; Athena reads through the Data Catalog; a health-check Lambda, CloudWatch alarms and SNS send email; a local Streamlit dashboard reads only, through AssumeRole](../images/5-Workshop/5.1-JobMarket/architecture.png)
 
-The system has three flows:
+The system runs in ap-southeast-1 and has three main flows:
 
-- **Events in:** carrier webhook → API Gateway → Lambda adapter → SQS FIFO (one group per shipment) → Lambda processor → DynamoDB (status + history in one transaction) and an S3 event lake.
-- **Staff dashboard:** browser → CloudFront → private S3 website; sign-in with Cognito; API Gateway checks the token; lookups read DynamoDB, and reports run in Athena over the event lake.
-- **Alerts:** processor metrics → CloudWatch alarm on the late rate and on the dead-letter queue → SNS email.
+- **Data flow:** EventBridge starts Step Functions at 01:00 each day. Step Functions takes a lock in DynamoDB and then runs three Glue jobs in turn: fetch postings from the APIs into `bronze/`, clean and quality-check them into `silver/`, and write the analysis tables as Apache Iceberg into `gold_iceberg/`. At the end, the pipeline records the published version in `control/`.
+- **Read flow:** the Streamlit dashboard runs on my laptop, takes a read-only role through AssumeRole, and queries the Gold tables with Athena through the Glue Data Catalog.
+- **Monitoring flow:** a health-check Lambda runs every 15 minutes, reads the state in `control/`, and pushes metrics to CloudWatch. Alarms send email through SNS. AWS Budgets sends an email when spending reaches 80% of the monthly budget.
 
-Deployment: GitHub Actions runs the tests, waits for my approval, gets a temporary role through OIDC, and runs `sam deploy`.
+## 5. AWS services and why they were chosen
 
-## 5. AWS Services and Why
-
-| Service | Role in the system | Why this one |
+| Service | Role | Why |
 |---|---|---|
-| Amazon API Gateway (HTTP API) | entry point for webhooks and the dashboard | JWT check, throttling, and CORS without a server |
-| AWS Lambda (.NET 10, arm64) | adapters, processor, replayer | pay per use; arm64 is about 20% cheaper |
-| Amazon SQS FIFO + DLQ | keep each shipment's events in order | ordering per message group, with parallel groups |
-| Amazon DynamoDB (on-demand) | current status and history | transactions and conditional writes for idempotency |
-| Amazon S3 | event lake, dataset, website files | cheap and durable |
-| AWS Glue Data Catalog + Amazon Athena | SLA reports with SQL | no database server; partition projection, so no crawler |
-| Amazon EventBridge Scheduler | runs the replayer every 15 minutes | simple managed schedule |
-| Amazon Cognito | staff login and roles | managed sign-in, groups, and optional MFA |
-| Amazon CloudFront | serves the dashboard over HTTPS | keeps the bucket private through OAC, adds security headers |
-| Amazon CloudWatch + Amazon SNS | metrics, logs, alarms, email | built-in and cheap at this scale |
-| AWS IAM + AWS SAM / CloudFormation | permissions and infrastructure as code | least privilege, a permissions boundary, and repeatable deploys |
+| Amazon S3 | data lake split into bronze, silver, gold_iceberg, and control prefixes | cheap, durable, clear separation of layers |
+| AWS Glue (Python Shell and Spark) | collecting and transforming data | no servers to manage; Python Shell is light enough for API calls |
+| AWS Glue Data Quality | seven rules on the Silver layer | stops bad data before it is published |
+| Apache Iceberg + Glue Data Catalog | Gold tables | every write is a snapshot, so the published version can be read back exactly |
+| AWS Step Functions | orchestration | built-in retries, timeouts, and a history of every run |
+| Amazon EventBridge | daily schedule and health-check schedule | simple, serverless |
+| Amazon DynamoDB | writer lock | conditional writes let only one run hold the lock |
+| AWS Lambda | clearing stuck locks, health checks | small, short tasks |
+| Amazon Athena | SQL on Gold | pay per data scanned, with a scan limit on the workgroup |
+| Amazon CloudWatch + Amazon SNS | metrics, alarms, email | built in and cheap at this scale |
+| AWS Budgets | cost alert | warns before the budget is exceeded |
+| AWS IAM | one role per job, a read-only role for the dashboard | least privilege; a problem in one job does not spread |
 
-## 6. Security and Operations
+The infrastructure is written in Terraform with its state stored in S3. CI runs the tests, ruff, and Checkov before a change goes in.
 
-- Staff log in through Cognito (authorization code + PKCE). The gateway rejects bad tokens (401), and the Lambda rejects the wrong role (403).
-- Carriers authenticate with a webhook secret. Input is validated, and bad input gets 400.
-- The website bucket is private, CloudFront adds HSTS, CSP, and other security headers, and only GET requests from the dashboard's own domain are allowed by CORS.
-- Every role carries a permissions boundary. Deployments use OIDC with an approval step, and no access key is stored anywhere.
-- API throttling of 10 requests per second per route protects the account's Lambda concurrency.
-- A daily health-check script and two alarms cover the replayer, queues, Lambdas, the event lake, the API, and the website.
+## 6. Security and operations
+
+- Each Glue job, Step Functions, EventBridge, the health check, and the dashboard has its own role that can only touch the prefixes and resources it needs.
+- Buckets are private, encrypted, and versioned, and only accept HTTPS.
+- The dashboard only reads the published version and refuses to show data that is stale, still being written, or has just been replaced.
+- The DynamoDB lock stops two runs from writing together; the lock-janitor Lambda releases the lock once the run holding it has ended.
+- Temporary data has a retention period: Bronze 30 days, Athena results 7 days, Glue logs 30 days.
+- The Athena workgroup has a scan limit, so a badly written query cannot cost much.
 
 ## 7. Timeline
 
-The project started on 16 November 2026 (Week 21). Workshop submission is due by 16 December.
-
 | Week | Dates | Work | Status |
 |---|---|---|---|
-| 21 | 16/11 – 22/11 | Webhooks, FIFO processing, DynamoDB, S3 lake, replayer, Athena reports, Cognito, dashboard on CloudFront, alarms, CI/CD through OIDC, security review fixes | Done |
-| 22 | 23/11 – 27/11 | Chaos testing against the deployed API, known limitations, evidence collection | In progress |
-| 23 | 30/11 – 04/12 | Cost report (Cost Explorer + Pricing Calculator), demo video | Planned |
-| 24 | 07/12 – 11/12 | Final workshop review, report, and submission | Planned |
+| Before the internship | late 06/2026 | First prototype | Exists |
+| 13 | 21/09 – 25/09 | Redefine the problem, scope, requirements, and AWS architecture | Done |
+| 14 | 28/09 – 02/10 | Automated tests, dashboard reader, one role per step, security checks | Done |
+| 15–16 | 05/10 – 16/10 | Review Silver (identity, lifecycle, quality) and Gold, Catalog, Athena | Done |
+| 17–18 | 19/10 – 30/10 | Architecture diagram, comparison with Terraform, monitoring review | Done |
+| 19–20 | 02/11 – 13/11 | Full project review, Workshop documentation | Done |
+| 21–22 | 16/11 – 27/11 | Terraform state in S3, lock janitor, Checkov, parallel ingestion, Gold moved to Iceberg and crawler removed | Done |
+| 23 | 30/11 – 04/12 | Re-measure cost without the crawler, save an AWS Pricing Calculator estimate, add console screenshots | Planned |
+| 24 | 07/12 – 11/12 | Final Workshop review and submission | Planned |
 
 ## 8. Budget
 
-With the replayer sending about 1,900 orders (about 9,000 events) a day, the early estimate is **USD 3–5 per month**, mostly DynamoDB writes. The design keeps cost low with serverless services on arm64, on-demand DynamoDB, no VPC or NAT gateway, a 1 GB cap per Athena query, a two-layer report cache, and 14-day log retention.
+Cost was measured with `scripts/run_metrics.py` over 7 runs (14–20 November 2026) and checked against Cost Explorer, at list price before credits:
 
-This is an estimate, not a bill. The final report will include measured Cost Explorer figures and a saved AWS Pricing Calculator estimate based on them.
+| Item | Per run |
+|---|---:|
+| Glue jobs (3 jobs) | about 0.064 USD |
+| Glue crawler | about 0.049 USD |
+| Lambda, Step Functions, EventBridge, alarms | within the free tier |
+| S3, DynamoDB | a few cents per day |
 
-## 9. Risks and Mitigations
+With one run a day, Glue costs about **3.4 USD per month**. The crawler was removed on 23 November, so the estimate is now about **2 USD per month**. This will be measured again in Week 23 and saved as an AWS Pricing Calculator estimate.
+
+## 9. Risks and mitigations
 
 | Risk | Mitigation |
 |---|---|
-| Duplicate or out-of-order webhooks | FIFO per shipment, deterministic event IDs, version check, and status rules |
-| A message that keeps failing | Partial batch failure; after 5 attempts it goes to the DLQ, which raises an alarm |
-| A traffic burst uses all Lambda capacity (10 in a new account) | API throttling and a processor concurrency limit; a quota increase is planned |
-| Alert fatigue | Alarm on a sustained late *rate*, not a raw count |
-| A leaked deploy credential | No stored keys; OIDC bound to repository IDs and the approved environment; permissions boundary |
-| An expensive runaway query | Athena workgroup cap of 1 GB per query |
-| Misleading numbers | Demo and test shipments are excluded; limitations of the simulated fields and the Brazilian data are documented |
-| AI-generated code that is wrong | Code review, more than 200 automated tests including mutation checks, and a chaos test on the live system |
+| A source changes its API or platform | Source success-rate metric and alarm. One source did move from Lever to Ashby and returned 404 from 6 November before I noticed, so an alert for a source that suddenly returns nothing is still needed |
+| Wrong data gets published | Seven Glue Data Quality rules; the "latest" pointer only moves when they pass |
+| Two runs overlap | DynamoDB lock and the lock-janitor Lambda |
+| Unexpected cost | Athena scan limit, retention periods, Budgets alert at 80% |
+| Permissions too broad | One role per job, IAM Access Analyzer, Checkov in CI |
+| AI-suggested code is wrong | My own review, automated tests, and checking the real behaviour on AWS before accepting it |
+| Numbers are misread | State clearly that the data is a sample from 36 configured boards, not the whole market |
 
 ## 10. Deliverables
 
-- Source code, the SAM template, and the CI/CD workflows in the `ontime-radar` repository.
-- Architecture diagram (draw.io, AWS icons).
-- A running system with the web dashboard, alarms, and daily replay.
-- A bilingual Workshop with deployment, testing, cost, and cleanup steps.
-- Evidence: daily-check outputs, a chaos test report, and screenshots.
-- A demo video *(in progress)*.
-- A cost report *(in progress)*.
+- Source repository with Terraform, Glue scripts, Lambdas, the Streamlit dashboard, and tests: <https://github.com/Viluoicode/Job-Market-Pipeline-cloud>
+- The draw.io architecture diagram (exported in section 4).
+- The step-by-step Workshop in section 5.1 of this report.
+- Evidence from real runs: 68 of 68 scheduled runs succeeded between 15 September and 21 November 2026; the 21 November snapshot holds 8,672 open postings from 467 companies, collected from all 36 boards.
+- The measured cost table and an AWS Pricing Calculator estimate (added in Week 23).
