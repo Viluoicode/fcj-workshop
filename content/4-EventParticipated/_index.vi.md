@@ -8,7 +8,7 @@ pre: " <b> 4. </b> "
 
 Trong thời gian thực tập, em đã tham gia ba sự kiện của AWS: một chuỗi ba buổi thực hành điều tra sự cố tại văn phòng AWS, một ngày hội thảo kết thúc bằng workshop thực hành về AI agent, và một ngày hội cộng đồng nơi các kỹ sư doanh nghiệp và các bạn thực tập sinh chia sẻ kinh nghiệm. Trang của từng sự kiện ghi lại nội dung được trình bày, phần em đã thực hành, những điều học được và hình ảnh trong ngày.
 
-### [Event 1](4.1-Event1/)
+### [Event 1](4.1-event1/)
 &emsp;**Tên sự kiện:** Prove It: Agentic Cloud Investigation Series
 
 &emsp;**Thời gian:** 09:00–12:00 ngày 05, 12 và 19/09/2026
@@ -19,7 +19,7 @@ Trong thời gian thực tập, em đã tham gia ba sự kiện của AWS: một
 
 
 
-### [Event 2](4.2-Event2/)
+### [Event 2](4.2-event2/)
 &emsp;**Tên sự kiện:** AWS for Software & Financial Services Companies Day
 
 &emsp;**Thời gian:** Thứ Năm, ngày 08/10/2026
@@ -30,7 +30,7 @@ Trong thời gian thực tập, em đã tham gia ba sự kiện của AWS: một
 
 ---
 
-### [Event 3](4.3-Event3/)
+### [Event 3](4.3-event3/)
 &emsp;**Tên sự kiện:** First Cloud AI Journey: Community Day
 
 &emsp;**Thời gian:** Thứ Bảy, ngày 31/10/2026

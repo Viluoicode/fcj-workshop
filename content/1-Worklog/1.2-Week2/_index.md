@@ -15,7 +15,7 @@ pre: " <b> 1.2. </b> "
 
 | Day | Task | Start Date | Completion Date | Reference Material |
 | --- | --- | --- | --- | --- |
-| Mon | - Read an introduction to cloud computing and compared running my own servers (on-premises) with renting them in the cloud <br> - Wrote down IaaS, PaaS, and SaaS with one example each | 06/07/2026 | 06/07/2026 | <https://aws.amazon.com/what-is/cloud-computing/> |
+| Mon | - Read an introduction to cloud computing and compared running my own servers (on-premises) with renting them in the cloud <br> - Wrote down IaaS, PaaS, and SaaS with one example each | 06/07/2026 | 06/07/2026 | <https://aws.amazon.com/what-is-cloud-computing/> |
 | Tue | - Read how AWS splits its infrastructure into Regions, Availability Zones, and edge locations | 07/07/2026 | 07/07/2026 | <https://aws.amazon.com/about-aws/global-infrastructure/> |
 | Wed | - Browsed the AWS service catalogue by group (compute, storage, database, networking, security, management) to see what lies ahead | 08/07/2026 | 08/07/2026 | <https://aws.amazon.com/products/> |
 | Thu | - Read the shared responsibility model and listed which tasks belong to AWS and which belong to the customer | 09/07/2026 | 09/07/2026 | <https://aws.amazon.com/compliance/shared-responsibility-model/> |

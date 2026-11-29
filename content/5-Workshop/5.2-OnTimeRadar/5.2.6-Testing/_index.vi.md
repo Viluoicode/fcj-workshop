@@ -45,10 +45,10 @@ Kết quả lúc 18:16 ngày 23/11/2026:
 | 6 | Event lake hôm nay | 688 file trong `events/dt=2026-11-23/` |
 | 7 | CloudWatch alarm | cả hai OK |
 | 8 | API | `/health` trả 200, báo cáo không có token trả 401 |
-| 9 | Website | HTTP 200, đủ 4/4 header bảo mật |
+| 9 | Website | HTTP 200, đủ 4/4 header mà lệnh này kiểm tra (Referrer-Policy xem ở 5.2.5) |
 | 10 | Email cảnh báo | 1 đăng ký đã xác nhận |
 
-Cả 11 dòng đều đạt.
+Mọi hạng mục đều đạt. Lệnh in ra 11 dòng vì hạng mục 3 chiếm hai dòng.
 
 ## Kiểm thử tự động
 
@@ -69,17 +69,21 @@ GitHub Actions chạy build, test và `sam validate --lint` ở mỗi lần push
 
 ## Kiểm thử chaos trên API đã deploy
 
-Ngày 23/11, tôi gửi lưu lượng cố ý lộn xộn tới API thật rồi so trạng thái cuối cùng với một bộ đáp án được tạo riêng:
+Kiểm thử này gửi lưu lượng cố ý lộn xộn tới API thật, rồi so trạng thái cuối cùng với một bộ đáp án được tạo riêng. Tôi chạy lần đầu ngày 23/11. Khi đọc lại kết quả, tôi thấy mọi bản trùng đều đến trong vòng 5 phút nên bị SQS loại hết, tức là lớp chặn trùng ở DynamoDB chưa được thử trên AWS. Vì vậy ngày 24/11 tôi thêm một đợt cuối: gửi lại 50 bản khi đã quá 5 phút.
 
-| Mục | Giá trị |
-|---|---|
-| Vận đơn / sự kiện khác nhau | 87 / 480 |
-| Webhook đã gửi | 2.375: mỗi sự kiện khoảng 5 lần, xáo trộn thứ tự trong từng vận đơn, cộng thêm 24 payload hỏng |
-| Nhận (202) / từ chối (400) | 2.351 / 24, đúng như kỳ vọng |
-| Bản ghi lịch sử trong DynamoDB | 480, mỗi sự kiện một bản |
-| Sai lệch so với đáp án | **0** |
-| DLQ trước → sau | 0 → 0 |
-| Thời gian từ lúc nhận đến lúc xử lý xong, p50 / p95 / max | 17 / 40 / 192 ms |
+| Mục | 23/11, 11:42 UTC | 24/11, 12:12 UTC |
+|---|---|---|
+| Vận đơn / sự kiện khác nhau | 87 / 480 | 92 / 518 |
+| Webhook đã gửi, tính cả payload hỏng | 2.375 (24 hỏng) | 2.533 (25 hỏng) |
+| Số bản trung bình mỗi sự kiện | khoảng 4,9 | khoảng 4,8 |
+| Nhận (202) / từ chối (400) | 2.351 / 24 | 2.508 / 25 |
+| Bản gửi lại sau 5 phút bị DynamoDB chặn | chưa có đợt này | 50 / 50 |
+| Bản ghi lịch sử trong DynamoDB | 480, mỗi sự kiện một bản | 518, mỗi sự kiện một bản |
+| Sai lệch so với đáp án | **0** | **0** |
+| DLQ trước → sau | 0 → 0 | 0 → 0 |
+| Thời gian từ lúc nhận đến lúc xử lý xong, p50 / p95 / max | 17 / 40 / 192 ms | 17 / 42 / 519 ms |
+
+Trước lượt 12:12 còn một lượt **không đạt** lúc 11:42 UTC ngày 24/11: chỉ 41/50 bản gửi lại được DynamoDB nhận ra là trùng, và 6 webhook bị từ chối với mã 429 sau khi đã thử đủ số lần. Trạng thái và lịch sử vẫn khớp đáp án, nên tôi đọc log trước khi kết luận. Lỗi nằm ở công cụ kiểm thử. Giữa lượt, việc gửi bị gián đoạn khoảng 5 phút (chưa xác nhận được nguyên nhân, có thể do máy ngủ), sau đó công cụ gửi dồn để đuổi kịp lịch và vượt giới hạn của API Gateway. Công cụ cũng tính mốc 5 phút từ bản đầu tiên thay vì bản cuối cùng, nên 9 bản gửi lại vẫn nằm trong một cửa sổ chống trùng mới của SQS và bị loại trước khi tới DynamoDB. Tôi sửa hai chỗ này rồi chạy lại lúc 12:12.
 
 Dữ liệu kiểm thử dùng mã vận đơn bắt đầu bằng `DEMO`, nên không ảnh hưởng tới báo cáo SLA.
 

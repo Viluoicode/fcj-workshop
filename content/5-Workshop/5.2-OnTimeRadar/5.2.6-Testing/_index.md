@@ -45,10 +45,10 @@ Result on 23 November 2026 at 18:16:
 | 6 | Event lake today | 688 files in `events/dt=2026-11-23/` |
 | 7 | CloudWatch alarms | both OK |
 | 8 | API | `/health` 200, report without token 401 |
-| 9 | Website | HTTP 200, 4 of 4 security headers |
+| 9 | Website | HTTP 200, 4 of the 4 security headers this command checks (for Referrer-Policy see 5.2.5) |
 | 10 | Alert email | 1 confirmed subscription |
 
-All 11 lines passed.
+Every check passed. The command prints 11 lines because check 3 takes two.
 
 ## Automated Tests
 
@@ -69,17 +69,21 @@ GitHub Actions runs the build, the tests, and `sam validate --lint` on every pus
 
 ## Chaos Test Against the Deployed API
 
-On 23 November I sent deliberately messy traffic to the real API and compared the final state with an answer key that was generated separately:
+This test sends deliberately messy traffic to the real API and compares the final state with an answer key generated separately. I first ran it on 23 November. Reading the result again, I saw that every copy had arrived within 5 minutes and been dropped by SQS, so the DynamoDB layer had not been exercised on AWS. On 24 November I therefore added a last phase: 50 copies resent after more than 5 minutes.
 
-| Item | Value |
-|---|---|
-| Shipments / distinct events | 87 / 480 |
-| Webhooks sent | 2,375: each event about 5 times, shuffled within each shipment, plus 24 broken payloads |
-| Accepted (202) / rejected (400) | 2,351 / 24, exactly as expected |
-| History items in DynamoDB | 480, one per event |
-| Differences from the answer key | **0** |
-| DLQ before → after | 0 → 0 |
-| Time from receive to processed, p50 / p95 / max | 17 / 40 / 192 ms |
+| Item | 23 Nov, 11:42 UTC | 24 Nov, 12:12 UTC |
+|---|---|---|
+| Shipments / distinct events | 87 / 480 | 92 / 518 |
+| Webhooks sent, including broken payloads | 2,375 (24 broken) | 2,533 (25 broken) |
+| Average copies per event | about 4.9 | about 4.8 |
+| Accepted (202) / rejected (400) | 2,351 / 24 | 2,508 / 25 |
+| Copies resent after 5 minutes and stopped by DynamoDB | not part of this run | 50 / 50 |
+| History items in DynamoDB | 480, one per event | 518, one per event |
+| Differences from the answer key | **0** | **0** |
+| DLQ before → after | 0 → 0 | 0 → 0 |
+| Time from receive to processed, p50 / p95 / max | 17 / 40 / 192 ms | 17 / 42 / 519 ms |
+
+One run before that, at 11:42 UTC on 24 November, **did not pass**: DynamoDB recognised only 41 of the 50 resent copies as duplicates, and 6 webhooks were refused with status 429 after all retries. The state and history still matched the answer key, so I read the logs before drawing a conclusion. The fault was in the test tool. Sending paused for about 5 minutes mid-run (cause not confirmed, possibly the laptop going to sleep), and the tool then sent in a burst to catch up, exceeding the API Gateway limit. It also counted the 5 minutes from the first copy instead of the last one, so 9 resent copies fell into a new SQS deduplication window and were dropped before reaching DynamoDB. I fixed both and ran the test again at 12:12.
 
 The test data used `DEMO` tracking codes, so it does not affect the SLA reports.
 

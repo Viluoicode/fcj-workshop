@@ -8,7 +8,7 @@ pre: " <b> 4. </b> "
 
 During the internship I took part in three AWS events: a three-session, hands-on investigation series at the AWS office, a one-day conference that ended with a hands-on workshop on AI agents, and a community day where industry engineers and fellow interns shared their experience. Each event page records what was presented, what I practised, what I learned, and photos from the day.
 
-### [Event 1](4.1-Event1/)  
+### [Event 1](4.1-event1/)  
 &emsp;**Event Name:** Prove It: Agentic Cloud Investigation Series
 
 &emsp;**Date & Time:** 09:00–12:00, September 5, 12, and 19, 2026
@@ -19,7 +19,7 @@ During the internship I took part in three AWS events: a three-session, hands-on
 
 ---
 
-### [Event 2](4.2-Event2/)  
+### [Event 2](4.2-event2/)  
 &emsp;**Event Name:** AWS for Software & Financial Services Companies Day
 
 &emsp;**Date:** Thursday, October 8, 2026
@@ -30,7 +30,7 @@ During the internship I took part in three AWS events: a three-session, hands-on
 
 ---
 
-### [Event 3](4.3-Event3/)  
+### [Event 3](4.3-event3/)  
 &emsp;**Event Name:** First Cloud AI Journey: Community Day
 
 &emsp;**Date:** Saturday, October 31, 2026

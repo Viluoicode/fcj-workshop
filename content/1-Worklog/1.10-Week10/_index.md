@@ -15,7 +15,7 @@ pre: " <b> 1.10. </b> "
 
 | Day | Task | Start Date | Completion Date | Reference Material |
 | --- | --- | --- | --- | --- |
-| Mon | - Read about synchronous and asynchronous communication, and tightly versus loosely coupled systems | 31/08/2026 | 31/08/2026 | <https://aws.amazon.com/application-integration/> |
+| Mon | - Read about synchronous and asynchronous communication, and tightly versus loosely coupled systems | 31/08/2026 | 31/08/2026 | <https://aws.amazon.com/products/application-integration/> |
 | Tue | - Read about Amazon SQS: queues, messages, producers, consumers, visibility timeout, and dead-letter queues | 01/09/2026 | 01/09/2026 | <https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html> |
 | Wed | - Read how SQS Standard and FIFO queues differ, mainly in message order and duplicate handling | 02/09/2026 | 02/09/2026 | <https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/standard-queues.html> |
 | Thu | - Read about Amazon SNS: topics, subscribers, message filtering, and fan-out | 03/09/2026 | 03/09/2026 | <https://docs.aws.amazon.com/sns/latest/dg/welcome.html> |

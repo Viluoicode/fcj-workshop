@@ -51,7 +51,7 @@ API Gateway (HTTP API), AWS Lambda (.NET 10, arm64), Amazon SQS FIFO, Amazon Dyn
 | Web dashboard on CloudFront with Cognito login | Deployed |
 | Alarms and email alerts | Deployed; email subscription confirmed |
 | CI/CD through GitHub Actions + OIDC with approval | Working since 20 November |
-| Chaos test against the deployed API | Passed on 23 November |
+| Chaos test against the deployed API | Passed on 23 and 24 November (see 5.2.6) |
 | Measured cost from Cost Explorer | Done (16–26/11, see 5.2.7) |
 | Saved Pricing Calculator estimate | Done (about 3.04 USD per month, see 5.2.7) |
 

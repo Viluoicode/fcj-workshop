@@ -15,7 +15,7 @@ pre: " <b> 1.10. </b> "
 
 | Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
 | --- | --- | --- | --- | --- |
-| 2 | - Đọc về giao tiếp đồng bộ và bất đồng bộ, hệ thống gắn chặt (tightly coupled) và tách rời (loosely coupled) | 31/08/2026 | 31/08/2026 | <https://aws.amazon.com/application-integration/> |
+| 2 | - Đọc về giao tiếp đồng bộ và bất đồng bộ, hệ thống gắn chặt (tightly coupled) và tách rời (loosely coupled) | 31/08/2026 | 31/08/2026 | <https://aws.amazon.com/products/application-integration/> |
 | 3 | - Đọc về Amazon SQS: queue, message, producer, consumer, visibility timeout và dead-letter queue | 01/09/2026 | 01/09/2026 | <https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html> |
 | 4 | - Đọc sự khác nhau giữa SQS Standard và FIFO, chủ yếu ở thứ tự message và việc chống trùng | 02/09/2026 | 02/09/2026 | <https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/standard-queues.html> |
 | 5 | - Đọc về Amazon SNS: topic, subscriber, lọc message và mô hình fan-out | 03/09/2026 | 03/09/2026 | <https://docs.aws.amazon.com/sns/latest/dg/welcome.html> |

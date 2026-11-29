@@ -51,7 +51,7 @@ API Gateway (HTTP API), AWS Lambda (.NET 10, arm64), Amazon SQS FIFO, Amazon Dyn
 | Dashboard web trên CloudFront có đăng nhập Cognito | Đã deploy |
 | Alarm và email cảnh báo | Đã deploy; đã xác nhận đăng ký email |
 | CI/CD qua GitHub Actions + OIDC có bước duyệt | Hoạt động từ 20/11 |
-| Kiểm thử chaos trên API đã deploy | Đạt ngày 23/11 |
+| Kiểm thử chaos trên API đã deploy | Đạt ngày 23/11 và 24/11 (xem 5.2.6) |
 | Chi phí đo được từ Cost Explorer | Đã xong (16–26/11, xem 5.2.7) |
 | Bản ước tính Pricing Calculator đã lưu | Đã xong (khoảng 3,04 USD mỗi tháng, xem 5.2.7) |
 
