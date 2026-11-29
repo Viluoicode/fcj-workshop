@@ -16,9 +16,9 @@ Every processed event is stored in the data bucket as one JSON line, in a folder
 s3://<data bucket>/events/dt=2026-11-23/....jsonl
 ```
 
-The SAM template creates a Glue database `shipment_sla_lake` and a table `events` over this folder. The table uses **partition projection** on `dt`: Athena works out the folder for each day from the query itself. New data can be queried as soon as it lands, with no crawler and no `MSCK REPAIR`.
+The SAM template creates a Glue database `shipment_sla_lake` and a table `events` over this folder. The table uses **partition projection** by day (the dt column): Athena works out the folder for each day from the query itself. New data can be queried as soon as it lands, with no crawler and no partition repair command.
 
-A dedicated Athena workgroup, `shipment-sla-wg`, stops any single query after it has scanned 1 GB, so a mistake cannot become an expensive bill.
+A dedicated Athena workgroup for the project stops any single query after it has scanned 1 GB, so a mistake cannot become an expensive bill.
 
 ## Querying by Hand
 
@@ -31,7 +31,7 @@ WHERE dt >= '2026-11-01' AND status = 'Delivered' AND outcome = 'Applied'
 GROUP BY carrier;
 ```
 
-Filtering on `dt` keeps the scan to the days you ask for.
+Filtering by day keeps the scan to the days you ask for.
 
 ![Athena query editor in the shipment-sla-wg workgroup: the delivered and late count per carrier since 1 November returns ghn 10851 delivered and 387 late, ghtk 6629 and 230, jt 3233 and 189, with 48.81 MB scanned](../../../images/5-Workshop/5.2-OnTimeRadar/athena-sla-query.jpg)
 
@@ -48,7 +48,7 @@ The dashboard does not run SQL itself. It calls these endpoints:
 | `GET /shipments?days=&status=&carrier=&region=&late=&overdue=&limit=` | customer service + manager | a filtered list of shipments |
 | `GET /shipments/{carrier}/{tracking}` | customer service + manager | one shipment with its full timeline |
 
-User input never goes into the SQL text. `groupBy` must be one of two fixed words, and `days` must be a whole number, which rules out SQL injection. An invalid parameter returns **400** with the reason. Demo shipments (codes starting with `DEMO`) are left out of the SLA numbers.
+User input never goes into the SQL text. The grouping must be one of two fixed words, and the number of days must be a whole number, which rules out SQL injection. An invalid parameter returns **400** with the reason. Demo shipments (codes starting with DEMO) are left out of the SLA numbers.
 
 ## Caching
 

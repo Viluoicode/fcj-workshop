@@ -10,9 +10,6 @@ pre: " <b> 5.2.7. </b> "
 
 ## Ước tính chi phí
 
-{{% notice warning %}}
-Ước tính bên dưới được làm trước khi deploy. Số liệu đo được từ Cost Explorer nằm ở mục tiếp theo. Bản ước tính Pricing Calculator đã lưu nằm ở cuối mục đó.
-{{% /notice %}}
 
 Với replayer chạy mỗi 15 phút (khoảng 1.900 đơn và 9.000 sự kiện mỗi ngày), tôi ước tính **khoảng 3–5 USD mỗi tháng**. Phần lớn nhất là lượt ghi DynamoDB, vì mỗi sự kiện ghi một bản ghi trạng thái và một bản ghi lịch sử trong một transaction.
 

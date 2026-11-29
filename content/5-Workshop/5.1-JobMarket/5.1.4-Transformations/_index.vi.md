@@ -67,7 +67,7 @@ Mỗi bảng là một bảng Apache Iceberg nằm trong `gold_iceberg/` của l
 
 Sau đó job ghi một bản ghi nhỏ chứa snapshot ID mới của từng bảng. Step Functions kiểm tra bản ghi này thuộc đúng lượt chạy hiện tại rồi chép ba ID vào completion marker. Phía đọc truy vấn bằng `FOR VERSION AS OF <snapshot id>`, nên ba bảng luôn được đọc tại cùng một thời điểm.
 
-Trước khi chuyển hẳn, tôi chạy Iceberg ở chế độ "shadow" song song với các bảng Parquet cũ trong vài ngày và so sánh từng dòng (xem 5.1.8, vấn đề 4). Các bảng Parquet cũ được giữ lại ở dạng chỉ đọc để làm lịch sử.
+Trước khi chuyển hẳn, tôi chạy Iceberg ở chế độ "shadow" song song với các bảng Parquet cũ trong vài ngày và so sánh từng dòng (xem 5.1.8). Các bảng Parquet cũ được giữ lại ở dạng chỉ đọc để làm lịch sử.
 
 ![Tab Data quality của jobmarket-aws-bronze-to-silver cho lượt chạy ngày 26/11/2026: DQ score 100 phần trăm, 7/7 quy tắc đạt, và xu hướng 30 ngày luôn ở mức 100](../../../../images/5-Workshop/5.1-JobMarket/glue-dq-score.jpg)
 

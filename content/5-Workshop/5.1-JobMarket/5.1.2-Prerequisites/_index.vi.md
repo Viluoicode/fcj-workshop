@@ -114,7 +114,7 @@ python scripts/check_freshness.py --bucket $lake --region ap-southeast-1
 
 ![Athena query editor trong workgroup jobmarket-aws: đếm số tin Gold theo ngày snapshot từ 20/11/2026, kết quả 9047 cho ngày 26/11, 9021 cho 25/11, 8716 cho 24/11 và 8682 cho 22/11](../../../../images/5-Workshop/5.1-JobMarket/athena-gold-counts.jpg)
 
-*Số tin theo từng snapshot đã công bố. Không có dòng cho ngày 23/11: đêm đó bước ghi Iceberg bị lỗi (xem 5.1.8, vấn đề 9) nên ngày này không được công bố.*
+*Số tin theo từng ngày trong bảng Iceberg. Không có dòng cho ngày 23/11 vì đêm đó bước ghi thử Iceberg bị lỗi (xem 5.1.8). Lúc đó phần đọc vẫn dùng Parquet, và bản Parquet của ngày này có đủ 8.630 dòng.*
 
 ### Bước 5 - Bật lịch chạy hằng ngày
 

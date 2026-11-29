@@ -59,7 +59,7 @@ After the deploy:
 
 ![Resources tab of the shipment-sla CloudFormation stack: 40 resources such as the SNS alert topic, the API Lambda function, its permissions and IAM role, all in CREATE_COMPLETE or UPDATE_COMPLETE](../../../images/5-Workshop/5.2-OnTimeRadar/cfn-resources.jpg)
 
-*The stack holds 40 resources. It shows `UPDATE_COMPLETE` because it has been redeployed several times since the first `CREATE_COMPLETE`. The Physical ID column is hidden.*
+*The stack holds 40 resources. Some resources show UPDATE_COMPLETE because the stack has been redeployed several times since it was first created. The Physical ID column is hidden.*
 
 ## Step 3 - Create Staff Accounts
 
@@ -107,4 +107,4 @@ From then on, each push to `main` that changes code runs: tests → wait for app
 
 ![GitHub Actions run Deploy number 8: the test job then the deploy job, both successful, total 16 minutes 59 seconds, and under Deployment protection rules the approval for the production environment](../../../images/5-Workshop/5.2-OnTimeRadar/gha-deploy-approval.jpg)
 
-*Run #8 of the deploy workflow: `test` runs first, then `deploy` waits for my approval on the `production` environment. Most of the 16m 59s is the wait for approval.*
+*Deploy run number 8: the tests run first, then the deploy step waits for my approval on the production environment. Most of the 16m 59s is the wait for approval.*

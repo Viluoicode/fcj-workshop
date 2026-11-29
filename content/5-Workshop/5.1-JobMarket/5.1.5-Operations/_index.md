@@ -16,7 +16,7 @@ EventBridge starts the state machine every day at 18:00 UTC, which is 01:00 the 
 2. **AcquireLock** writes the lock item to DynamoDB only if no lock exists. If one already exists, the run ends at **PipelineBusy** without touching any data.
 3. **Ingest**, **BronzeToSilver**, and **SilverToGold** each start a Glue job and wait for it to finish.
 4. **ReadGoldVersions** reads the record the Gold job wrote, and **GoldVersionsValid** checks that it belongs to this run and names all three tables.
-5. **BuildCompletion** and **PublishCompletion** write `state/pipeline/latest.json` with the three Iceberg snapshot IDs.
+5. **BuildCompletion** and **PublishCompletion** write the completion marker with the three Iceberg snapshot IDs.
 6. **ReleaseLock** deletes the lock, but only if this execution still owns it.
 
 If any step fails, the workflow goes to **ReleaseFailedLock** and ends as failed. The whole run has a 90-minute limit, and each Glue job has its own timeout and allows only one run at a time.
@@ -32,7 +32,7 @@ A timeout or a manual abort skips ReleaseLock, so the lock would stay and block 
 - the execution that owns the lock has ended, and
 - none of the three Glue jobs is still running.
 
-The delete is conditional on the owner it just inspected. The janitor never starts or stops anything. Its decision (`released`, `waiting_for_glue`, `owner_running`, or `no_lock`) is written to its log.
+The delete is conditional on the owner it just inspected. The janitor never starts or stops anything. On every run it logs whether it released the lock, is waiting for Glue, found the owner still running, or found no lock.
 
 ## Security
 
@@ -51,8 +51,8 @@ The delete is conditional on the owner it just inspected. The janitor never star
 
 The health-monitor Lambda runs every 15 minutes and reads only metadata: the completion marker, the Silver pointer, and the manifest. It sends two metrics to CloudWatch:
 
-- `Healthy`: 1 when the run IDs match, ingestion succeeded, and the data is under 26 hours old.
-- `SourceSuccessRatio`: the share of boards that answered successfully.
+- Healthy: 1 when the run IDs match, ingestion succeeded, and the data is under 26 hours old.
+- SourceSuccessRatio: the share of boards that answered successfully.
 
 Six alarms send email through SNS:
 
@@ -61,11 +61,11 @@ Six alarms send email through SNS:
 | `pipeline-failed` | an execution fails |
 | `pipeline-timed-out` | an execution hits the 90-minute limit |
 | `pipeline-aborted` | an execution is stopped |
-| `pipeline-unhealthy` | `Healthy` is below 1, or missing, for two 15-minute periods |
+| `pipeline-unhealthy` | Healthy is below 1, or missing, for two 15-minute periods |
 | `source-coverage-low` | fewer than 100% of boards succeed for two periods |
 | `lock-janitor-errors` | the janitor Lambda itself throws an error |
 
-A missing `Healthy` metric counts as unhealthy. So if the monitor itself stops running, that is noticed too.
+A missing Healthy metric counts as unhealthy. So if the monitor itself stops running, that is noticed too.
 
 Logs are kept for 30 days for Glue and 14 days for Lambda. They live in CloudWatch Logs, under one log group per job and per function.
 

@@ -16,9 +16,9 @@ Mỗi sự kiện đã xử lý được lưu vào bucket dữ liệu dưới d�
 s3://<data bucket>/events/dt=2026-11-23/....jsonl
 ```
 
-SAM template tạo một Glue database `shipment_sla_lake` và một bảng `events` trên thư mục này. Bảng dùng **partition projection** trên `dt`: Athena tự suy ra thư mục của từng ngày từ chính câu truy vấn. Dữ liệu mới truy vấn được ngay khi vừa ghi, không cần crawler và không cần `MSCK REPAIR`.
+SAM template tạo một Glue database `shipment_sla_lake` và một bảng `events` trên thư mục này. Bảng dùng **partition projection** theo ngày (cột dt): Athena tự suy ra thư mục của từng ngày từ chính câu truy vấn. Dữ liệu mới truy vấn được ngay khi vừa ghi, không cần crawler và không cần lệnh sửa partition.
 
-Một workgroup Athena riêng là `shipment-sla-wg` dừng mọi truy vấn khi đã quét quá 1 GB, nên một câu truy vấn viết nhầm không thể thành hóa đơn lớn.
+Một workgroup Athena riêng cho dự án sẽ dừng mọi truy vấn khi đã quét quá 1 GB, nên một câu truy vấn viết nhầm không thể thành hóa đơn lớn.
 
 ## Truy vấn thủ công
 
@@ -31,7 +31,7 @@ WHERE dt >= '2026-11-01' AND status = 'Delivered' AND outcome = 'Applied'
 GROUP BY carrier;
 ```
 
-Lọc theo `dt` giúp chỉ quét đúng những ngày cần.
+Lọc theo ngày giúp chỉ quét đúng những ngày cần.
 
 ![Athena query editor trong workgroup shipment-sla-wg: đếm số đơn đã giao và số đơn trễ theo hãng từ ngày 1/11, kết quả ghn 10851 giao và 387 trễ, ghtk 6629 và 230, jt 3233 và 189, dữ liệu quét 48,81 MB](../../../../images/5-Workshop/5.2-OnTimeRadar/athena-sla-query.jpg)
 
@@ -48,7 +48,7 @@ Dashboard không tự chạy SQL mà gọi các endpoint sau:
 | `GET /shipments?days=&status=&carrier=&region=&late=&overdue=&limit=` | CSKH + quản lý | danh sách vận đơn đã lọc |
 | `GET /shipments/{carrier}/{tracking}` | CSKH + quản lý | một vận đơn kèm toàn bộ dòng thời gian |
 
-Dữ liệu người dùng nhập không bao giờ được đưa vào câu SQL. `groupBy` chỉ nhận một trong hai từ cố định và `days` phải là số nguyên, nhờ đó loại bỏ SQL injection. Tham số sai trả về **400** kèm lý do. Các vận đơn demo (mã bắt đầu bằng `DEMO`) không được tính vào số liệu SLA.
+Dữ liệu người dùng nhập không bao giờ được đưa vào câu SQL. Kiểu nhóm chỉ nhận một trong hai từ cố định và số ngày phải là số nguyên, nhờ đó loại bỏ SQL injection. Tham số sai trả về **400** kèm lý do. Các vận đơn demo (mã bắt đầu bằng DEMO) không được tính vào số liệu SLA.
 
 ## Cache
 

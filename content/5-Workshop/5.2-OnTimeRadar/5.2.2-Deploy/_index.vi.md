@@ -59,7 +59,7 @@ Sau khi deploy:
 
 ![Tab Resources của stack CloudFormation shipment-sla: 40 resource như SNS topic cảnh báo, Lambda API, permission và IAM role của nó, tất cả ở trạng thái CREATE_COMPLETE hoặc UPDATE_COMPLETE](../../../../images/5-Workshop/5.2-OnTimeRadar/cfn-resources.jpg)
 
-*Stack có 40 resource. Trạng thái là `UPDATE_COMPLETE` vì stack đã được deploy lại nhiều lần sau lần `CREATE_COMPLETE` đầu tiên. Cột Physical ID được ẩn đi.*
+*Stack có 40 resource. Một số resource ở trạng thái UPDATE_COMPLETE vì stack đã được deploy lại nhiều lần sau lần tạo đầu tiên. Cột Physical ID được ẩn đi.*
 
 ## Bước 3 - Tạo tài khoản nhân viên
 
@@ -107,4 +107,4 @@ Từ đó, mỗi lần đẩy thay đổi code lên `main` sẽ chạy: test →
 
 ![Lượt chạy Deploy số 8 trên GitHub Actions: job test rồi job deploy, cả hai thành công, tổng 16 phút 59 giây, và ở mục Deployment protection rules là lượt duyệt cho môi trường production](../../../../images/5-Workshop/5.2-OnTimeRadar/gha-deploy-approval.jpg)
 
-*Lượt #8 của workflow deploy: `test` chạy trước, sau đó `deploy` chờ tôi duyệt cho môi trường `production`. Phần lớn 16 phút 59 giây là thời gian chờ duyệt.*
+*Lượt deploy số 8: test chạy trước, sau đó bước deploy chờ tôi duyệt cho môi trường production. Phần lớn 16 phút 59 giây là thời gian chờ duyệt.*

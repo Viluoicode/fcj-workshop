@@ -114,7 +114,7 @@ python scripts/check_freshness.py --bucket $lake --region ap-southeast-1
 
 ![Athena query editor in the jobmarket-aws workgroup: a count of Gold postings per snapshot date since 20 November 2026 returns 9047 for 26 November, 9021 for 25 November, 8716 for 24 November and 8682 for 22 November](../../../images/5-Workshop/5.1-JobMarket/athena-gold-counts.jpg)
 
-*Postings per published snapshot. There is no row for 23 November: that night the Iceberg write failed (see 5.1.8, problem 9), so nothing was published for that date.*
+*Postings per day in the Iceberg table. There is no row for 23 November because the trial Iceberg write failed that night (see 5.1.8). Readers still used Parquet at that time, and the Parquet copy of that day has all 8,630 rows.*
 
 ### Step 5 - Turn on the daily schedule
 

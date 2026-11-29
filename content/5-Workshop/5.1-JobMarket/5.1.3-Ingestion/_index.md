@@ -59,4 +59,4 @@ After a run, open the manifest in S3 and compare the board counts with the `sour
 
 ![End of the ingestion manifest for the run of 26 November 2026: the mistral.ai board now read from Ashby with 267 rows, the Arbeitnow board marked complete false because of the page limit, then total_records 8407, successful_boards 36, failed_boards 0, success_ratio 1.0, status SUCCEEDED](../../../images/5-Workshop/5.1-JobMarket/s3-manifest.jpg)
 
-*The end of one run's manifest, opened from the S3 console. 36 of 36 boards succeeded. Arbeitnow shows `complete: false` because its feed is capped at two pages, which is expected.*
+*The end of one run's manifest, opened from the S3 console. 36 of 36 boards succeeded. Only Arbeitnow is marked as not complete, because its feed is capped at two pages.*

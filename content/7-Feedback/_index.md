@@ -43,4 +43,4 @@ When I created my AWS account I received 200 USD in credits, so I could do labs 
 ### Suggestions and Expectations
 
 - **Suggestions to improve the internship experience:** a short session at the start that introduces the helpers and how to ask them for help. Interns, especially shy ones like me, would feel less hesitant to ask.
-- **Would I like to continue with the program:** yes, very much, after the internship ends. It is a community that is very good for me, where I can join community activities and meet more people.
+- **Would I like to continue with the program:** yes, very much, after the internship ends. It is a community that is very good for me, where I can join community activities and meet more people And if I were to return, I would share techniques or experiences with future FCAJ cohorts to help the FCAJ community continue to grow and develop.

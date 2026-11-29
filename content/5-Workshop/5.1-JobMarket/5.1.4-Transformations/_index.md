@@ -67,7 +67,7 @@ Each table is an Apache Iceberg table under `gold_iceberg/` in the lake bucket. 
 
 The job then writes a small record with the new snapshot ID of each table. Step Functions checks that this record belongs to the current run and copies the three IDs into the completion marker. Readers query `FOR VERSION AS OF <snapshot id>`, so all three tables are read at the same point in time.
 
-Before switching, I ran Iceberg in "shadow" mode next to the old Parquet tables for several days and compared them row by row (see 5.1.8, problem 4). The old Parquet tables are kept, read-only, as history.
+Before switching, I ran Iceberg in "shadow" mode next to the old Parquet tables for several days and compared them row by row (see 5.1.8). The old Parquet tables are kept, read-only, as history.
 
 ![Glue Data Quality tab of jobmarket-aws-bronze-to-silver for the run of 26 November 2026: DQ score 100 percent, 7 of 7 rules passed, and a 30-day trend that stays at 100](../../../images/5-Workshop/5.1-JobMarket/glue-dq-score.jpg)
 

@@ -59,4 +59,4 @@ Sau một lượt chạy, mở manifest trên S3 và đối chiếu số board v
 
 ![Phần cuối manifest của lượt chạy ngày 26/11/2026: board mistral.ai giờ lấy từ Ashby với 267 dòng, board Arbeitnow có complete false do giới hạn trang, rồi total_records 8407, successful_boards 36, failed_boards 0, success_ratio 1.0, status SUCCEEDED](../../../../images/5-Workshop/5.1-JobMarket/s3-manifest.jpg)
 
-*Phần cuối manifest của một lượt chạy, mở từ S3 console. 36/36 board thành công. Arbeitnow có `complete: false` vì feed bị giới hạn hai trang, đây là điều bình thường.*
+*Phần cuối manifest của một lượt chạy, mở từ S3 console. 36/36 board thành công. Riêng Arbeitnow được đánh dấu là chưa lấy hết, vì feed này bị giới hạn ở hai trang.*

@@ -8,94 +8,59 @@ pre: " <b> 5.1.8. </b> "
 
 # Troubleshooting and Future Work
 
-This page records problems I actually ran into while building and running the pipeline, what caused them, and how I fixed them. Each entry points to the commit where the fix landed, so the story can be checked against the repository.
+This page tells the story of the problems I hit or found while building the pipeline. The three I remember best are written out, and the rest are in a table at the end. Commit hashes are included so everything can be checked against the repository.
 
-## Problems I Hit
+## The three problems I remember best
 
-### 1. One job board stopped returning data
+### A job board that moved
 
-- **Symptom:** from 6 November the `source-coverage-low` alarm stayed in ALARM, and Mistral AI postings stopped updating.
-- **Cause:** the company moved its careers page from Lever to Ashby. The old Lever board answered with HTTP 404, so the ingestion job counted it as a failed board every day.
-- **Fix:** I replaced the Lever entry with the Ashby board `mistral.ai` in `ingestion/sources.json`, which kept the catalog at 36 boards. I also added a test that rejects a company listed under two platforms, because that would count its postings twice.
-- **Lesson:** a coverage alarm is only useful if someone reads it. This one fired for two weeks before I acted on it.
-- **Commit:** `be0e63f` (21/11/2026).
+From 6 November the source-coverage alarm stayed on and Mistral AI postings stopped updating. The company had moved its careers page from Lever to Ashby, so the old board answered 404 and was counted as a failed board every day.
+
+The fix was quick: I replaced the Lever entry with the Ashby board and kept the catalog at 36 boards. I also added a test that rejects a company listed on two platforms, because its postings would be counted twice (commit be0e63f, 21 November). What stayed with me is that the alarm had been firing for two weeks before I acted on it. An alarm is only useful if someone reads it.
 
 ![Graph of the source-coverage-low alarm from 31 October to 27 November 2026: SourceSuccessRatio drops from 1 to about 0.97 on 6 November and returns to 1 on 21 November](../../../images/5-Workshop/5.1-JobMarket/alarm-source-coverage.jpg)
 
 *SourceSuccessRatio fell to about 0.97 (35 of 36 boards) on 6 November and went back to 1 after the fix on 21 November.*
 
-### 2. The next day's run refused to start (`PipelineBusy`)
+### The first run works, the rerun is blocked
 
-- **Symptom:** the 01:00 run stopped immediately with `PipelineBusy`.
-- **Cause:** a previous execution had timed out. A timeout skips the `ReleaseLock` step, so the DynamoDB lock stayed in the table, and every later run saw it and backed off.
-- **Fix:** I added a small Lambda ("lock janitor"). It runs when an execution ends as FAILED, TIMED_OUT, or ABORTED, and again every 15 minutes. It deletes the lock only when the owning execution has finished and no Glue job or crawler is still running, and the delete is conditional on the owner it inspected.
-- **Verification:** `terraform apply` added 11 resources, and a real invoke returned `no_lock`.
-- **Commit:** `9dacb34` (21/11/2026).
+On 30 September, right after I split the IAM roles per job, the first Gold run succeeded but a rerun on the same day failed with AccessDenied. When Spark overwrites a partition it also writes a folder marker file, and that file sits outside the part of S3 the Gold role may write to. The first run did not overwrite anything, so it never hit the problem.
 
-### 3. Re-running a day could leave old rows in Gold
-
-- **Symptom:** a test showed that re-running a day whose mart came out empty still left the previous rows in the table.
-- **Cause:** Spark's dynamic partition overwrite only replaces partitions that receive new rows. An empty result touches no partition, so nothing is replaced.
-- **Fix:** the Gold job overwrites the requested `snapshot_date` explicitly, in a single Iceberg commit.
-- **Commit:** `d733030` (22/11/2026).
-
-### 4. Iceberg and Parquet tables "did not match"
-
-- **Symptom:** after the first Iceberg shadow write, both copies had the same row counts (8,682 / 15 / 15), but an `EXCEPT` comparison reported every row as different.
-- **Cause:** Athena reads Parquet timestamps at millisecond precision, while Iceberg keeps Spark's microseconds. The values were the same moment written with different precision.
-- **Fix:** the comparison script rounds timestamps to milliseconds before comparing. Day 1 then showed 0 differing rows in both directions.
-- **Commit:** `7ab87d9` (23/11/2026).
-
-### 5. Parallel fetching could run out of memory
-
-- **Symptom (found during design, before it failed in production):** a single run produces about 150 MB of Bronze JSON, while Glue Python Shell has about 1 GB of RAM.
-- **Cause:** fetching all 36 boards in parallel and only writing at the end would hold every response in memory at once.
-- **Fix:** 5 worker threads fetch the boards. Results are written to S3 one at a time, in board order, and at most 10 boards are held in memory. A failed S3 write still aborts the whole run.
-- **Commit:** `066c331` (22/11/2026).
-
-### 6. A lint upgrade would have broken the Glue job
-
-- **Symptom:** after adding `ruff`, its upgrade rules wanted to rewrite code to use `datetime.UTC`.
-- **Cause:** `datetime.UTC` only exists from Python 3.11, but Glue Python Shell runs Python 3.9.
-- **Fix:** I set `target-version = "py39"` in `pyproject.toml` so the linter only suggests syntax the runtime supports.
-- **Commit:** `37d537f` (21/11/2026).
-
-### 7. Smaller fixes
-
-| Problem | Fix | Commit |
-|---|---|---|
-| A unit test failed because Spark guessed the Bronze schema differently from production | Declared the schema explicitly in the test fixture | `d1136a4` (28/07) |
-| The dashboard broke after a Streamlit upgrade removed `use_container_width` | Switched to `width="stretch"` | `a9dd23e` (29/07) |
-| Vietnamese text in the docs turned into broken characters | Forced UTF-8 and added a test that checks file encoding | `e829916` (20/11) |
-| CI failed because `pandas` was missing | Added it to `requirements-dev.txt` | `44cf03d` (20/11) |
-
-### 8. `AccessDenied` when rerunning the Gold job on the same day
-
-- **Symptom:** on 30 September, right after splitting the IAM roles, the first Gold run succeeded but a rerun on the same day failed with `AccessDenied` on `s3:PutObject`.
-- **Cause:** when Spark overwrites a partition it also writes a folder marker, `gold/fact_job_posting_$folder$`. That key sits outside the `gold/fact_job_posting/*` prefix the Gold role was allowed to write, so only the overwrite case hit it.
-- **Fix:** allow exactly the three marker keys of the three marts, not the whole lake. The fixed run succeeded seven minutes later.
-- **How I checked:** the permission check from that day includes the three allowed markers and one denied marker for a table that does not exist (`docs/evidence/security-permissions-20260930.json`).
+I did not open up the whole bucket. I allowed exactly the three marker files of the three tables, and the rerun succeeded seven minutes later. The permission check from that day covers both the allowed cases and one case that must be denied, and is kept in the docs/evidence folder of the repository.
 
 ![Glue console, run details of jobmarket-aws-silver-to-gold on 30 September 2026: the run failed because the Gold role was not authorized to perform s3:PutObject on the gold/fact_job_posting_$folder$ key; the account ID is hidden](../../../images/5-Workshop/5.1-JobMarket/glue-accessdenied.jpg)
 
 *The failed rerun in the Glue console.*
 
-### 9. Iceberg write failed on Glue 4.0: "Column is not iterable"
+### Moving Gold from Parquet to Iceberg
 
-- **Symptom:** on the second day of shadow writes (24 November), the Iceberg write of `fact_job_posting` failed with `TypeError: Column is not iterable`, while all local tests had passed.
-- **Cause:** Glue 4.0 runs PySpark 3.3, which passes the overwrite condition to Java without converting it. My local tests ran Spark 3.5, where this is already fixed.
-- **Fix:** call the Java writer with the converted condition, and add a test that reproduces the PySpark 3.3 behaviour, so the old call now fails locally too.
-- **Why it did no harm:** readers still used Parquet at that time, so the shadow comparison caught the problem before anything depended on Iceberg.
-- **Commit:** `daf28a3` (24/11/2026, PR #21).
+I did not switch in one step. The job wrote both copies for several days and I compared them row by row. The first comparison looked strange: all three tables had the same row counts (8,682, 15, and 15), yet every row was reported as different. Athena reads Parquet timestamps at millisecond precision, while Iceberg keeps Spark's microseconds. After rounding to milliseconds, not a single row differed (commit 7ab87d9, 23 November).
+
+In the 01:00 run of 24 November, which handles the data of 23 November, the Iceberg write failed with "Column is not iterable", although every local test had passed. On the first day the table did not exist, so the code only created it; the second day was the first time it took the overwrite branch. My laptop runs Spark 3.5, while Glue 4.0 runs PySpark 3.3, which still has a bug when passing the overwrite condition to Java. I now call the Java writer directly, and a test that mimics PySpark 3.3 makes the old call fail locally too (commit daf28a3, 24 November).
+
+No data was lost: readers still used Parquet, and the Parquet copy of 23 November has all 8,630 rows. Only the Iceberg table is missing that day.
 
 ![The shadow write record of 24 November with status FAILED and the error Column is not iterable, the one-line code change, and pytest results before and after the fix](../../../images/5-Workshop/5.1-JobMarket/iceberg-spark33.png)
 
 *Failure record, code change, and the test that reproduces the old PySpark version.*
 
+## Other problems
+
+| Problem | What I did | Commit |
+|---|---|---|
+| If a run times out or is stopped, the step that releases the lock is skipped, the lock stays behind, and later runs cannot start | Added a lock-janitor Lambda that deletes the lock only when the owning run has ended and no Glue job is still running | 9dacb34 (21/11) |
+| A test showed that rerunning a day with an empty result left the old rows in Gold | Overwrite exactly the requested day, in one Iceberg commit | d733030 (22/11) |
+| Fetching 36 boards in parallel and writing once at the end would hold about 150 MB of JSON in memory, while Glue Python Shell has about 1 GB of RAM | 5 threads fetch, S3 writes are sequential, and at most 10 boards are held in memory | 066c331 (22/11) |
+| The linter wanted Python 3.11 syntax, while Glue Python Shell runs Python 3.9 | Set Python 3.9 as the linter's target version | 37d537f (21/11) |
+| A unit test failed because Spark could not infer the type of a column holding only null values | Declared the schema explicitly in the test | d1136a4 (28/07) |
+| Streamlit warned about a parameter that had been removed | Switched to the new parameter | a9dd23e (29/07) |
+| Vietnamese text in the docs turned into broken characters | Forced UTF-8 and added a test that checks the encoding | e829916 (20/11) |
+| CI failed because pandas was missing | Added it to the test requirements | 44cf03d (20/11) |
+
 ## Future Work
 
-- **Lift the Arbeitnow page limit.** The feed is capped at two pages, so some postings are skipped.
-- **A shared dashboard.** The Streamlit app runs only on my machine. A hosted, read-only version would let other people use it without AWS credentials.
-- **Deploy from CI.** CI already runs tests, `terraform validate`, and Checkov. The next step is a reviewed `plan` on each pull request, using short-lived OIDC credentials.
-- **Better role classification.** Titles are mapped to roles with rules. A labelled sample would show how often those rules are wrong.
-- **Job Market Radar.** A separate application, started on 26 November 2026, that loads the Gold tables into Postgres and serves trends and job search through an API. The next version moves to .NET 10, a Blazor dashboard, and Lambda with RDS in Terraform.
+- Lift the Arbeitnow page limit. The feed is capped at two pages, so some postings are skipped.
+- A shared dashboard. The Streamlit app runs only on my machine. A hosted, read-only version would let other people use it without AWS credentials.
+- Deploy from CI. CI already runs tests, `terraform validate`, and Checkov. The next step is a reviewed `plan` on each pull request, using short-lived OIDC credentials.
+- Better role classification. Titles are mapped to roles with rules. A labelled sample would show how often those rules are wrong.
+- Job Market Radar. A separate application, started on 26 November 2026, that loads the Gold tables into Postgres and serves trends and job search through an API. The next version moves to .NET 10, a Blazor dashboard, and Lambda with RDS in Terraform.

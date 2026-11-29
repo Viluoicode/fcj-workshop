@@ -10,9 +10,7 @@ pre: " <b> 5.2.7. </b> "
 
 ## Cost Estimate
 
-{{% notice warning %}}
-The estimate below was made before deployment. Measured figures from Cost Explorer are in the next section. The saved Pricing Calculator estimate is at the end of that section.
-{{% /notice %}}
+
 
 With the replayer running every 15 minutes (about 1,900 orders and 9,000 events a day), I estimate **about USD 3–5 per month**. DynamoDB writes are the largest item, because every event writes a status item and a history item in one transaction.
 
