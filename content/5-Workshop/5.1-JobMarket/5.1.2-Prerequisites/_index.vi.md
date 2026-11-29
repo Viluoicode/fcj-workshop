@@ -50,7 +50,7 @@ Sao chép `infra/terraform.tfvars.example` thành file cấu hình riêng không
 - Loại worker, số worker và timeout của Glue.
 - Ngưỡng thành công của bước thu thập và của phần giám sát.
 - Ngưỡng độ mới dữ liệu và ngưỡng vòng đời của tin.
-- ARN của principal được phép đọc dashboard.
+- ARN của IAM user hoặc role được phép assume role chỉ đọc của dashboard.
 - Có cho xóa bucket còn dữ liệu khi dọn dẹp hay không.
 
 ## Triển khai bằng Terraform

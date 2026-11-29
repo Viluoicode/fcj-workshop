@@ -22,15 +22,15 @@ pre: " <b> 3.2. </b> "
 
 **1. Khác nhau ở chỗ ai giữ trạng thái.** Terraform ghi mọi resource vào một file state, nên tôi tự tạo một bucket S3 riêng để chứa nó, đặt ngoài stack để lệnh `terraform destroy` không thể xóa luôn file state. Khóa state dùng `use_lockfile` ngay trên S3, không cần bảng DynamoDB. Với SAM, CloudFormation giữ trạng thái giúp, tôi không phải quản lý file nào.
 
-**2. Terraform mạnh ở phần xem trước thay đổi.** `terraform plan` liệt kê mọi resource sắp được tạo hoặc sửa, tức là những thứ sắp bắt đầu tính tiền. Khi chuẩn bị ảnh cho bài, tôi chạy lại plan: Terraform đọc lại trạng thái 81 resource và báo không có thay đổi nào, nghĩa là không ai sửa tay trên console.
+**2. Terraform mạnh ở phần xem trước thay đổi.** `terraform plan` liệt kê mọi resource sắp được tạo hoặc sửa, tức là những thứ sắp bắt đầu tính tiền. Khi chuẩn bị ảnh cho bài, tôi chạy lại plan: Terraform đọc lại trạng thái 81 resource và báo không có thay đổi nào, nghĩa là các resource do Terraform quản lý vẫn khớp với code.
 
-![Khối backend S3 với use_lockfile và kết quả terraform plan báo No changes; account ID không xuất hiện trong ảnh](../../../images/3-BlogsPosted/terraform-plan.png)
+![Ảnh dựng lại từ output thật: khối backend S3 với use_lockfile và kết quả terraform plan báo No changes; account ID không xuất hiện trong ảnh](../../../images/3-BlogsPosted/terraform-plan.png)
 
-**3. SAM viết ít mà ra nhiều.** Một template khá ngắn tạo ra stack khoảng 40 resource, phần lớn là IAM role và permission mà SAM tự sinh cho từng Lambda. `sam deploy --guided` hỏi tham số ở lần đầu rồi lưu vào `samconfig.toml`.
+**3. SAM viết gọn hơn.** Template của tôi khai báo 29 resource, còn stack có 40. Phần chênh lệch do SAM tự sinh, gồm IAM role và permission cho Lambda. `sam deploy --guided` hỏi tham số ở lần đầu rồi lưu vào `samconfig.toml`.
 
 ![Tab Resources của stack CloudFormation shipment-sla với 40 resource; account ID đã được che](../../../images/5-Workshop/5.2-OnTimeRadar/cfn-resources.jpg)
 
-**4. Những chỗ bất ngờ.** Một dòng chú thích viết cùng dòng với tên file trong `.gitignore` làm mẫu không bao giờ khớp, suýt đưa file chứa secret lên GitHub. CloudFormation không xóa được bucket còn dữ liệu nên phải làm rỗng trước. Ở cả hai dự án, lần deploy đầu tôi đều tắt lịch chạy (`enable_schedule = false` và `ReplayState = DISABLED`), kiểm tra tay xong mới bật.
+**4. Những chỗ bất ngờ.** Một dòng chú thích viết cùng dòng với tên file trong `.gitignore` làm mẫu không bao giờ khớp, suýt đưa file chứa secret lên GitHub. CloudFormation không xóa được bucket còn dữ liệu, nên bước làm rỗng bucket phải nằm trong kế hoạch dọn dẹp (tôi chưa xóa stack vì dự án vẫn đang chạy). Ở cả hai dự án, lần deploy đầu tôi đều tắt lịch chạy (`enable_schedule = false` và `ReplayState = DISABLED`), kiểm tra tay xong mới bật.
 
 **5. Deploy tự động không phụ thuộc công cụ.** OnTime Radar deploy qua GitHub Actions với OIDC và bước duyệt từ ngày 20/11, còn Job Market mới dừng ở test, `terraform validate` và Checkov. Terraform cũng làm được như vậy, tôi chỉ làm cho OnTime Radar trước.
 
