@@ -6,8 +6,6 @@ chapter: false
 pre: " <b> 5.1.4. </b> "
 ---
 
-# Silver, Data Quality, and Gold
-
 ## Bronze to Silver
 
 The Silver job reads only the files named in this run's manifest. Before it starts, it checks that the manifest belongs to the same run and UTC date, that the run succeeded, and that the manifest is recent.

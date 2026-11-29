@@ -6,8 +6,6 @@ chapter: false
 pre: " <b> 5.1.8. </b> "
 ---
 
-# Xử lý sự cố và hướng phát triển
-
 Trang này kể lại những vấn đề tôi gặp hoặc phát hiện ra khi làm pipeline. Ba chuyện đáng nhớ nhất tôi viết kỹ hơn, phần còn lại gom vào bảng ở cuối. Mã commit được ghi kèm để đối chiếu với repository.
 
 ## Ba vấn đề đáng nhớ nhất

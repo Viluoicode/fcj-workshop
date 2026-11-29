@@ -6,8 +6,6 @@ chapter: false
 pre: " <b> 3.3. </b> "
 ---
 
-# *(Cần bổ sung: tiêu đề bài viết)*
-
 | | |
 |---|---|
 | **Ngày đăng** | *(Cần bổ sung)* |

@@ -6,8 +6,6 @@ chapter: false
 pre: " <b> 4.1. </b> "
 ---
 
-# Event Report: “Prove It: Agentic Cloud Investigation Series”
-
 ### Event Information
 
 - **Organizers:** CloudThinker × First Cloud AI Journey (FCAJ)

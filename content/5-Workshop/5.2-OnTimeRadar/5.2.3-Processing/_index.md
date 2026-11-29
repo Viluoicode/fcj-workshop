@@ -6,8 +6,6 @@ chapter: false
 pre: " <b> 5.2.3. </b> "
 ---
 
-# Receiving and Processing Events
-
 ## One Adapter per Carrier
 
 The three carriers use different payloads. The formats are simulated in this project, not the carriers' official specifications:

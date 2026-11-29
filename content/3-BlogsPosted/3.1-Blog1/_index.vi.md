@@ -1,12 +1,11 @@
 ---
-title: "Blog 1"
+title: "\"Trên máy mình chạy được mà\": mấy bài học khi đưa dự án lên AWS"
+menuTitle: "Blog 1"
 date: 2026-11-27
 weight: 1
 chapter: false
 pre: " <b> 3.1. </b> "
 ---
-
-# "Trên máy mình chạy được mà": mấy bài học khi đưa dự án lên AWS
 
 | | |
 |---|---|

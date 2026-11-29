@@ -6,8 +6,6 @@ chapter: false
 pre: " <b> 5.2. </b> "
 ---
 
-# OnTime Radar - Shipment SLA Service
-
 ## The Problem
 
 An online shop in Vietnam usually ships through two to four carriers at once, such as GHN, GHTK, and J&T. Each carrier has its own status codes, its own tracking page, and its own webhook format. In practice this causes four problems:

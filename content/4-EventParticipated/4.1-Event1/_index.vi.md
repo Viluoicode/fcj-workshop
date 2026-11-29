@@ -6,8 +6,6 @@ chapter: false
 pre: " <b> 4.1. </b> "
 ---
 
-# Bài thu hoạch “Prove It: Agentic Cloud Investigation Series”
-
 ### Thông tin sự kiện
 
 - **Đơn vị tổ chức:** CloudThinker × First Cloud AI Journey (FCAJ)

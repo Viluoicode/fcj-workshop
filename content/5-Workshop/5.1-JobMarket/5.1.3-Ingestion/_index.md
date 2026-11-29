@@ -6,8 +6,6 @@ chapter: false
 pre: " <b> 5.1.3. </b> "
 ---
 
-# Ingestion and Bronze Layer
-
 ## The Boards
 
 `ingestion/sources.json` lists 36 boards on four platforms:

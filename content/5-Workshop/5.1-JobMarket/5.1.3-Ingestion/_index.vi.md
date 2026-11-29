@@ -6,8 +6,6 @@ chapter: false
 pre: " <b> 5.1.3. </b> "
 ---
 
-# Lấy dữ liệu và tầng Bronze
-
 ## Các board nguồn
 
 `ingestion/sources.json` liệt kê 36 board trên bốn nền tảng:

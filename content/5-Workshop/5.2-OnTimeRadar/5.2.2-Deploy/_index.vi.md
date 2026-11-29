@@ -6,8 +6,6 @@ chapter: false
 pre: " <b> 5.2.2. </b> "
 ---
 
-# Chuẩn bị và triển khai
-
 ## Công cụ
 
 | Công cụ | Cách kiểm tra |

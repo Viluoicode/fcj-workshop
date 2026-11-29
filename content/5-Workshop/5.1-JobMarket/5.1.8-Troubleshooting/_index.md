@@ -6,8 +6,6 @@ chapter: false
 pre: " <b> 5.1.8. </b> "
 ---
 
-# Troubleshooting and Future Work
-
 This page tells the story of the problems I hit or found while building the pipeline. The three I remember best are written out, and the rest are in a table at the end. Commit hashes are included so everything can be checked against the repository.
 
 ## The three problems I remember best

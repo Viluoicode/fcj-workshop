@@ -6,8 +6,6 @@ chapter: false
 pre: " <b> 5.1.5. </b> "
 ---
 
-# Orchestration, Security, and Monitoring
-
 ## The Workflow
 
 EventBridge starts the state machine every day at 18:00 UTC, which is 01:00 the next morning in Vietnam. The Step Functions states, in order:

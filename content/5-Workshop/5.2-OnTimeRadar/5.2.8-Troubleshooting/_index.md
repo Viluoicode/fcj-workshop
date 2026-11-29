@@ -6,8 +6,6 @@ chapter: false
 pre: " <b> 5.2.8. </b> "
 ---
 
-# Troubleshooting and Future Work
-
 This page tells the story of the problems that came up while building and running OnTime Radar. The commit hashes belong to the ontime-radar repository.
 
 ## The three problems I remember best

@@ -6,8 +6,6 @@ chapter: false
 pre: " <b> 5.2.5. </b> "
 ---
 
-# Dashboard, đăng nhập và bảo mật
-
 ## Website
 
 Dashboard viết bằng HTML, CSS và JavaScript thuần (khoảng 90 KB, không cần bước build), dùng Chart.js để vẽ biểu đồ. Giao diện có chế độ sáng và tối, dùng được cả trên điện thoại. Có ba trang:

@@ -1,12 +1,11 @@
 ---
-title: "Blog 2"
+title: "Terraform hay AWS SAM? Chuyện mình dùng cả hai"
+menuTitle: "Blog 2"
 date: 2026-11-28
 weight: 2
 chapter: false
 pre: " <b> 3.2. </b> "
 ---
-
-# Terraform hay AWS SAM? Chuyện mình dùng cả hai
 
 | | |
 |---|---|

@@ -6,8 +6,6 @@ chapter: false
 pre: " <b> 5. </b> "
 ---
 
-# Workshop: Job Market AWS Pipeline
-
 Workshop này trình bày cách tôi xây dựng **Job Market AWS Pipeline**, một pipeline dữ liệu chạy mỗi đêm trên AWS. Pipeline lấy tin tuyển dụng từ API công khai của 36 board trên Greenhouse, Lever, Ashby và Arbeitnow, lưu bản gốc, làm sạch và loại trùng, rồi công bố các bảng phân tích để truy vấn bằng Athena và xem trên dashboard. Từ 15/09 đến 21/11/2026, cả 68 lượt chạy theo lịch đều thành công.
 
 #### Vì sao chọn đề tài này

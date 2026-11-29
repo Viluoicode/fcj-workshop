@@ -6,8 +6,6 @@ chapter: false
 pre: " <b> 5.2.6. </b> "
 ---
 
-# Monitoring and Testing
-
 ## Alarms
 
 | Alarm | Fires when | Why it is built this way |

@@ -43,4 +43,4 @@ Khi tạo tài khoản AWS, mình được tặng 200 USD credit, nên có thể
 ### Đề xuất và mong muốn
 
 - **Đề xuất cải thiện trải nghiệm thực tập:** đầu kỳ có thể có một buổi ngắn giới thiệu các anh chị helper và cách hỏi họ. Như vậy các bạn thực tập sinh, nhất là những bạn hay ngại như mình, sẽ bớt ngại khi cần hỏi.
-- **Có muốn tiếp tục với chương trình không:** mình rất muốn tiếp tục sau khi kết thúc thực tập. Mình thấy đây là một cộng đồng rất tốt với bản thân, nơi mình có thể tham gia các hoạt động cộng đồng và kết nối thêm với nhiều người Và nếu được quay trở lại mình sẽ chia sẽ những kỹ thuật hoặc kinh nghiệm cho các bạn fcaj khóa sau để giúp cộng đồng fcaj ngày càng phát triển hơn.
+- **Có muốn tiếp tục với chương trình không:** mình rất muốn tiếp tục sau khi kết thúc thực tập. Mình thấy đây là một cộng đồng rất tốt với bản thân, nơi mình có thể tham gia các hoạt động cộng đồng và kết nối thêm với nhiều người. Và nếu được quay trở lại, mình sẽ chia sẻ những kỹ thuật hoặc kinh nghiệm cho các bạn fcaj khóa sau để giúp cộng đồng fcaj ngày càng phát triển hơn.

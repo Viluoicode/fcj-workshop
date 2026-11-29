@@ -6,8 +6,6 @@ chapter: false
 pre: " <b> 5.1.2. </b> "
 ---
 
-# Chuẩn bị môi trường
-
 ## Công cụ cần thiết
 
 - Tài khoản AWS có quyền tạo tài nguyên của dự án.

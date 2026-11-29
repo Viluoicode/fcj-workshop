@@ -6,8 +6,6 @@ chapter: false
 pre: " <b> 4.3. </b> "
 ---
 
-# First Cloud AI Journey: Community Day
-
 ## Event Information
 
 - **Date:** Saturday, October 31, 2026

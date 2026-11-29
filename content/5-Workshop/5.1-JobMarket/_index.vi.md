@@ -6,8 +6,6 @@ chapter: false
 pre: " <b> 5.1. </b> "
 ---
 
-# Job Market AWS Pipeline
-
 ## Tổng quan
 
 Job Market AWS Pipeline là workshop data engineering trên AWS. Pipeline thu thập tin tuyển dụng từ các API công khai, lưu từng lần quan sát vào data lake để truy vết được, xử lý qua ba tầng Bronze, Silver và Gold, rồi đưa dữ liệu đã publish cho Amazon Athena và dashboard Streamlit chạy trên máy.

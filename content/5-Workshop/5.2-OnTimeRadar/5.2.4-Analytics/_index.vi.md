@@ -6,8 +6,6 @@ chapter: false
 pre: " <b> 5.2.4. </b> "
 ---
 
-# Báo cáo SLA bằng Athena
-
 ## Event lake
 
 Mỗi sự kiện đã xử lý được lưu vào bucket dữ liệu dưới dạng một dòng JSON, trong thư mục theo ngày xử lý:

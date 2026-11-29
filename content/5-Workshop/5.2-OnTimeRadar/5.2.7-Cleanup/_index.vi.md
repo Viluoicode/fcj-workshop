@@ -6,8 +6,6 @@ chapter: false
 pre: " <b> 5.2.7. </b> "
 ---
 
-# Chi phí và dọn dẹp
-
 ## Ước tính chi phí
 
 

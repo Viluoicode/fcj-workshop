@@ -6,8 +6,6 @@ chapter: false
 pre: " <b> 5.1.2. </b> "
 ---
 
-# Prerequisites and Environment
-
 ## Required Tools
 
 - An AWS account with permission to create the project resources.

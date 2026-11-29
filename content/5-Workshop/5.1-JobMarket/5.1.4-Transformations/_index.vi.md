@@ -6,8 +6,6 @@ chapter: false
 pre: " <b> 5.1.4. </b> "
 ---
 
-# Silver, kiểm tra chất lượng và Gold
-
 ## Từ Bronze sang Silver
 
 Job Silver chỉ đọc các file có tên trong manifest của lượt chạy này. Trước khi bắt đầu, nó kiểm tra manifest thuộc đúng lượt chạy và đúng ngày UTC, lượt chạy đã thành công, và manifest còn mới.

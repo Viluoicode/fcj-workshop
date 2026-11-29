@@ -6,8 +6,6 @@ chapter: false
 pre: " <b> 2. </b> "
 ---
 
-# Đề xuất dự án - Job Market AWS Pipeline
-
 ## 1. Tóm tắt
 
 Job Market AWS Pipeline là một pipeline dữ liệu chạy mỗi đêm trên AWS. Nó lấy tin tuyển dụng từ API công khai của các nền tảng tuyển dụng, lưu lại bản gốc, làm sạch và loại trùng, rồi đưa ra các bảng phân tích để trả lời những câu hỏi như: vai trò nào đang được tuyển nhiều, công ty nào tuyển nhiều nhất, bao nhiêu tin cho phép làm remote.
@@ -113,7 +111,7 @@ Chi phí được đo bằng script `scripts/run_metrics.py` trên 7 lượt ch�
 | Lambda, Step Functions, EventBridge, alarm | trong free tier |
 | S3, DynamoDB | vài cent mỗi ngày |
 
-Với một lượt mỗi ngày, phần Glue tốn khoảng **3,4 USD mỗi tháng**. Từ ngày 23/11 crawler đã được bỏ, nên chi phí ước tính còn khoảng **2 USD mỗi tháng**. Con số này sẽ được đo lại ở Tuần 23 và lưu thành bản AWS Pricing Calculator.
+Với một lượt mỗi ngày, phần Glue tốn khoảng **3,4 USD mỗi tháng**. Từ ngày 25/11 crawler đã được bỏ, nên chi phí ước tính còn khoảng **2 USD mỗi tháng**. Con số này sẽ được đo lại ở Tuần 23 và lưu thành bản AWS Pricing Calculator.
 
 ## 9. Rủi ro và cách giảm thiểu
 

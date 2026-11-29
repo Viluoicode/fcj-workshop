@@ -6,8 +6,6 @@ chapter: false
 pre: " <b> 5.2.8. </b> "
 ---
 
-# Xử lý sự cố và hướng phát triển
-
 Trang này kể lại những vấn đề gặp khi xây dựng và vận hành OnTime Radar. Mã commit thuộc repository ontime-radar.
 
 ## Ba vấn đề đáng nhớ nhất

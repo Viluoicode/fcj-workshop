@@ -6,8 +6,6 @@ chapter: false
 pre: " <b> 4.2. </b> "
 ---
 
-# AWS for Software & Financial Services Companies Day
-
 ## Event Information
 
 - **Date:** 08 October 2026

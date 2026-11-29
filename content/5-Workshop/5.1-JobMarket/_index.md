@@ -6,8 +6,6 @@ chapter: false
 pre: " <b> 5.1. </b> "
 ---
 
-# Job Market AWS Pipeline
-
 ## Overview
 
 Job Market AWS Pipeline is an AWS data-engineering workshop that collects job postings from public APIs, preserves traceable observations in a data lake, transforms them through Bronze, Silver, and Gold layers, and exposes the published results through Amazon Athena and a local Streamlit dashboard.

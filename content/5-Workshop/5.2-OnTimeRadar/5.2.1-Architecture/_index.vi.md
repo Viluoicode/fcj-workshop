@@ -6,8 +6,6 @@ chapter: false
 pre: " <b> 5.2.1. </b> "
 ---
 
-# Kiến trúc
-
 ![Kiến trúc OnTime Radar trên AWS: hãng vận chuyển và replayer gửi webhook qua API Gateway vào SQS FIFO; processor ghi DynamoDB và S3; nhân viên dùng website trên CloudFront có đăng nhập Cognito; Athena làm báo cáo; CloudWatch alarm gửi thông báo qua SNS](../../../../images/5-Workshop/5.2-OnTimeRadar/architecture.png)
 
 Sơ đồ được vẽ bằng draw.io với bộ icon AWS chính thức, file gốc có thể chỉnh sửa là `docs/diagrams/architecture.drawio` trong repository. Số trên mũi tên tương ứng với các bước bên dưới. Toàn bộ hệ thống chạy ở một region là `ap-southeast-1` (Singapore).

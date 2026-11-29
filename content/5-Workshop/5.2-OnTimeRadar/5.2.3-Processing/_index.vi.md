@@ -6,8 +6,6 @@ chapter: false
 pre: " <b> 5.2.3. </b> "
 ---
 
-# Nhận và xử lý sự kiện
-
 ## Mỗi hãng một adapter
 
 Ba hãng vận chuyển dùng payload khác nhau. Trong dự án này các định dạng là mô phỏng, không phải đặc tả chính thức của các hãng:

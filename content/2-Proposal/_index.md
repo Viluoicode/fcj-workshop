@@ -6,8 +6,6 @@ chapter: false
 pre: " <b> 2. </b> "
 ---
 
-# Project Proposal - Job Market AWS Pipeline
-
 ## 1. Summary
 
 Job Market AWS Pipeline is a data pipeline that runs every night on AWS. It pulls job postings from the public APIs of several hiring platforms, keeps the raw copy, cleans and de-duplicates the data, and produces analysis tables that answer questions such as which roles are in demand, which companies hire the most, and how many postings allow remote work.
@@ -113,7 +111,7 @@ Cost was measured with `scripts/run_metrics.py` over 7 runs (14–20 November 20
 | Lambda, Step Functions, EventBridge, alarms | within the free tier |
 | S3, DynamoDB | a few cents per day |
 
-With one run a day, Glue costs about **3.4 USD per month**. The crawler was removed on 23 November, so the estimate is now about **2 USD per month**. This will be measured again in Week 23 and saved as an AWS Pricing Calculator estimate.
+With one run a day, Glue costs about **3.4 USD per month**. The crawler was removed on 25 November, so the estimate is now about **2 USD per month**. This will be measured again in Week 23 and saved as an AWS Pricing Calculator estimate.
 
 ## 9. Risks and mitigations
 

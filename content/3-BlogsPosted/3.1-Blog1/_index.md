@@ -1,12 +1,11 @@
 ---
-title: "Blog 1"
+title: "\"It works on my machine\": lessons from moving a project to AWS"
+menuTitle: "Blog 1"
 date: 2026-11-27
 weight: 1
 chapter: false
 pre: " <b> 3.1. </b> "
 ---
-
-# "It works on my machine": lessons from moving a project to AWS
 
 | | |
 |---|---|

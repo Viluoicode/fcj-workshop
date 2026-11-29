@@ -6,8 +6,6 @@ chapter: false
 pre: " <b> 5.2.6. </b> "
 ---
 
-# Giám sát và kiểm thử
-
 ## Alarm
 
 | Alarm | Báo động khi | Vì sao thiết kế như vậy |

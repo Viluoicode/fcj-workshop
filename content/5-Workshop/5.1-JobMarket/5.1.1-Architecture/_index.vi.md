@@ -6,11 +6,9 @@ chapter: false
 pre: " <b> 5.1.1. </b> "
 ---
 
-# Kiến trúc và thiết kế
-
 ![Kiến trúc Job Market AWS Pipeline: EventBridge khởi động Step Functions, giữ lock trong DynamoDB và chạy lần lượt Glue ingestion, Bronze sang Silver, Silver sang Gold; Gold lưu dạng bảng Iceberg và được Athena truy vấn; Lambda health monitor và CloudWatch alarm gửi thông báo qua SNS; Lambda lock janitor gỡ lock mồ côi](../../../../images/5-Workshop/5.1-JobMarket/architecture.png)
 
-*Kiến trúc đang chạy sau ngày 23/11/2026, vẽ bằng draw.io với icon AWS. File gốc nằm trong thư mục docs/diagrams của repository.*
+*Kiến trúc đang chạy từ ngày 25/11/2026, vẽ bằng draw.io với icon AWS. File gốc nằm trong thư mục docs/diagrams của repository.*
 
 ## Một lượt chạy diễn ra thế nào
 

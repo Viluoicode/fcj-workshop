@@ -6,8 +6,6 @@ chapter: false
 pre: " <b> 5.2.4. </b> "
 ---
 
-# SLA Reports With Athena
-
 ## The Event Lake
 
 Every processed event is stored in the data bucket as one JSON line, in a folder per processing day:

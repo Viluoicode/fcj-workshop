@@ -6,8 +6,6 @@ chapter: false
 pre: " <b> 5.2.5. </b> "
 ---
 
-# Dashboard, Login, and Security
-
 ## The Website
 
 The dashboard is plain HTML, CSS, and JavaScript (about 90 KB, no build step), with Chart.js for charts. It has a light and a dark theme and also works on a phone. There are three pages:

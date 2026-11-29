@@ -6,8 +6,6 @@ chapter: false
 pre: " <b> 5.1.5. </b> "
 ---
 
-# Điều phối, bảo mật và giám sát
-
 ## Workflow
 
 EventBridge khởi động state machine mỗi ngày lúc 18:00 UTC, tức 01:00 sáng hôm sau theo giờ Việt Nam. Các state của Step Functions theo thứ tự:

@@ -6,8 +6,6 @@ chapter: false
 pre: " <b> 5.1.6. </b> "
 ---
 
-# Dashboard, kiểm thử và kết quả
-
 ## Dashboard kiểm tra gì trước khi hiển thị
 
 Ứng dụng Streamlit luôn chuyển sang role chỉ đọc của dashboard trước. Sau đó nó:

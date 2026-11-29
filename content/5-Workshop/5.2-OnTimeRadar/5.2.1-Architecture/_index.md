@@ -6,8 +6,6 @@ chapter: false
 pre: " <b> 5.2.1. </b> "
 ---
 
-# Architecture
-
 ![OnTime Radar architecture on AWS: carriers and the replayer send webhooks through API Gateway into SQS FIFO; the processor writes DynamoDB and S3; staff use a CloudFront website with Cognito login; Athena reports; CloudWatch alarms notify through SNS](../../../images/5-Workshop/5.2-OnTimeRadar/architecture.png)
 
 The diagram is drawn in draw.io with the official AWS icons, and the editable source is `docs/diagrams/architecture.drawio` in the repository. The numbers on the arrows match the steps below. Everything runs in one region, `ap-southeast-1` (Singapore).

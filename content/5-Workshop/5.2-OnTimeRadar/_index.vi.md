@@ -6,8 +6,6 @@ chapter: false
 pre: " <b> 5.2. </b> "
 ---
 
-# OnTime Radar - Shipment SLA Service
-
 ## Vấn đề
 
 Một shop bán hàng online ở Việt Nam thường giao hàng qua hai đến bốn hãng vận chuyển cùng lúc, ví dụ GHN, GHTK và J&T. Mỗi hãng có bộ mã trạng thái riêng, trang tra cứu riêng và định dạng webhook riêng. Thực tế điều này gây ra bốn vấn đề:

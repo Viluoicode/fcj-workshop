@@ -6,8 +6,6 @@ chapter: false
 pre: " <b> 3.3. </b> "
 ---
 
-# *(To add: post title)*
-
 | | |
 |---|---|
 | **Published** | *(To add)* |

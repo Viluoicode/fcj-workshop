@@ -6,8 +6,6 @@ chapter: false
 pre: " <b> 5.1.7. </b> "
 ---
 
-# Cost, Cleanup, Limitations, and Reflection
-
 ## Cost Controls
 
 The project uses daily batch processing, serverless query, small Glue worker settings, stage timeouts, retention rules, Athena scan limits, and a monthly budget alert.

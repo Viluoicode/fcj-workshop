@@ -6,8 +6,6 @@ chapter: false
 pre: " <b> 5.2.7. </b> "
 ---
 
-# Cost and Cleanup
-
 ## Cost Estimate
 
 

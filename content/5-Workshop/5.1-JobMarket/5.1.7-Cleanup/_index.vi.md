@@ -6,8 +6,6 @@ chapter: false
 pre: " <b> 5.1.7. </b> "
 ---
 
-# Chi phí, dọn dẹp, giới hạn và nhìn lại
-
 ## Kiểm soát chi phí
 
 Chi phí được giữ thấp nhờ chỉ xử lý theo lô mỗi ngày một lần, truy vấn serverless, Glue worker nhỏ, timeout cho từng bước, quy tắc giữ dữ liệu, giới hạn dữ liệu quét của Athena và cảnh báo ngân sách hằng tháng.

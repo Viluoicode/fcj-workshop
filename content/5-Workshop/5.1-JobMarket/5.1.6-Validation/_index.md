@@ -6,8 +6,6 @@ chapter: false
 pre: " <b> 5.1.6. </b> "
 ---
 
-# Dashboard, Testing, and Results
-
 ## What the Dashboard Checks Before Showing Anything
 
 The Streamlit app always switches to the read-only dashboard role first. Then it:
