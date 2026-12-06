@@ -37,4 +37,4 @@ My two projects use different tools to define infrastructure as code: Terraform 
 
 ## What I learned from writing it
 
-Putting the two projects side by side showed me that most of the difference is not syntax but how each tool keeps state and lets you preview changes. Writing also made me name habits I already had, such as turning schedules off for the first deployment, and admit that `.gitignore` is only the last line of defence: in the long run, secrets belong in Secrets Manager or SSM Parameter Store. What matters most is writing infrastructure as code from day one; which tool you pick comes second.
+Looking at the two projects, I noticed one thing: most of the difference is not in the syntax but in how each tool keeps state and lets me preview changes. That gave me the habit of turning the schedule off for the first deployment, and made me see that `.gitignore` is only the last line of defence. In the long run, secrets belong in Secrets Manager or SSM Parameter Store. What matters most is writing infrastructure as code from day one; which tool you pick comes second.

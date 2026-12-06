@@ -37,4 +37,4 @@ Bài mở đầu bằng một tình huống dễ hình dung: tin "Đã giao" đ�
 
 ## Điều tôi học được khi viết bài
 
-Điều tôi rút ra là không nên giả định sự kiện sẽ đến đúng một lần và đúng thứ tự. Queue lọc được nhiều nhưng không thay được việc kiểm tra ở tầng dữ liệu: chống trùng cần một mã ổn định cho mỗi sự việc, còn sai thứ tự cần luật so theo thời điểm xảy ra. Viết phần giới hạn cũng quan trọng không kém phần kết quả, và thay vì tin là code đúng thì nên có một bài test chứng minh điều đó.
+Sau dự án này, mình không còn giả định sự kiện sẽ đến đúng một lần và đúng thứ tự nữa. Queue lọc được nhiều, nhưng không thay được việc kiểm tra ở tầng dữ liệu: muốn chống trùng thì cần một mã ổn định cho mỗi sự việc, còn muốn xử lý sai thứ tự thì cần luật so theo thời điểm xảy ra. Mình cũng thấy viết ra giới hạn của hệ thống quan trọng không kém khoe kết quả, và thay vì tin là code đúng, mình nên có một bài test chứng minh điều đó.

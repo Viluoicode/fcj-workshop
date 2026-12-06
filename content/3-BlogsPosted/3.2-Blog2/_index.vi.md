@@ -37,4 +37,4 @@ pre: " <b> 3.2. </b> "
 
 ## Điều tôi học được khi viết bài
 
-Khi đặt hai dự án cạnh nhau, tôi nhận ra phần lớn khác biệt không nằm ở cú pháp mà ở cách mỗi công cụ giữ trạng thái và cho mình xem trước thay đổi. Viết bài cũng buộc tôi nhìn lại những thói quen mình đã làm mà chưa gọi tên, như tắt lịch chạy ở lần deploy đầu, và thấy rằng `.gitignore` chỉ là lớp chặn cuối: về lâu dài, secret nên nằm trong Secrets Manager hoặc SSM Parameter Store. Điều quan trọng nhất vẫn là viết hạ tầng thành code ngay từ đầu, còn chọn công cụ nào là chuyện thứ hai.
+Khi nhìn vào hai dự án, mình nhận ra một chuyện: phần lớn khác biệt không nằm ở cú pháp mà ở cách mỗi công cụ giữ trạng thái và cho mình xem trước thay đổi. Điều đó làm mình có thói quen tắt lịch chạy ở lần deploy đầu, và thấy rằng `.gitignore` chỉ là lớp chặn cuối. Về lâu dài, secret nên nằm trong Secrets Manager hoặc SSM Parameter Store. Điều quan trọng nhất vẫn là viết hạ tầng thành code ngay từ đầu, còn chọn công cụ nào là chuyện thứ hai.

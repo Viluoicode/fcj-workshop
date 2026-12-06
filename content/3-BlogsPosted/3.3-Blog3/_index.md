@@ -37,4 +37,4 @@ The post opens with a situation anyone can picture: "Delivered" arrives first, a
 
 ## What I learned from writing it
 
-My main takeaway is not to assume that an event arrives exactly once and in the right order. A queue filters a lot but does not replace checks at the data layer: deduplication needs a stable ID for each occurrence, and ordering needs rules that compare when things happened. Writing down the limits matters as much as showing the results, and a test that proves the code is right is better than believing it is.
+After this project, I no longer assume that an event arrives exactly once and in the right order. A queue filters a lot, but it does not replace checks at the data layer: deduplication needs a stable ID for each occurrence, and handling out-of-order events needs rules that compare when things happened. I also found that writing down a system's limits matters as much as showing off results, and that instead of believing my code is right, I should have a test that proves it.
