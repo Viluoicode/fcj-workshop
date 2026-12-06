@@ -97,7 +97,7 @@ Hạ tầng được viết bằng Terraform, state lưu trên S3. CI chạy tes
 | 17–18 | 19/10 – 30/10 | Sơ đồ kiến trúc, đối chiếu với Terraform, rà soát giám sát | Đã xong |
 | 19–20 | 02/11 – 13/11 | Rà soát toàn bộ dự án, viết tài liệu Workshop | Đã xong |
 | 21–22 | 16/11 – 27/11 | Terraform state trên S3, lock janitor, Checkov, lấy dữ liệu song song, chuyển Gold sang Iceberg và bỏ crawler, lưu bản AWS Pricing Calculator, bổ sung ảnh console | Đã xong |
-| Hoàn tất | 30/11 | Đo lại chi phí sau khi bỏ crawler, rà soát Workshop lần cuối và nộp bài | Đã xong |
+| 23 | 30/11 – 04/12 | Đo lại chi phí sau khi bỏ crawler, cập nhật Workshop theo hệ thống đang chạy, rà soát lần cuối và nộp bài | Đã xong |
 
 ## 8. Ngân sách
 

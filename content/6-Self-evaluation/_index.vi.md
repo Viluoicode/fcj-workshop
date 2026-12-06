@@ -8,7 +8,7 @@ pre: " <b> 6. </b> "
 
 Tôi thực tập trong chương trình First Cloud AI Journey tại **Công ty TNHH Amazon Web Services Việt Nam** từ **03/07/2026** đến **30/12/2026**.
 
-Giai đoạn đầu (Tuần 1–12) tôi học các dịch vụ AWS cốt lõi qua lab và sự kiện. Giai đoạn sau (Tuần 13–22) tôi làm hai dự án: **Job Market AWS Pipeline** (pipeline dữ liệu tuyển dụng với Glue, Step Functions, Iceberg, viết bằng Terraform) và **OnTime Radar** (dịch vụ theo dõi SLA giao hàng serverless, viết bằng SAM).
+Giai đoạn đầu (Tuần 1–12) tôi học các dịch vụ AWS cốt lõi qua lab và sự kiện. Giai đoạn sau (Tuần 13–23) tôi làm hai dự án: **Job Market AWS Pipeline** (pipeline dữ liệu tuyển dụng với Glue, Step Functions, Iceberg, viết bằng Terraform) và **OnTime Radar** (dịch vụ theo dõi SLA giao hàng serverless, viết bằng SAM).
 
 Điều tôi thấy mình tiến bộ nhất là khả năng tự học và tự tìm hiểu tài liệu. Tài liệu AWS phần lớn là tiếng Anh, nhưng tôi dùng AI để dịch và giải thích thêm nên hiểu rõ hơn. Tôi cũng sắp xếp công việc trong ngày tốt hơn so với lúc mới vào.
 

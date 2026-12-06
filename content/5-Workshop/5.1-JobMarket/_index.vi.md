@@ -14,7 +14,7 @@ Bài toán đặt ra khá thực tế: mỗi nền tảng tuyển dụng dùng m
 
 ## Lịch sử dự án
 
-Tôi bắt đầu bản prototype đầu tiên từ cuối tháng 6/2026, trước khi vào thực tập. Lúc đó nó chỉ là vài script tải tin về máy. Trong giai đoạn dự án của kỳ thực tập (Tuần 13-22), tôi dùng những gì học được ở 12 tuần lý thuyết để xác định lại phạm vi, thiết kế lại kiến trúc, siết bảo mật rồi đưa lên AWS bằng Terraform, có Data Quality gate, điều phối, giám sát và test.
+Tôi bắt đầu bản prototype đầu tiên từ cuối tháng 6/2026, trước khi vào thực tập. Lúc đó nó chỉ là vài script tải tin về máy. Trong giai đoạn dự án của kỳ thực tập (Tuần 13-23), tôi dùng những gì học được ở 12 tuần lý thuyết để xác định lại phạm vi, thiết kế lại kiến trúc, siết bảo mật rồi đưa lên AWS bằng Terraform, có Data Quality gate, điều phối, giám sát và test.
 
 ## Demo
 
