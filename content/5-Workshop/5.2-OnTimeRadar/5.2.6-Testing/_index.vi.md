@@ -15,7 +15,7 @@ pre: " <b> 5.2.6. </b> "
 
 Cả hai alarm gửi email qua SNS: một lần khi chuyển sang ALARM và một lần khi trở về OK. Email về giao trễ có link tới trang "Cần xử lý". Đánh đổi là sự cố thật được báo sau khoảng 30–45 phút thay vì ngay lập tức.
 
-Mọi log của Lambda được giữ trong CloudWatch Logs 14 ngày.
+Mọi log của Lambda được giữ trong CloudWatch Logs 30 ngày.
 
 ![Danh sách alarm trên CloudWatch lọc theo shipment-sla: LateDeliveryAlarm với điều kiện tỷ lệ giao trễ từ 20 phần trăm trong 2 điểm dữ liệu trong 45 phút, và DlqAlarm với điều kiện có từ 1 message, cả hai đều OK](../../../../images/5-Workshop/5.2-OnTimeRadar/cloudwatch-alarms.jpg)
 
@@ -48,11 +48,29 @@ Kết quả lúc 18:16 ngày 23/11/2026:
 | 9 | Website | HTTP 200, đủ 4/4 header mà lệnh này kiểm tra (Referrer-Policy xem ở 5.2.5) |
 | 10 | Email cảnh báo | 1 đăng ký đã xác nhận |
 
-Mọi hạng mục đều đạt. Lệnh in ra 11 dòng vì hạng mục 3 chiếm hai dòng.
+Mọi hạng mục đều đạt. Lệnh in ra 11 dòng vì hạng mục 3 chiếm hai dòng. Lần chạy gần nhất lúc 12:51 ngày 06/12 vẫn đạt cả 11 dòng: 4 lượt replayer trong một giờ với 414 sự kiện và 0 lỗi, tiến độ 37.460/98.202 đơn, 493 file trong event lake của ngày, DLQ 0.
+
+## Hệ thống chạy thật được hai tuần
+
+Từ 16/11 đến hết 01/12 (giờ UTC), tôi để replayer chạy liên tục mỗi 15 phút rồi dùng Athena, CloudWatch và log của replayer để đếm lại, chỉ đọc chứ không sửa gì:
+
+- Cả 16/16 ngày đều có dữ liệu, tổng cộng 1.510 lượt replayer. Hệ thống đã nhận 29.460 vận đơn với 147.872 sự kiện, trong đó 28.839 đơn đã giao.
+- Lambda chạy khoảng 190 nghìn lần mà không có lỗi nào. Dead-letter queue không có message nào suốt thời gian đó.
+- Event lake có 147.872 dòng ứng với đúng 147.872 mã sự kiện khác nhau, tức không có sự kiện nào bị ghi hai lần. Cũng không có đơn nào được áp dụng trạng thái Delivered hai lần.
+- Trên 167.999 request, API trả 102 lỗi 5xx, tất cả rơi vào hai ngày đầu: 55 lỗi ở lượt replayer đầu tiên ngày 16/11 và 47 lỗi ở phép thử dồn 80 request ngày 20/11. Đó là lúc tài khoản còn giới hạn 10 Lambda chạy cùng lúc (xem 5.2.8). Từ 21/11 không còn lỗi 5xx nào.
+- Có 1.075 trên 28.839 đơn giao trễ, tức 3,73%. Đây là tỷ lệ của các đơn đã được phát lại, không phải tỷ lệ trễ của toàn bộ dữ liệu Olist (6,77%), vì replayer phát theo ngày đặt hàng.
+
+## Alarm tự phát hiện tuần Black Friday 2017
+
+Ví dụ tôi thích nhất không phải do tôi dựng ra. Replayer phát đơn Olist theo ngày mua, và đầu tháng 12 nó chạy tới tuần Black Friday 2017. Riêng ngày 24/11/2017 có 996 đơn, trong khi ngày thường chỉ khoảng 210. Đơn mua trong tuần đó bị trễ 17,7%, các tuần trước chỉ 2,5–5%.
+
+Khi các đơn này lần lượt được giao, tỷ lệ trễ theo ngày xử lý tăng dần: 4,8% ngày 03/12, rồi 9,8%, 17,4% và 22,7% ngày 06/12. `LateDeliveryAlarm` tự chuyển sang ALARM và gửi email mà tôi không phải làm gì. Ngày giao và hạn giao là dữ liệu thật của Olist, nhưng hãng vận chuyển là giả lập, nên tôi chỉ kết luận được là hệ thống phát hiện đúng một đợt trễ thật, chứ không kết luận được hãng nào giao trễ.
+
+Ví dụ này cũng cho tôi thấy một điểm yếu của alarm, tôi ghi ở 5.2.8: từ 04 đến 06/12, alarm vào ALARM 19 lần và về OK 19 lần.
 
 ## Kiểm thử tự động
 
-`dotnet test` chạy hơn 200 test (ngày 23/11 ghi nhận 212 test) mà không cần AWS hay Docker:
+`dotnet test` chạy 242 test (167 ở Core, 75 ở Service; ngày 30/11 đều đạt) mà không cần AWS hay Docker:
 
 - **Core:** quy tắc trạng thái, ba adapter và bộ giả lập.
 - **Service:** code thật của API, processor và tầng lưu trữ, chạy trên các bản giả nhỏ trong bộ nhớ của DynamoDB, SQS, S3 và Athena. Bản giả báo lỗi với bất kỳ lệnh nào nó không hiểu, nên thay đổi code không thể âm thầm bỏ qua nó.
@@ -77,7 +95,7 @@ Kiểm thử này gửi lưu lượng cố ý lộn xộn tới API thật, rồ
 | Webhook đã gửi, tính cả payload hỏng | 2.375 (24 hỏng) | 2.533 (25 hỏng) |
 | Số bản trung bình mỗi sự kiện | khoảng 4,9 | khoảng 4,8 |
 | Nhận (202) / từ chối (400) | 2.351 / 24 | 2.508 / 25 |
-| Bản gửi lại sau 5 phút bị DynamoDB chặn | chưa có đợt này | 50 / 50 |
+| Bản gửi lại sau 5 phút bị DynamoDB chặn | không có đợt này | 50 / 50 |
 | Bản ghi lịch sử trong DynamoDB | 480, mỗi sự kiện một bản | 518, mỗi sự kiện một bản |
 | Sai lệch so với đáp án | **0** | **0** |
 | DLQ trước → sau | 0 → 0 | 0 → 0 |

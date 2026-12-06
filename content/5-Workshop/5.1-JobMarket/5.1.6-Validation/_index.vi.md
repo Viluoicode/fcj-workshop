@@ -54,24 +54,24 @@ Sau đó mở `http://localhost:8501` và bấm **Refresh data**. Xem dữ liệ
 
 ## Kiểm thử tự động
 
-Mỗi pull request chạy `ruff`, 251 test pytest, `terraform validate` và quét Checkov trên GitHub Actions. Các test giả lập job API và AWS, bao gồm:
+Mỗi pull request chạy `ruff`, 357 test pytest (đếm ngày 30/11/2026), `terraform validate` và quét Checkov trên GitHub Actions. Các test giả lập job API và AWS, bao gồm:
 
 - ingestion: gọi lại khi lỗi, board lỗi và board rỗng, giới hạn trang, thứ tự khi lấy song song, thứ tự commit manifest;
 - Silver: định danh, loại trùng, mọi trường hợp lifecycle ở 5.1.4 và phần chuẩn bị Data Quality;
-- Gold: ba bảng mart, nhóm vai trò, ghi đè ngày rỗng và ghi Iceberg;
+- Gold: sáu bảng, nhóm vai trò, kỹ năng và lương, ghi đè ngày rỗng và ghi Iceberg;
 - dashboard và hai Lambda: lock, publication cũ hoặc bị thay đổi, quyết định của janitor;
 - chính repository: các file evidence là JSON hợp lệ và không chứa AWS account ID.
 
 ## Kiểm thử kịch bản lỗi trên AWS
 
-| Kịch bản | Cách tạo ra | Kết quả mong đợi | Đã xảy ra trên AWS? |
+| Kịch bản | Cách tạo ra | Kết quả mong đợi | Kiểm chứng |
 |---|---|---|---|
-| Lượt chạy thứ hai khi đang có lượt chạy | Khởi động execution thủ công trong lúc lượt chạy đêm đang chạy | Kết thúc ở `PipelineBusy`, dữ liệu không đổi | Chưa; đã có unit test |
-| Một board ngừng trả lời | Đã xảy ra thật với Lever `mistral` hồi tháng 11 | `source-coverage-low` chuyển sang ALARM; Silver giữ các tin của board ở trạng thái chưa xác minh | Có, 6–21/11/2026 (xem 5.1.8, vấn đề 1) |
-| Dữ liệu bị cũ | Tạm dừng lịch chạy hơn 26 giờ | `pipeline-unhealthy` báo động, dashboard từ chối hiển thị dữ liệu | Chưa; đã có unit test |
-| Lượt chạy bị hủy | Dừng một execution trên console | `pipeline-aborted` báo động; janitor nhả lock khi Glue đã dừng | Chưa; đã có unit test |
+| Lượt chạy thứ hai khi đang có lượt chạy | Khởi động execution thủ công trong lúc lượt chạy đêm đang chạy | Kết thúc ở `PipelineBusy`, dữ liệu không đổi | Kiểm chứng bằng unit test |
+| Một board ngừng trả lời | Đã xảy ra thật với Lever `mistral` hồi tháng 11 | `source-coverage-low` chuyển sang ALARM; Silver giữ các tin của board ở trạng thái chưa xác minh | Xảy ra thật trên AWS, 6–21/11/2026 (xem 5.1.8, vấn đề 1) |
+| Dữ liệu bị cũ | Tạm dừng lịch chạy hơn 26 giờ | `pipeline-unhealthy` báo động, dashboard từ chối hiển thị dữ liệu | Kiểm chứng bằng unit test |
+| Lượt chạy bị hủy | Dừng một execution trên console | `pipeline-aborted` báo động; janitor nhả lock khi Glue đã dừng | Kiểm chứng bằng unit test |
 
-Đến nay mới có kịch bản thứ hai xảy ra thật trên AWS. Lịch sử Step Functions (kiểm tra ngày 27/11/2026) không có lượt nào bị hủy, quá thời gian hay kết thúc ở `PipelineBusy`. Ba kịch bản còn lại đã có unit test và vẫn cần chạy thử trên tài khoản thật.
+Kịch bản thứ hai đã xảy ra thật trên AWS, ba kịch bản còn lại được kiểm chứng bằng unit test. Lịch sử Step Functions (kiểm tra ngày 27/11/2026) không có lượt nào bị hủy, quá thời gian hay kết thúc ở `PipelineBusy`.
 
 ## Kết quả đo được
 
@@ -79,11 +79,12 @@ Mỗi pull request chạy `ruff`, 251 test pytest, `terraform validate` và qué
 
 | Chỉ số | Giá trị |
 |---|---|
-| Lượt chạy theo lịch thành công, 15/09 – 21/11/2026 | 68/68 |
+| Lượt chạy theo lịch thành công, 15/09 – 29/11/2026 (UTC) | 76/76 |
 | Số tin đang mở ngày 21/11/2026 | 8.672 tin từ 467 công ty |
-| Số board thu thập được ngày 21/11/2026 | 36/36 |
-| Thời gian từ lúc kích hoạt đến khi Gold được publish (trung vị, 14–20/11) | 9 phút |
-| Chi phí Glue mỗi lượt (trước credit) | khoảng 0,11 USD |
-| Số byte quét của một truy vấn dashboard | khoảng 1 MiB |
+| Số tin trong bản publish ngày 30/11/2026 | 9.015 tin |
+| Số board thu thập được ngày 21/11 và 30/11/2026 | 36/36 |
+| Thời gian từ lúc kích hoạt đến khi Gold được publish (trung vị 5 lượt, 26–30/11) | 9 phút 06 giây |
+| Chi phí Glue mỗi lượt (trước credit, 26–30/11) | khoảng 0,084 USD |
+| Số byte quét của một truy vấn dashboard (30/11) | khoảng 0,7 MiB |
 
-Thời gian chạy và chi phí được đo bằng `scripts/run_metrics.py` trước khi thêm lấy dữ liệu song song và Iceberg. Thay đổi đó cũng bỏ crawler, nên chi phí mỗi lượt hiện thấp hơn. Gold có thể có nhiều dòng hơn Bronze của một lượt chạy, vì tin của board bị lỗi vẫn giữ quan sát cuối khi còn trong khoảng thời gian mới.
+Thời gian chạy và chi phí được đo bằng `scripts/run_metrics.py` ngày 30/11/2026, sau khi đã có lấy dữ liệu song song, Iceberg và bỏ crawler. Số đo trước đó (14–20/11) nằm ở 5.1.7 để so sánh. Gold có thể có nhiều dòng hơn Bronze của một lượt chạy, vì tin của board bị lỗi vẫn giữ quan sát cuối khi còn trong khoảng thời gian mới.

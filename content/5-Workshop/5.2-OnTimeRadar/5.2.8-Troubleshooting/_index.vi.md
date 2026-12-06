@@ -14,7 +14,7 @@ Trang này kể lại những vấn đề gặp khi xây dựng và vận hành 
 
 Khi bộ phát lại dữ liệu Olist bắt đầu chạy, API Gateway trả 503 cho một số webhook. Tài khoản AWS mới chỉ chạy được 10 Lambda cùng lúc, mà processor lại mở thêm một instance cho mỗi nhóm vận đơn, nên nó chiếm hết cả 10 và API không còn chỗ chạy.
 
-Tôi giới hạn processor ở 2 instance chạy đồng thời (commit e835dd5, 16/11). Cách này chừa chỗ cho API, nhưng giới hạn 10 Lambda vẫn còn đó, nên xin AWS nâng quota nằm trong phần hướng phát triển.
+Tôi giới hạn processor ở 2 instance chạy đồng thời (commit e835dd5, 16/11) để chừa chỗ cho API. Sau đó tôi gửi yêu cầu nâng quota, và ngày 02/12 AWS duyệt nâng giới hạn từ 10 lên 1.000. Tôi chưa chạy lại phép thử dồn 80 request sau khi nâng, nên chưa có số đo mới cho trường hợp này.
 
 ### Alarm giao trễ bật tắt liên tục
 
@@ -40,6 +40,7 @@ File cấu hình của SAM chứa webhook secret và đã có trong .gitignore, 
 |---|---|---|
 | **R1:** hai sự kiện có thời điểm giống hệt nhau; sự kiện đến sau thắng | 0 vận đơn bị ảnh hưởng: dữ liệu phát lại không bao giờ có thời điểm trùng | Phân xử theo thứ tự cố định (hạng trạng thái, rồi mã gốc) |
 | **R2:** ngày hẹn giao chỉ nằm trong một sự kiện đến muộn sẽ bị mất, nên vận đơn không được tính vào tỷ lệ đúng hạn | 0 vận đơn bị ảnh hưởng: replayer gửi ngày hẹn trong mọi webhook | Cho sự kiện đến muộn điền các trường còn trống mà không đổi trạng thái |
+| Alarm giao trễ dùng khung 15 phút, mỗi khung chỉ khoảng 20 đơn giao | Khi tỷ lệ trễ dao động quanh ngưỡng 20%, alarm bật tắt nhiều lần: từ 04 đến 06/12 có 19 lần vào ALARM, mỗi lần một email. Không tốn thêm chi phí | Dùng khung 1 giờ, hoặc chỉ gửi email khi vào ALARM |
 | DynamoDB và S3 không được ghi trong cùng một transaction | Nếu Lambda dừng giữa hai lần ghi, sự kiện sẽ thiếu trong Athena. Tra cứu và alarm không bị ảnh hưởng | Ghi lake từ DynamoDB Streams |
 | Việc tính trễ so ngày theo UTC với ngày hẹn | 280/96.470 đơn (0,29 điểm phần trăm) bị tính trễ dù giao vào buổi tối đúng ngày hẹn theo giờ Brazil | So theo múi giờ của khu vực giao |
 | Hãng, mã vận đơn và các bước đang vận chuyển là giả lập | Tỷ lệ giao thất bại không phản ánh hãng thật | Kết nối API thật của hãng |
@@ -47,10 +48,14 @@ File cấu hình của SAM chứa webhook secret và đã có trong .gitignore, 
 
 Mỗi giới hạn R1/R2 có một test tên `Known_gap_...` ghi lại hành vi hiện tại, nên khi sửa quy tắc thì test đó buộc phải đổi theo.
 
+Hai điểm từ lần tự review đã được xử lý ngày 24/11 (commit 97a052e): truy vấn Athena bị dừng khi quá thời gian chờ hoặc khi request bị hủy, và kết quả trong `athena-results/` tự xóa sau 7 ngày.
+
 ## Hướng phát triển
 
-- Xin AWS nâng quota Lambda chạy đồng thời (trong lần thử dồn tải, 80 request cùng lúc vẫn gây 47 lỗi 503).
-- Cấp secret riêng cho từng hãng, hoặc ký webhook bằng HMAC, lưu trong Secrets Manager.
-- Thu hẹp quyền S3 của processor và replayer.
-- Thêm lifecycle rule cho kết quả Athena.
-- Ghi event lake từ DynamoDB Streams để đóng kẽ hở nêu ở trên.
+Nếu tiếp tục, tôi muốn đưa OnTime Radar từ một bản demo thành thứ một shop thật dùng được. Ba hướng tôi thấy đáng làm nhất:
+
+1. **Nhiều shop dùng chung (multi-tenant).** Thêm `tenantId` vào khóa của DynamoDB và tách Cognito theo từng shop, để một hệ thống phục vụ được nhiều cửa hàng mà dữ liệu không lẫn vào nhau.
+2. **Adapter cho hãng thật.** Viết adapter cho GHN, GHTK, Viettel Post, J&T và SPX. Kiến trúc hiện tại đã tách adapter riêng cho từng hãng, nên phần còn lại chủ yếu là đọc tài liệu API của họ.
+3. **Đối soát COD hoặc báo trước cho người mua.** Đối chiếu tiền thu hộ với đơn đã giao, hoặc nhắn qua Zalo ZNS hay SMS khi một đơn sắp trễ, trước khi người mua phải hỏi.
+
+Bên cạnh đó vẫn còn vài việc kỹ thuật: cấp secret riêng cho từng hãng hoặc ký webhook bằng HMAC trong Secrets Manager, thu hẹp quyền IAM của API, processor và replayer, ghi event lake từ DynamoDB Streams, và nâng AWS SDK lên v4.

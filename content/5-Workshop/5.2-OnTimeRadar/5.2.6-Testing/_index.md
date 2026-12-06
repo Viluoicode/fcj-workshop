@@ -15,7 +15,7 @@ pre: " <b> 5.2.6. </b> "
 
 Both alarms email through SNS, once when they go to ALARM and once when they return to OK. The late-delivery email links to the "needs attention" page. The trade-off is that a real problem is reported after about 30–45 minutes instead of at once.
 
-All Lambda logs are kept in CloudWatch Logs for 14 days.
+All Lambda logs are kept in CloudWatch Logs for 30 days.
 
 ![CloudWatch alarm list filtered by shipment-sla: LateDeliveryAlarm with condition late delivery rate at least 20 percent for 2 datapoints within 45 minutes, and DlqAlarm with condition at least 1 visible message, both OK](../../../images/5-Workshop/5.2-OnTimeRadar/cloudwatch-alarms.jpg)
 
@@ -48,11 +48,29 @@ Result on 23 November 2026 at 18:16:
 | 9 | Website | HTTP 200, 4 of the 4 security headers this command checks (for Referrer-Policy see 5.2.5) |
 | 10 | Alert email | 1 confirmed subscription |
 
-Every check passed. The command prints 11 lines because check 3 takes two.
+Every check passed. The command prints 11 lines because check 3 takes two. The latest run, at 12:51 on 6 December, still passed all 11 lines: 4 replayer runs in one hour with 414 events and 0 failed, 37,460 of 98,202 orders replayed, 493 files in that day's event lake, DLQ 0.
+
+## Two Weeks of Real Operation
+
+From 16 November to the end of 1 December (UTC), I let the replayer run every 15 minutes and then counted the results with Athena, CloudWatch, and the replayer logs, reading only and changing nothing:
+
+- All 16 of 16 days had data, with 1,510 replayer runs in total. The system received 29,460 shipments with 147,872 events, and 28,839 of those shipments were delivered.
+- Lambda ran about 190 thousand times with no errors. The dead-letter queue held no message the whole time.
+- The event lake holds 147,872 rows for exactly 147,872 distinct event IDs, so no event was written twice. No shipment had Delivered applied twice either.
+- Out of 167,999 requests, the API returned 102 errors of 5xx, all on the first two days: 55 on the first replayer run on 16 November and 47 in the burst test of 80 requests on 20 November. That was while the account was still limited to 10 concurrent Lambdas (see 5.2.8). There has been no 5xx since 21 November.
+- 1,075 of 28,839 shipments were delivered late, or 3.73%. This is the rate for the orders replayed so far, not the late rate of the whole Olist dataset (6.77%), because the replayer goes in order of purchase date.
+
+## The Alarm Found Black Friday 2017 on Its Own
+
+My favourite example is one I did not set up. The replayer sends Olist orders in order of purchase date, and in early December it reached Black Friday week of 2017. On 24 November 2017 alone there were 996 orders, against about 210 on a normal day. Orders bought that week were 17.7% late, compared with 2.5–5% in the weeks before.
+
+As those orders were delivered, the late rate by processing day climbed: 4.8% on 3 December, then 9.8%, 17.4%, and 22.7% on 6 December. `LateDeliveryAlarm` went to ALARM and sent an email without me doing anything. Delivery dates and promised dates are real Olist data, but the carriers are simulated, so the only conclusion I can draw is that the system caught a real wave of late deliveries, not that any particular carrier was late.
+
+The example also showed me a weakness of the alarm, which I note in 5.2.8: between 4 and 6 December it went to ALARM 19 times and back to OK 19 times.
 
 ## Automated Tests
 
-`dotnet test` runs more than 200 tests (212 were recorded on 23 November) without AWS or Docker:
+`dotnet test` runs 242 tests (167 in Core, 75 in Service; all passed on 30 November) without AWS or Docker:
 
 - **Core:** the status rules, the three adapters, and the simulator.
 - **Service:** the real API, processor, and store code, running against small in-memory fakes of DynamoDB, SQS, S3, and Athena. A fake throws an error for any call it does not understand, so a code change cannot silently bypass it.

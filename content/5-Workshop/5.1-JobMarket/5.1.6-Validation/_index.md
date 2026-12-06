@@ -54,24 +54,24 @@ Then open `http://localhost:8501` and press **Refresh data**. Viewing data does 
 
 ## Automated Tests
 
-Every pull request runs `ruff`, 251 pytest tests, `terraform validate`, and a Checkov scan in GitHub Actions. The tests mock the job APIs and AWS, and cover:
+Every pull request runs `ruff`, 357 pytest tests (counted on 30 November 2026), `terraform validate`, and a Checkov scan in GitHub Actions. The tests mock the job APIs and AWS, and cover:
 
 - ingestion: retries, failed and empty boards, page limits, parallel fetching order, manifest commit order;
 - Silver: identity, deduplication, every lifecycle case in 5.1.4, and Data Quality preparation;
-- Gold: the three marts, role families, empty-day overwrite, and Iceberg writes;
+- Gold: the six tables, role families, skills and salary, empty-day overwrite, and Iceberg writes;
 - the dashboard and both Lambdas: locks, stale or changed publication, and janitor decisions;
 - the repository itself: evidence files are valid JSON and contain no AWS account ID.
 
 ## Testing Failure Cases on AWS
 
-| Scenario | How to trigger it | Expected result | Seen on AWS? |
+| Scenario | How to trigger it | Expected result | Verified by |
 |---|---|---|---|
-| A second run while one is active | Start a manual execution during the nightly run | It ends at `PipelineBusy`, and no data changes | Not yet; covered by unit tests |
-| A board stops answering | Happened for real with Lever `mistral` in November | `source-coverage-low` goes to ALARM; Silver keeps the board's postings as unverified | Yes, 6–21/11/2026 (see 5.1.8, problem 1) |
-| Data becomes stale | Pause the schedule for more than 26 hours | `pipeline-unhealthy` fires, and the dashboard refuses to show data | Not yet; covered by unit tests |
-| A run is aborted | Stop an execution in the console | `pipeline-aborted` fires; the janitor releases the lock once Glue is idle | Not yet; covered by unit tests |
+| A second run while one is active | Start a manual execution during the nightly run | It ends at `PipelineBusy`, and no data changes | Verified by unit tests |
+| A board stops answering | Happened for real with Lever `mistral` in November | `source-coverage-low` goes to ALARM; Silver keeps the board's postings as unverified | A real case on AWS, 6–21/11/2026 (see 5.1.8, problem 1) |
+| Data becomes stale | Pause the schedule for more than 26 hours | `pipeline-unhealthy` fires, and the dashboard refuses to show data | Verified by unit tests |
+| A run is aborted | Stop an execution in the console | `pipeline-aborted` fires; the janitor releases the lock once Glue is idle | Verified by unit tests |
 
-Only the second scenario has happened on AWS so far. The Step Functions history (checked on 27/11/2026) has no aborted or timed-out run and no run that ended at `PipelineBusy`. The other three are covered by unit tests and remain to be run on the real account.
+The second scenario has happened on AWS; the other three are verified by unit tests. The Step Functions history (checked on 27/11/2026) has no aborted or timed-out run and no run that ended at `PipelineBusy`.
 
 ## Measured Results
 
@@ -79,11 +79,12 @@ These are dated observations, not a live status:
 
 | Measurement | Value |
 |---|---|
-| Scheduled runs that succeeded, 15 Sep – 21 Nov 2026 | 68 of 68 |
+| Scheduled runs that succeeded, 15 Sep – 29 Nov 2026 (UTC) | 76 of 76 |
 | Open postings on 21 Nov 2026 | 8,672 from 467 employers |
-| Boards collected on 21 Nov 2026 | 36 of 36 |
-| Time from trigger to published Gold (median, 14–20 Nov) | 9 minutes |
-| Glue cost per run (before credits) | about USD 0.11 |
-| Bytes scanned by one dashboard query | about 1 MiB |
+| Postings in the 30 Nov 2026 publication | 9,015 |
+| Boards collected on 21 and 30 Nov 2026 | 36 of 36 |
+| Time from trigger to published Gold (median of 5 runs, 26–30 Nov) | 9 minutes 06 seconds |
+| Glue cost per run (before credits, 26–30 Nov) | about USD 0.084 |
+| Bytes scanned by one dashboard query (30 Nov) | about 0.7 MiB |
 
-The run-time and cost figures were measured with `scripts/run_metrics.py` before parallel fetching and Iceberg were added. That change also removed the crawler, so the cost per run is now lower. Gold can hold more rows than one run's Bronze, because postings from a board that failed keep their last observation while they are still fresh.
+The run-time and cost figures were measured with `scripts/run_metrics.py` on 30 November 2026, after parallel fetching and Iceberg were in place and the crawler was gone. The earlier figures (14–20 November) are kept in 5.1.7 for comparison. Gold can hold more rows than one run's Bronze, because postings from a board that failed keep their last observation while they are still fresh.

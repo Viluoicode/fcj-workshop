@@ -8,26 +8,28 @@ pre: " <b> 6. </b> "
 
 Tôi thực tập trong chương trình First Cloud AI Journey tại **Công ty TNHH Amazon Web Services Việt Nam** từ **03/07/2026** đến **30/12/2026**.
 
-Giai đoạn đầu (Tuần 1–12) tôi học các dịch vụ AWS cốt lõi qua lab và sự kiện. Giai đoạn sau (Tuần 13–24) tôi làm hai dự án: **Job Market AWS Pipeline** (pipeline dữ liệu tuyển dụng với Glue, Step Functions, Iceberg, viết bằng Terraform) và **OnTime Radar** (dịch vụ theo dõi SLA giao hàng serverless, viết bằng SAM).
+Giai đoạn đầu (Tuần 1–12) tôi học các dịch vụ AWS cốt lõi qua lab và sự kiện. Giai đoạn sau (Tuần 13–22) tôi làm hai dự án: **Job Market AWS Pipeline** (pipeline dữ liệu tuyển dụng với Glue, Step Functions, Iceberg, viết bằng Terraform) và **OnTime Radar** (dịch vụ theo dõi SLA giao hàng serverless, viết bằng SAM).
 
 Điều tôi thấy mình tiến bộ nhất là khả năng tự học và tự tìm hiểu tài liệu. Tài liệu AWS phần lớn là tiếng Anh, nhưng tôi dùng AI để dịch và giải thích thêm nên hiểu rõ hơn. Tôi cũng sắp xếp công việc trong ngày tốt hơn so với lúc mới vào.
 
 Điều tôi thấy chưa tốt là khi gặp vướng mắc, tôi thường hỏi AI hoặc hỏi bạn bè trong nhóm là chính, còn ngại hỏi các anh chị helper. Tôi thấy như vậy là chưa ổn, vì tôi vẫn chưa đủ tự tin.
 
-| STT | Tiêu chí | Mô tả | Tốt | Khá | Trung bình |
+Mức tự chấm và lý do của từng tiêu chí:
+
+| STT | Tiêu chí | Tốt | Khá | Trung bình | Nhận xét |
 |---|---|---|---|---|---|
-| 1 | **Kiến thức và kỹ năng chuyên môn** | Hiểu và áp dụng dịch vụ AWS vào dự án thật | ☐ | ✅ | ☐ |
-| 2 | **Khả năng học hỏi** | Tiếp thu kiến thức mới | ✅ | ☐ | ☐ |
-| 3 | **Chủ động** | Tự tìm việc, không chờ giao | ✅ | ☐ | ☐ |
-| 4 | **Tinh thần trách nhiệm** | Hoàn thành đúng hạn, đảm bảo chất lượng | ✅ | ☐ | ☐ |
-| 5 | **Kỷ luật** | Giờ giấc, nội quy, quy trình | ✅ | ☐ | ☐ |
-| 6 | **Tính cầu tiến** | Nhận góp ý và sửa | ☐ | ✅ | ☐ |
-| 7 | **Giao tiếp** | Trình bày và báo cáo rõ ràng | ☐ | ✅ | ☐ |
-| 8 | **Hợp tác nhóm** | Làm việc với người khác | ✅ | ☐ | ☐ |
-| 9 | **Ứng xử chuyên nghiệp** | Tôn trọng đồng nghiệp, môi trường làm việc | ✅ | ☐ | ☐ |
-| 10 | **Tư duy giải quyết vấn đề** | Tìm nguyên nhân và đưa ra cách sửa | ✅ | ☐ | ☐ |
-| 11 | **Đóng góp vào dự án/tổ chức** | Hiệu quả và sáng kiến | ☐ | ✅ | ☐ |
-| 12 | **Tổng thể** | Đánh giá chung | ✅ | ☐ | ☐ |
+| 1 | **Kiến thức và kỹ năng chuyên môn** | ☐ | ✅ | ☐ | Tôi đã dùng các dịch vụ serverless và dữ liệu của AWS để đưa hai dự án lên chạy thật. KMS và VPC tôi vẫn chưa nắm chắc. |
+| 2 | **Khả năng học hỏi** | ✅ | ☐ | ☐ | Phần lớn kiến thức tôi tự đọc tài liệu rồi áp dụng vào dự án. Glue, Iceberg và SAM đều là kiến thức mới, tôi học trong lúc làm. |
+| 3 | **Chủ động** | ✅ | ☐ | ☐ | Tôi tự chọn đề tài, làm bản prototype Job Market từ trước kỳ thực tập và tự mở thêm OnTime Radar khi dự án đầu đã ổn định. |
+| 4 | **Tinh thần trách nhiệm** | ✅ | ☐ | ☐ | Tôi theo dõi hệ thống sau khi deploy chứ không dừng ở lúc chạy được: 76/76 lượt theo lịch thành công đến 29/11. Có một nguồn lỗi từ 6/11 mà tôi phát hiện muộn, và tôi ghi rõ trong báo cáo. |
+| 5 | **Kỷ luật** | ✅ | ☐ | ☐ | Tôi lên văn phòng đúng lịch, tuân thủ nội quy và ghi worklog theo tuần. |
+| 6 | **Tính cầu tiến** | ☐ | ✅ | ☐ | Tôi tự rà lại và sửa những chỗ chưa ổn, nhưng hay đợi làm xong mới đưa cho người khác xem. |
+| 7 | **Giao tiếp** | ☐ | ✅ | ☐ | Tôi đã đăng ba bài chia sẻ trên AWS Study Group, nhưng còn ngại hỏi trực tiếp các anh chị helper. |
+| 8 | **Hợp tác nhóm** | ✅ | ☐ | ☐ | Tôi cùng Team HCM15 (Tyrex) hoàn thành cả ba chặng của chuỗi Prove It và nhận giải “Nhóm HCM có bài thi ấn tượng nhất”. |
+| 9 | **Ứng xử chuyên nghiệp** | ✅ | ☐ | ☐ | Tôi giữ thái độ tôn trọng với anh chị helper và các bạn cùng đợt, giữ gìn không gian chung ở văn phòng. |
+| 10 | **Tư duy giải quyết vấn đề** | ✅ | ☐ | ☐ | Tôi tìm nguyên nhân trước khi sửa. Khi một lượt chaos test không đạt, tôi đọc log và thấy lỗi nằm ở công cụ kiểm thử chứ không phải ở hệ thống. |
+| 11 | **Đóng góp vào dự án/Workshop** | ☐ | ✅ | ☐ | Tôi tự triển khai và viết tài liệu cho cả hai dự án trong Workshop, từ IaC, kiểm thử, giám sát đến đo chi phí. |
+| 12 | **Tổng thể** | ✅ | ☐ | ☐ | Tôi hoàn thành mục tiêu đặt ra là đưa dự án chạy thật trên AWS. Điều cần cải thiện nhất là hỏi và xin góp ý sớm hơn. |
 
 ### Cần cải thiện
 

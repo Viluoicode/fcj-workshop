@@ -14,7 +14,7 @@ This page tells the story of the problems that came up while building and runnin
 
 When the Olist replay started, API Gateway answered some webhooks with 503. A new AWS account can run only 10 Lambdas at the same time, and the processor opened one more instance for each shipment group, so it took all 10 and left nothing for the API.
 
-I limited the processor to 2 concurrent instances (commit e835dd5, 16 November). That leaves room for the API, but the limit of 10 Lambdas is still there, so asking AWS for a higher quota is listed under future work.
+I limited the processor to 2 concurrent instances (commit e835dd5, 16 November) to leave room for the API. I then asked for a higher quota, and on 2 December AWS raised the limit from 10 to 1,000. I have not rerun the burst test of 80 requests since then, so there is no new measurement for that case yet.
 
 ### The late-delivery alarm kept flipping
 
@@ -40,6 +40,7 @@ The SAM configuration file holds the webhook secret and was listed in .gitignore
 |---|---|---|
 | **R1:** two events with exactly the same timestamp; the one that arrives later wins | 0 shipments affected: the replay data never has equal timestamps | Break ties with a fixed order (status rank, then source code) |
 | **R2:** a promised date sent only on an event that arrives late is lost, so the shipment is not counted in the on-time rate | 0 shipments affected: the replayer sends the promised date on every webhook | Let a late-arriving event fill empty fields without changing the status |
+| The late-delivery alarm uses 15-minute periods with only about 20 deliveries each | When the late rate hovers around the 20% threshold, the alarm flips back and forth: between 4 and 6 December it went to ALARM 19 times, each time with an email. It costs nothing extra | Use 1-hour periods, or send email only on entering ALARM |
 | DynamoDB and S3 are not written in one transaction | If the Lambda stops between the two writes, the event is missing from Athena. Lookups and alarms are not affected | Write the lake from DynamoDB Streams |
 | Lateness compares the UTC date with the promised date | 280 of 96,470 orders (0.29 percentage points) are counted late although they arrived in the evening of the promised day in Brazil | Compare in the delivery region's time zone |
 | Carriers, tracking codes, and in-transit steps are simulated | Failed-attempt rates do not reflect real carriers | Connect real carrier APIs |
@@ -47,10 +48,14 @@ The SAM configuration file holds the webhook secret and was listed in .gitignore
 
 Each R1/R2 gap has a test named `Known_gap_...` that records today's behaviour, so fixing the rule forces the test to change too.
 
+Two findings from my own review were closed on 24 November (commit 97a052e): an Athena query is stopped when it times out or its request is cancelled, and results under `athena-results/` expire after 7 days.
+
 ## Future Work
 
-- Ask AWS for a higher Lambda concurrency quota (in a burst test, 80 requests at once still produced 47 errors of 503).
-- Give each carrier its own secret, or sign webhooks with HMAC, stored in Secrets Manager.
-- Narrow the S3 permissions of the processor and the replayer.
-- Add a lifecycle rule for Athena results.
-- Write the event lake from DynamoDB Streams, to close the gap described above.
+If I continue, I want to take OnTime Radar from a demo to something a real shop can use. The three directions I find most worthwhile:
+
+1. **Several shops on one system (multi-tenant).** Add a `tenantId` to the DynamoDB keys and separate Cognito per shop, so one system can serve many stores without their data mixing.
+2. **Adapters for real carriers.** Write adapters for GHN, GHTK, Viettel Post, J&T, and SPX. The architecture already keeps one adapter per carrier, so most of the work is reading their API documentation.
+3. **COD reconciliation or early warnings to buyers.** Match cash-on-delivery payments against delivered orders, or message the buyer through Zalo ZNS or SMS when an order is about to be late, before they have to ask.
+
+Some technical work also remains: a separate secret per carrier or HMAC-signed webhooks stored in Secrets Manager, narrower IAM permissions for the API, processor, and replayer, writing the event lake from DynamoDB Streams, and upgrading the AWS SDK to v4.

@@ -53,7 +53,7 @@ Carrier webhooks do not use Cognito. They must send a secret in a header.
 
 ## Protecting the API and the Account
 
-- **Throttling:** each route accepts 10 requests per second, with bursts of 20. Extra requests get 429 at the gateway, so a flood cannot use up all 10 concurrent Lambdas that a new account has. The replayer retries 429 safely, because the same payload produces the same event ID.
+- **Throttling:** each route accepts 10 requests per second, with bursts of 20. Extra requests get 429 at the gateway, so a flood is stopped before it can run Lambdas and push up the bill. The replayer retries 429 safely, because the same payload produces the same event ID.
 - **Input validation:** tracking codes, query parameters, and payload shapes are all checked, and bad input returns 400.
 - **Least privilege:** every Lambda role gets only the actions it needs on this stack's resources.
 - **Permissions boundary:** every role in the stack carries the same boundary. The deploy role may create or change a role only if that boundary is attached, and it is explicitly denied removing or editing the boundary. Even a stolen deploy token could not create an administrator role.
@@ -66,3 +66,14 @@ Carrier webhooks do not use Cognito. They must send a secret in a header.
 ![DevTools Network tab filtered to Doc, request for the dashboard page on CloudFront: the response headers include Content-Security-Policy with frame-ancestors none, Strict-Transport-Security max-age 31536000 includeSubDomains, X-Frame-Options DENY, X-Content-Type-Options nosniff and Referrer-Policy no-referrer](../../../images/5-Workshop/5.2-OnTimeRadar/response-headers.png)
 
 *The dashboard page's response headers in DevTools: all five security headers added by CloudFront. Request headers are collapsed so the login token is not shown.*
+
+## Data Protection and Maintenance
+
+On 1 December I spent a session on the things that would save me during an incident, not only the things that keep strangers out:
+
+- **Point-in-time recovery on DynamoDB.** If something is deleted or written wrongly, I can restore the table to any second in the last 35 days.
+- **Termination protection on the stack.** CloudFormation refuses to delete the stack until I turn the protection off myself. I tried this for real in the Clean Up rehearsal (5.2.7).
+- **CloudWatch logs kept for 30 days** instead of 14, so there are still logs when I need to look back at last week's problem.
+- **Pinned NuGet versions**, with Dependabot checking NuGet every month, so libraries do not change between two builds.
+
+One item I know about but have not fixed: the AWS SDK for .NET v3 reached end of support on 1 June 2026. On 1 December, `dotnet list package --vulnerable` reported no published vulnerabilities. I tried the Dependabot pull request for v4 and closed it, because v4 drops `MetricDatum.TimestampUtc`, which the processor uses. I am leaving the upgrade until after 16 December so the running system is not touched while it is being graded.

@@ -10,6 +10,8 @@ pre: " <b> 5.1.1. </b> "
 
 *Kiến trúc đang chạy từ ngày 25/11/2026, vẽ bằng draw.io với icon AWS. File gốc nằm trong thư mục docs/diagrams của repository.*
 
+*Trên sơ đồ, ô control/ đại diện cho phần metadata của pipeline, gồm manifest trong `control/` và các file trạng thái trong `state/`. Athena lấy schema từ Data Catalog rồi đọc file dữ liệu trong `gold_iceberg/`.*
+
 ## Một lượt chạy diễn ra thế nào
 
 ```mermaid
@@ -40,7 +42,7 @@ Một lượt chạy gồm năm giai đoạn:
 1. Lúc 01:00 giờ Việt Nam, EventBridge khởi động một execution của Step Functions. Việc đầu tiên là lấy lock trong DynamoDB, để không bao giờ có hai lượt cùng ghi dữ liệu.
 2. Một Glue Python Shell job gọi 36 board tuyển dụng (năm board cùng lúc), lưu từng phản hồi thô vào vùng Bronze trên S3 và ghi manifest sau cùng. Các bước sau không đọc file nào không có trong manifest.
 3. Một Glue Spark job biến Bronze thành Silver. Nó xác định tin nào mới, còn mở hay đã đóng, và dừng lượt chạy nếu các quy tắc Glue Data Quality không đạt.
-4. Một Spark job thứ hai tạo ba bảng Gold và commit mỗi bảng dưới dạng bảng Apache Iceberg. Sau đó Step Functions ghi completion marker, lưu đúng snapshot Iceberg của từng bảng.
+4. Một Spark job thứ hai tạo sáu bảng Gold và commit mỗi bảng dưới dạng bảng Apache Iceberg. Sau đó Step Functions ghi completion marker, lưu đúng snapshot Iceberg của từng bảng.
 5. Mỗi 15 phút, Lambda health monitor kiểm tra dữ liệu đã publish còn mới và đầy đủ không, nếu không thì cảnh báo qua SNS. Một Lambda thứ hai là lock janitor gỡ lock do lượt chạy bị hủy để lại.
 
 ## Vì sao chọn từng dịch vụ
@@ -63,9 +65,9 @@ Một lượt chạy gồm năm giai đoạn:
 - **Security:** mỗi bước có IAM role riêng, dashboard chỉ được đọc, bucket private và chỉ nhận HTTPS, không lưu access key. Checkov quét code Terraform ở mỗi pull request.
 - **Reliability:** manifest là điểm commit, lock chỉ được nhả khi có bằng chứng, board lỗi hoặc thiếu trang không bao giờ làm đóng tin, và thay đổi trên Gold là atomic.
 - **Performance efficiency:** gọi API song song với hàng đợi có giới hạn, vừa với 1 GB RAM của Python Shell. Spark chỉ dùng ở nơi cần ghép dữ liệu. Athena đọc đúng một snapshot đã ghim, khoảng 1 MiB cho mỗi truy vấn của dashboard.
-- **Cost optimization:** chạy mỗi ngày một lần, dùng Glue worker nhỏ nhất, đặt lifecycle cho mọi bucket, giới hạn 10 GiB mỗi truy vấn Athena. Bỏ Glue crawler giúp giảm khoảng 44% chi phí Glue mỗi lượt.
+- **Cost optimization:** chạy mỗi ngày một lần, dùng Glue worker nhỏ nhất, đặt lifecycle cho mọi bucket, giới hạn 10 GiB mỗi truy vấn Athena. Glue crawler, trước đây chiếm khoảng 44% chi phí Glue mỗi lượt, đã được bỏ (chi phí đo lại ở 5.1.7).
 
 ## Các đánh đổi đã biết
 
-- Ba bảng Gold được commit lần lượt, không nằm trong một transaction chung. Completion marker giải quyết việc này cho phía đọc: nó ghi một bộ snapshot id nhất quán.
+- Sáu bảng Gold được commit lần lượt, không nằm trong một transaction chung. Completion marker giải quyết việc này cho phía đọc: nó ghi một bộ snapshot id nhất quán.
 - Dashboard chạy trên máy của tôi. Đây là công cụ xem dữ liệu đã publish, không phải website công khai.

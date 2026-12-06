@@ -13,15 +13,45 @@ EventBridge khởi động state machine mỗi ngày lúc 18:00 UTC, tức 01:00
 1. **InitializeRun** cố định một run ID và một ngày UTC. Mọi bước sau đều nhận cả hai.
 2. **AcquireLock** ghi bản ghi lock vào DynamoDB chỉ khi chưa có lock. Nếu lock đã có, lượt chạy kết thúc ở **PipelineBusy** mà không chạm vào dữ liệu.
 3. **Ingest**, **BronzeToSilver** và **SilverToGold**: mỗi state khởi động một Glue job và chờ job chạy xong.
-4. **ReadGoldVersions** đọc bản ghi mà job Gold để lại, và **GoldVersionsValid** kiểm tra bản ghi thuộc đúng lượt chạy và có đủ ba bảng.
-5. **BuildCompletion** và **PublishCompletion** ghi file đánh dấu hoàn tất kèm ba snapshot ID của Iceberg.
+4. **ReadGoldVersions** đọc bản ghi mà job Gold để lại, và **GoldVersionsValid** kiểm tra bản ghi thuộc đúng lượt chạy và có đủ sáu bảng.
+5. **BuildCompletion** và **PublishCompletion** ghi file đánh dấu hoàn tất kèm sáu snapshot ID của Iceberg.
 6. **ReleaseLock** xóa lock, nhưng chỉ khi execution này vẫn là chủ của lock.
 
 Nếu có bước nào lỗi, workflow chuyển sang **ReleaseFailedLock** và kết thúc ở trạng thái lỗi. Cả lượt chạy có giới hạn 90 phút, mỗi Glue job có timeout riêng và chỉ cho phép một lượt chạy cùng lúc.
 
+Bước kiểm tra ở mục 4 được viết trong `infra/stepfunctions.tf`, trích gọn như sau:
+
+```hcl
+GoldVersionsValid = {
+  Type = "Choice"
+  Choices = [{
+    And = [
+      { Variable = "$.gold.record.run_id", StringEqualsPath = "$.run.run_id" },
+      { Variable = "$.gold.record.status", StringEquals = "SUCCEEDED" },
+      { Variable = "$.gold.record.tables.fact_job_posting.snapshot_id", IsPresent = true },
+      # ... điều kiện về snapshot_date và năm bảng còn lại
+    ]
+    Next = "BuildCompletion"
+  }]
+  Default = "GoldVersionsInvalid"
+}
+```
+
+### Chạy thử và kiểm tra
+
+Chạy tay một lượt, xem trạng thái rồi kiểm tra lock. Mỗi lượt chạy tốn tiền Glue (xem 5.1.7), và khi chạy xong, số bản ghi trong bảng lock phải về 0:
+
+```powershell
+$arn  = terraform -chdir=infra output -raw state_machine_arn
+$lock = terraform -chdir=infra output -raw pipeline_lock_table
+aws stepfunctions start-execution --state-machine-arn $arn --region ap-southeast-1
+aws stepfunctions list-executions --state-machine-arn $arn --max-results 3 --region ap-southeast-1 --query "executions[].[status,startDate]" --output text
+aws dynamodb scan --table-name $lock --query Count --region ap-southeast-1
+```
+
 ![Graph view của một execution thành công ngày 26/11/2026: mọi state đều xanh từ InitializeRun đến Succeeded; output của ReadGoldVersions cho thấy snapshot ID của Iceberg và số dòng của ba bảng Gold](../../../../images/5-Workshop/5.1-JobMarket/sfn-execution-graph.jpg)
 
-*Một lượt chạy đêm thành công. Khung bên phải là bản ghi mà ReadGoldVersions đọc: mỗi bảng Gold một snapshot ID, chính là thứ completion marker sẽ công bố.*
+*Một lượt chạy đêm thành công, chụp trước khi thêm ba bảng Gold mới nên bản ghi có ba bảng. Khung bên phải là bản ghi mà ReadGoldVersions đọc: mỗi bảng Gold một snapshot ID, chính là thứ completion marker sẽ công bố.*
 
 ### Khi lượt chạy bị dừng đột ngột
 
@@ -40,6 +70,13 @@ Lệnh xóa có điều kiện theo đúng owner vừa kiểm tra. Janitor khôn
 - Cả ba bucket đều private, được mã hóa và từ chối HTTP thường. Lake bucket và script bucket giữ phiên bản cũ trong 30 ngày.
 - Không lưu access key ở đâu cả. Dịch vụ AWS dùng role của mình, còn tôi dùng credential ngắn hạn.
 - `scripts/check_permissions.py` chạy mô phỏng IAM policy trên các role đã deploy (62/62 đạt ở lần kiểm tra ngày 26/11/2026). Checkov quét code Terraform ở mỗi pull request, và mọi finding được chấp nhận đều có lý do ghi ngay cạnh resource.
+
+```powershell
+$lake    = terraform -chdir=infra output -raw lake_bucket
+$scripts = terraform -chdir=infra output -raw scripts_bucket
+$results = terraform -chdir=infra output -raw athena_results_bucket
+python scripts/check_permissions.py --lake $lake --scripts $scripts --results $results
+```
 
 ![Kết quả của scripts/check_permissions.py: passed true, 62 checks, không có lỗi, kèm bảng các quyết định mô phỏng theo từng role, action và resource](../../../../images/5-Workshop/5.1-JobMarket/check-permissions.png)
 
@@ -64,6 +101,16 @@ Sáu alarm gửi email qua SNS:
 | `lock-janitor-errors` | chính Lambda janitor bị lỗi |
 
 Khi thiếu metric Healthy, hệ thống coi là không ổn. Vì vậy nếu bản thân bộ giám sát ngừng chạy thì cũng bị phát hiện.
+
+Kiểm tra lịch chạy, trạng thái alarm và độ mới của dữ liệu (biến `$lake` lấy như ở 5.1.4):
+
+```powershell
+aws events describe-rule --name jobmarket-aws-pipeline-schedule --query State --output text --region ap-southeast-1
+aws cloudwatch describe-alarms --alarm-name-prefix jobmarket --query "MetricAlarms[].[AlarmName,StateValue]" --output text --region ap-southeast-1
+python scripts/check_freshness.py --bucket $lake --region ap-southeast-1
+```
+
+Ngày 30/11/2026, lịch chạy ở trạng thái ENABLED và cả sáu alarm đều OK.
 
 Log được giữ 30 ngày với Glue và 14 ngày với Lambda. Log nằm trong CloudWatch Logs, mỗi job và mỗi function có log group riêng.
 

@@ -6,11 +6,11 @@ chapter: false
 pre: " <b> 1. </b> "
 ---
 
-This worklog records my 24-week internship in two phases of 12 weeks each.
+This worklog covers 22 weeks of the internship (up to 27 November 2026) in two phases: 12 weeks of theory and 10 weeks of project work.
 
 **Phase A (Weeks 1-12) - AWS theory and foundations:** structured learning of core AWS services, hands-on labs, and events.
 
-**Phase B (Weeks 13-24) - Projects:** Project 1 (Weeks 13-20, plus hardening in Weeks 21-22) is Job Market AWS Pipeline, the main Workshop; Project 2 (Weeks 21-24) is OnTime Radar (Shipment SLA Service), alongside the close-out of Project 1. Project 1's first prototype was started in late June 2026, before the internship began on 03/07/2026, and its Git commit history reflects that. During Phase B, I re-scoped, redesigned, hardened, and deployed it on AWS using the knowledge from Phase A (Terraform, Bronze/Silver/Gold, Data Quality, Step Functions, monitoring, testing, and documentation).
+**Phase B (Weeks 13-22) - Projects:** Project 1 (Weeks 13-20, plus hardening in Weeks 21-22) is Job Market AWS Pipeline, the main Workshop; Project 2 (Weeks 21-22) is OnTime Radar (Shipment SLA Service), alongside the close-out of Project 1. Project 1's first prototype was started in late June 2026, before the internship began on 03/07/2026, and its Git commit history reflects that. During Phase B, I re-scoped, redesigned, hardened, and deployed it on AWS using the knowledge from Phase A (Terraform, Bronze/Silver/Gold, Data Quality, Step Functions, monitoring, testing, and documentation).
 
 ### Phase A - Theory (Weeks 1-12)
 
@@ -38,7 +38,7 @@ This worklog records my 24-week internship in two phases of 12 weeks each.
 
 **Week 12:** [Containers, ECS, Fargate, and Prove It Day 03](1.12-week12/)
 
-### Phase B - Project (Weeks 13-24)
+### Phase B - Project (Weeks 13-22)
 
 **Week 13:** [Project 1 re-scoping and AWS architecture](1.13-week13/)
 
@@ -59,7 +59,3 @@ This worklog records my 24-week internship in two phases of 12 weeks each.
 **Week 21:** [OnTime Radar kickoff and Job Market hardening](1.21-week21/)
 
 **Week 22:** [Iceberg readers and chaos testing](1.22-week22/)
-
-**Week 23:** [Project work](1.23-week23/)
-
-**Week 24:** [Project work](1.24-week24/)

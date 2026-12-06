@@ -12,19 +12,20 @@ Chi phí được giữ thấp nhờ chỉ xử lý theo lô mỗi ngày một l
 
 ### Chi phí đo được
 
-`scripts/run_metrics.py` đã đo 7 lượt chạy theo lịch trong ngày 14–20/11/2026 và đối chiếu với Cost Explorer. Đây là giá niêm yết trước khi trừ credit:
+`scripts/run_metrics.py` đo hai đợt và đối chiếu với Cost Explorer: 7 lượt theo lịch ngày 14–20/11, khi còn crawler, và 5 lượt theo lịch ngày 26–30/11, sau khi bỏ crawler. Đây là giá niêm yết trước khi trừ credit, tính theo trung vị mỗi lượt:
 
-| Hạng mục | Mỗi lượt (trung vị) |
-|---|---:|
-| Glue job (3 job, 517 DPU-giây) | 0,064 USD (Cost Explorer: 0,0635 USD) |
-| Glue crawler | 0,049 USD |
-| **Tổng Glue** | **khoảng 0,11 USD** |
-| Lambda, Step Functions, EventBridge, 6 alarm | nằm trong free tier |
-| S3, DynamoDB | vài cent mỗi ngày |
+| Hạng mục | 14–20/11 (còn crawler) | 26–30/11 (đã bỏ crawler) |
+|---|---:|---:|
+| Glue job (3 job) | 517 DPU-giây, 0,064 USD | 684 DPU-giây, 0,084 USD |
+| Glue crawler | 0,049 USD | 0 |
+| **Tổng Glue** | **khoảng 0,11 USD** | **khoảng 0,084 USD** |
+| Glue job theo Cost Explorer | 0,0635 USD | 0,0843 USD |
+| Lambda, Step Functions, EventBridge, 6 alarm | nằm trong free tier | nằm trong free tier |
+| S3, DynamoDB | vài cent mỗi ngày | vài cent mỗi ngày |
 
-Với một lượt mỗi ngày, chi phí Glue khoảng **3,4 USD mỗi tháng**. Các lượt này được đo trước khi thêm lấy dữ liệu song song và Iceberg. Thay đổi đó đã bỏ crawler, vốn chiếm khoảng 44% chi phí Glue mỗi lượt, nên chi phí hiện tại khoảng 2 USD mỗi tháng. Con số thấp hơn này là ước tính cho tới khi đo lại một tuần đầy đủ.
+Với một lượt mỗi ngày, chi phí Glue giảm từ khoảng 3,4 xuống còn khoảng **2,5 USD mỗi tháng**. Trước khi đo lại, tôi ước tính còn khoảng 2 USD, và con số đó thấp hơn thực tế. Bỏ crawler tiết kiệm đúng như dự tính, nhưng job Silver sang Gold lại tốn hơn: từ 207 lên 408 DPU-giây mỗi lượt, trong khoảng thời gian job này chuyển sang ghi Iceberg và tạo thêm ba bảng mới. Job ingest và job Silver gần như không đổi. Đợt đo thứ hai gồm 5 lượt, và lượt ngày 26/11 chạy trước khi có bảng mới.
 
-[Bản ước tính AWS Pricing Calculator](https://calculator.aws/#/estimate?id=68dbe46c901beacca1aad5dc31709c348e7c48c5) đã lưu (Singapore, làm ngày 27/11/2026) dùng các số liệu này và ra **khoảng 2,41 USD mỗi tháng**:
+[Bản ước tính AWS Pricing Calculator](https://calculator.aws/#/estimate?id=68dbe46c901beacca1aad5dc31709c348e7c48c5) đã lưu (Singapore, làm ngày 27/11/2026) dùng số đo 14–20/11 cho Glue và ra **khoảng 2,41 USD mỗi tháng**:
 
 | Dịch vụ | Đầu vào | USD mỗi tháng |
 |---|---|---:|
@@ -32,6 +33,8 @@ Với một lượt mỗi ngày, chi phí Glue khoảng **3,4 USD mỗi tháng**
 | Amazon S3 | 18 GB Standard (dung lượng thật của bucket lake ngày 26/11/2026), 10.000 PUT, 50.000 GET | 0,52 |
 
 Lambda, Step Functions, EventBridge, bảng lock và các alarm đều nằm trong free tier nên không đưa vào bản ước tính.
+
+Nếu thay bằng 684 DPU-giây đo được cuối tháng 11, phần Glue là khoảng 2,51 USD và tổng khoảng **3,03 USD mỗi tháng**.
 
 Cảnh báo ngân sách chỉ gửi thông báo, không tự dừng chi phí.
 
@@ -49,21 +52,47 @@ Vì bucket bật versioning, các phiên bản cũ của object vẫn có thể 
 
 ## Dọn dẹp an toàn
 
-1. Tắt lịch chạy của pipeline trên EventBridge.
-2. Xác nhận không còn execution Step Functions, Glue job hay crawler nào đang chạy.
-3. Kiểm tra lock trong DynamoDB, và làm theo runbook phục hồi nếu có lượt chạy bị gián đoạn.
-4. Xuất ra những bằng chứng cần giữ lại.
-5. Kiểm tra `terraform plan -destroy`.
-6. Chỉ bật tùy chọn xóa bucket kèm dữ liệu sau khi chắc chắn phần dữ liệu đó không cần giữ nữa.
-7. Chạy `terraform destroy`.
-8. Kiểm tra lại subscription, alarm, log group, bucket và rule theo lịch đã bị xóa đúng như dự kiến.
+Các bước dưới đây theo runbook trong repository. Pipeline vẫn đang hoạt động nên phần xóa dành cho lúc kết thúc dự án.
+
+**Bước 1 - Dừng lịch và xác nhận không còn gì đang chạy.** Kiểm tra đúng tài khoản trước, tắt lịch, rồi đảm bảo không còn execution nào ở trạng thái RUNNING và bảng lock trống. Nếu còn lock, làm theo runbook phục hồi. Lấy `$arn`, `$lock` và `$lake` như ở 5.1.4 và 5.1.5.
+
+```powershell
+aws sts get-caller-identity
+aws events disable-rule --name jobmarket-aws-pipeline-schedule --region ap-southeast-1
+aws stepfunctions list-executions --state-machine-arn $arn --status-filter RUNNING --region ap-southeast-1
+aws dynamodb scan --table-name $lock --query Count --region ap-southeast-1
+```
+
+**Bước 2 - Lưu lại bằng chứng cần giữ.**
+
+```powershell
+aws s3 sync "s3://$lake/state" ./backup/state
+aws s3 sync "s3://$lake/control" ./backup/control
+```
+
+**Bước 3 - Xóa hạ tầng.** Bucket còn dữ liệu được bảo vệ. Chỉ khi chắc chắn không cần dữ liệu nữa mới đặt `enable_schedule = false` và `allow_bucket_force_destroy = true` trong `terraform.tfvars`. Hai lệnh đầu áp dụng thay đổi đó, hai lệnh sau mới xóa. Đọc kỹ từng plan trước khi apply.
+
+```powershell
+terraform -chdir=infra plan -out=flag.tfplan
+terraform -chdir=infra apply flag.tfplan
+terraform -chdir=infra plan -destroy -out=cleanup.tfplan
+terraform -chdir=infra apply cleanup.tfplan
+```
+
+**Bước 4 - Kiểm tra không còn sót gì.** Bucket chứa Terraform state và các log group dùng chung của Glue nằm ngoài lệnh destroy, nên phải xóa riêng nếu không dùng nữa. Cũng xem lại subscription SNS và rule theo lịch.
+
+```powershell
+terraform -chdir=infra state list
+aws cloudwatch describe-alarms --alarm-name-prefix jobmarket --query "MetricAlarms[].AlarmName" --region ap-southeast-1
+aws s3 ls
+```
 
 Destroy stack có thể xóa luôn dữ liệu đang giữ. Đừng dọn dẹp khi chưa kiểm tra đúng tài khoản, đúng region và chưa lưu lại bằng chứng cần thiết.
 
 ## Giới hạn đã biết
 
 - Nguồn Arbeitnow chỉ lấy được tối đa hai trang.
-- Việc publish Gold không atomic trên cả ba bảng mart.
+- Việc publish Gold không atomic trên cả sáu bảng.
 - Phân loại vai trò dựa vào quy tắc theo tiêu đề tin nên có thể chồng lấn.
 - Tin thiếu thông tin remote không có nghĩa là tin đó làm tại văn phòng.
 - Các nguồn đã cấu hình không đại diện cho toàn bộ thị trường lao động.

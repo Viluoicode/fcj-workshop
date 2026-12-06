@@ -41,19 +41,25 @@ Lưu lượng là dữ liệu thật được phát lại: một Lambda chạy t
 
 API Gateway (HTTP API), AWS Lambda (.NET 10, arm64), Amazon SQS FIFO, Amazon DynamoDB, Amazon S3, AWS Glue Data Catalog, Amazon Athena, Amazon EventBridge Scheduler, Amazon Cognito, Amazon CloudFront, Amazon CloudWatch, Amazon SNS, AWS IAM và AWS SAM / CloudFormation. Việc deploy chạy từ GitHub Actions qua OIDC.
 
-## Trạng thái dự án (23/11/2026)
+## Trạng thái dự án (06/12/2026)
 
 | Phần | Trạng thái |
 |---|---|
 | Webhook, xử lý đúng thứ tự, timeline trên DynamoDB, event lake trên S3 | Đã deploy và đang chạy |
-| Phát lại dữ liệu Olist mỗi 15 phút | Chạy từ 16/11; đến 23/11 đã gửi 13.580/98.202 đơn |
+| Phát lại dữ liệu Olist mỗi 15 phút | Chạy từ 16/11; đến trưa 06/12 đã gửi 37.460/98.202 đơn (38,1%) |
+| Kiểm tra hằng ngày 10 hạng mục | Lần gần nhất 12:51 ngày 06/12: 11/11 dòng đạt, DLQ 0, cả hai alarm OK |
+| Số liệu vận hành 16/11–01/12 | 16/16 ngày, 1.510 lượt replayer, 29.460 vận đơn, 147.872 sự kiện, 0 lỗi Lambda, mỗi sự kiện đúng một dòng trong event lake (xem 5.2.6) |
 | Báo cáo SLA bằng Athena và API | Đã deploy |
 | Dashboard web trên CloudFront có đăng nhập Cognito | Đã deploy |
 | Alarm và email cảnh báo | Đã deploy; đã xác nhận đăng ký email |
 | CI/CD qua GitHub Actions + OIDC có bước duyệt | Hoạt động từ 20/11 |
+| Test tự động | 242 test đạt (30/11) |
+| Ghi chép quyết định kiến trúc (ADR) | 4 bản: SQS FIFO, DynamoDB một bảng, serverless không VPC, deploy qua OIDC |
 | Kiểm thử chaos trên API đã deploy | Đạt ngày 23/11 và 24/11 (xem 5.2.6) |
-| Chi phí đo được từ Cost Explorer | Đã xong (16–26/11, xem 5.2.7) |
+| Chi phí đo được từ Cost Explorer | Đã xong, 16/11–05/12: khoảng 1,25–2,59 USD mỗi tháng (xem 5.2.7) |
 | Bản ước tính Pricing Calculator đã lưu | Đã xong (khoảng 3,04 USD mỗi tháng, xem 5.2.7) |
+| Chạy thử Clean Up trên stack tạm | Đạt ngày 02/12 (xem 5.2.7) |
+| Quota Lambda chạy đồng thời | AWS duyệt nâng từ 10 lên 1.000 ngày 02/12 |
 
 ## Phát triển có AI hỗ trợ
 

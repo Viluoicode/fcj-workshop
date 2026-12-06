@@ -54,9 +54,9 @@ The easiest way to see what the market is hiring for is a script that downloads 
 
 The system runs in ap-southeast-1 and has three main flows:
 
-- **Data flow:** EventBridge starts Step Functions at 01:00 each day. Step Functions takes a lock in DynamoDB and then runs three Glue jobs in turn: fetch postings from the APIs into `bronze/`, clean and quality-check them into `silver/`, and write the analysis tables as Apache Iceberg into `gold_iceberg/`. At the end, the pipeline records the published version in `control/`.
+- **Data flow:** EventBridge starts Step Functions at 01:00 each day. Step Functions takes a lock in DynamoDB and then runs three Glue jobs in turn: fetch postings from the APIs into `bronze/`, clean and quality-check them into `silver/`, and write the analysis tables as Apache Iceberg into `gold_iceberg/`. At the end, Step Functions records the published version in `state/`.
 - **Read flow:** the Streamlit dashboard runs on my laptop, takes a read-only role through AssumeRole, and queries the Gold tables with Athena through the Glue Data Catalog.
-- **Monitoring flow:** a health-check Lambda runs every 15 minutes, reads the state in `control/`, and pushes metrics to CloudWatch. Alarms send email through SNS. AWS Budgets sends an email when spending reaches 80% of the monthly budget.
+- **Monitoring flow:** a health-check Lambda runs every 15 minutes, reads the state in `state/` and the manifest in `control/`, and pushes metrics to CloudWatch. Alarms send email through SNS. AWS Budgets sends an email when spending reaches 80% of the monthly budget.
 
 ## 5. AWS services and why they were chosen
 
@@ -96,22 +96,23 @@ The infrastructure is written in Terraform with its state stored in S3. CI runs 
 | 15–16 | 05/10 – 16/10 | Review Silver (identity, lifecycle, quality) and Gold, Catalog, Athena | Done |
 | 17–18 | 19/10 – 30/10 | Architecture diagram, comparison with Terraform, monitoring review | Done |
 | 19–20 | 02/11 – 13/11 | Full project review, Workshop documentation | Done |
-| 21–22 | 16/11 – 27/11 | Terraform state in S3, lock janitor, Checkov, parallel ingestion, Gold moved to Iceberg and crawler removed | Done |
-| 23 | 30/11 – 04/12 | Re-measure cost without the crawler, save an AWS Pricing Calculator estimate, add console screenshots | Planned |
-| 24 | 07/12 – 11/12 | Final Workshop review and submission | Planned |
+| 21–22 | 16/11 – 27/11 | Terraform state in S3, lock janitor, Checkov, parallel ingestion, Gold moved to Iceberg and crawler removed, AWS Pricing Calculator estimate saved, console screenshots added | Done |
+| Close-out | 30/11 | Re-measure cost without the crawler, final Workshop review and submission | Done |
 
 ## 8. Budget
 
-Cost was measured with `scripts/run_metrics.py` over 7 runs (14–20 November 2026) and checked against Cost Explorer, at list price before credits:
+Cost was measured with `scripts/run_metrics.py` in two sets, before and after the crawler was removed (25 November), and checked against Cost Explorer. These are list prices before credits, as the median per run:
 
-| Item | Per run |
-|---|---:|
-| Glue jobs (3 jobs) | about 0.064 USD |
-| Glue crawler | about 0.049 USD |
-| Lambda, Step Functions, EventBridge, alarms | within the free tier |
-| S3, DynamoDB | a few cents per day |
+| Item | 14–20 Nov (7 runs) | 26–30 Nov (5 runs) |
+|---|---:|---:|
+| Glue jobs (3 jobs) | about 0.064 USD | about 0.084 USD |
+| Glue crawler | about 0.049 USD | removed |
+| **Glue total per run** | **about 0.11 USD** | **about 0.084 USD** |
+| Glue per month, one run a day | about 3.4 USD | about 2.5 USD |
+| Lambda, Step Functions, EventBridge, alarms | within the free tier | within the free tier |
+| S3, DynamoDB | a few cents per day | a few cents per day |
 
-With one run a day, Glue costs about **3.4 USD per month**. The crawler was removed on 25 November, so the estimate is now about **2 USD per month**. This will be measured again in Week 23 and saved as an AWS Pricing Calculator estimate.
+The [AWS Pricing Calculator estimate](https://calculator.aws/#/estimate?id=68dbe46c901beacca1aad5dc31709c348e7c48c5) (27 November 2026) uses the first set and gives about **2.41 USD per month**: Glue 1.89 and S3 0.52 USD. With the second set the total is about **3.03 USD per month**. Section 5.1.7 explains how this was measured and why it differs.
 
 ## 9. Risks and mitigations
 
@@ -130,5 +131,5 @@ With one run a day, Glue costs about **3.4 USD per month**. The crawler was remo
 - Source repository with Terraform, Glue scripts, Lambdas, the Streamlit dashboard, and tests: <https://github.com/Viluoicode/Job-Market-Pipeline-cloud>
 - The draw.io architecture diagram (exported in section 4).
 - The step-by-step Workshop in section 5.1 of this report.
-- Evidence from real runs: 68 of 68 scheduled runs succeeded between 15 September and 21 November 2026; the 21 November snapshot holds 8,672 open postings from 467 companies, collected from all 36 boards.
-- The measured cost table and an AWS Pricing Calculator estimate (added in Week 23).
+- Evidence from real runs: 76 of 76 scheduled runs succeeded between 15 September and 29 November 2026 (UTC dates); the 21 November snapshot holds 8,672 open postings from 467 companies, collected from all 36 boards.
+- The measured cost table (two sets) and the AWS Pricing Calculator estimate in section 8.

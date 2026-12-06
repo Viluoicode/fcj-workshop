@@ -53,7 +53,7 @@ Webhook của hãng không dùng Cognito. Webhook phải gửi kèm một secret
 
 ## Bảo vệ API và tài khoản AWS
 
-- **Giới hạn tốc độ:** mỗi route nhận 10 request mỗi giây, đỉnh 20. Request vượt mức nhận 429 ngay ở cổng, nên một đợt dồn request không thể chiếm hết 10 Lambda chạy đồng thời của một tài khoản mới. Replayer gửi lại khi gặp 429 một cách an toàn, vì cùng payload sẽ cho cùng một mã sự kiện.
+- **Giới hạn tốc độ:** mỗi route nhận 10 request mỗi giây, đỉnh 20. Request vượt mức nhận 429 ngay ở cổng, nên một đợt dồn request bị chặn trước khi kịp chạy Lambda và đẩy hóa đơn lên. Replayer gửi lại khi gặp 429 một cách an toàn, vì cùng payload sẽ cho cùng một mã sự kiện.
 - **Kiểm tra đầu vào:** mã vận đơn, tham số truy vấn và cấu trúc payload đều được kiểm tra, đầu vào sai trả về 400.
 - **Quyền tối thiểu:** mỗi role của Lambda chỉ được các thao tác cần thiết trên tài nguyên của stack này.
 - **Permissions boundary:** mọi role trong stack đều gắn cùng một boundary. Role deploy chỉ được tạo hoặc sửa role khi có gắn boundary đó, và bị cấm tường minh việc gỡ hay sửa boundary. Kể cả khi token deploy bị đánh cắp cũng không tạo được role quản trị.
@@ -66,3 +66,14 @@ Webhook của hãng không dùng Cognito. Webhook phải gửi kèm một secret
 ![Tab Network của DevTools, lọc Doc, request tới trang dashboard trên CloudFront: response header gồm Content-Security-Policy có frame-ancestors none, Strict-Transport-Security max-age 31536000 includeSubDomains, X-Frame-Options DENY, X-Content-Type-Options nosniff và Referrer-Policy no-referrer](../../../../images/5-Workshop/5.2-OnTimeRadar/response-headers.png)
 
 *Response header của trang dashboard trong DevTools: đủ năm header bảo mật mà CloudFront thêm vào. Phần Request headers được thu gọn để không lộ token đăng nhập.*
+
+## Bảo vệ dữ liệu và bảo trì
+
+Ngày 01/12 tôi dành một buổi để rà lại những thứ sẽ cứu mình khi có sự cố, chứ không chỉ chặn người lạ:
+
+- **Bật point-in-time recovery cho DynamoDB.** Nếu lỡ xóa hay ghi sai, tôi khôi phục được bảng về bất kỳ giây nào trong 35 ngày gần nhất.
+- **Bật termination protection cho stack.** Lệnh xóa stack bị CloudFormation từ chối cho tới khi tôi tự tắt bảo vệ. Tôi đã thử điều này thật ở phần chạy thử Clean Up (5.2.7).
+- **Giữ log CloudWatch 30 ngày** thay vì 14 ngày, để còn đủ log khi cần xem lại một sự cố của tuần trước.
+- **Ghim phiên bản các gói NuGet** và để Dependabot kiểm tra NuGet mỗi tháng, nên thư viện không tự đổi giữa hai lần build.
+
+Có một điểm tôi biết nhưng chưa sửa: AWS SDK for .NET v3 đã hết hỗ trợ từ 01/06/2026. Lần rà ngày 01/12, `dotnet list package --vulnerable` không báo lỗ hổng nào đã công bố. Tôi đã thử PR nâng lên v4 do Dependabot tạo nhưng đóng lại, vì v4 bỏ thuộc tính `MetricDatum.TimestampUtc` mà processor đang dùng. Tôi để việc nâng cấp sang sau ngày 16/12 để không động vào hệ thống đang chạy trong lúc chấm bài.

@@ -41,17 +41,43 @@ Before Silver is published, Glue Data Quality checks seven rules:
 6. The platform is one of the four supported ones.
 7. At least 90% of rows have a company name.
 
+The rules are declared in DQDL inside the Silver job (`glue/jobs/bronze_to_silver.py`):
+
+```python
+DQ_RULESET = """Rules = [
+    RowCount > 0,
+    IsComplete "job_id",
+    IsUnique "job_id",
+    IsComplete "dedup_hash",
+    Completeness "is_remote" >= 0.3,
+    ColumnValues "source" in [ "greenhouse", "lever", "ashby", "arbeitnow" ],
+    Completeness "company" >= 0.9
+]"""
+```
+
 If any rule fails, the run stops and the previous Silver stays the published one. Only after the rules pass does the job write the new run and move `state/silver/latest.json` to point at it.
+
+To check, read the Silver pointer and compare its run ID with the run that just finished:
+
+```powershell
+$lake = terraform -chdir=infra output -raw lake_bucket
+aws s3 cp "s3://$lake/state/silver/latest.json" - --region ap-southeast-1
+```
 
 ## Silver to Gold
 
-Gold keeps postings that are active and were seen within the freshness window. Three tables are built:
+Gold keeps postings that are active and were seen within the freshness window. Six tables are built:
 
 | Table | One row per | Used for |
 |---|---|---|
 | `fact_job_posting` | unique open posting | browsing jobs, companies, locations, work mode, and apply links |
 | `demand_by_role` | role family per day | comparing demand between roles |
 | `role_opportunity` | role family per day | demand rank, remote share, and the top employer for each role |
+| `job_detail` | open posting | description, the skills found in it, and the salary range when the source publishes one |
+| `skill_demand` | skill within a role family (or all roles) per day | ranking skills by number of postings and employers |
+| `skill_dictionary` | skill | the dictionary of 83 skills with the regex the job matches them with |
+
+The last three were added on 26 and 29 November for Job Market Radar, a separate application that reads Gold and is outside this workshop. Some screenshots taken earlier therefore show only the first three tables.
 
 When the same job appears on two platforms, Gold keeps the most recently seen copy, then the one with a posting date, then the lowest `job_id`, so the choice is always the same.
 
@@ -63,7 +89,25 @@ Each title is matched against 15 role families in a fixed priority order, for ex
 
 Each table is an Apache Iceberg table under `gold_iceberg/` in the lake bucket. A run replaces exactly one `snapshot_date` per table in a single commit, even when the result is empty, so a reader sees either yesterday's version or today's, never a half-written day.
 
-The job then writes a small record with the new snapshot ID of each table. Step Functions checks that this record belongs to the current run and copies the three IDs into the completion marker. Readers query `FOR VERSION AS OF <snapshot id>`, so all three tables are read at the same point in time.
+The job then writes a small record with the new snapshot ID of each table. Step Functions checks that this record belongs to the current run and copies the six IDs into the completion marker. Readers query `FOR VERSION AS OF <snapshot id>`, so all the tables are read at the same point in time.
+
+### Check
+
+List the Gold tables and read the completion marker:
+
+```powershell
+$db = terraform -chdir=infra output -raw gold_database
+aws glue get-tables --database-name $db --query "TableList[].Name" --output text --region ap-southeast-1
+aws s3 cp "s3://$lake/state/pipeline/latest.json" - --region ap-southeast-1
+```
+
+On 30 November 2026 all six tables were there. The marker recorded 9,015 rows for `fact_job_posting` and `job_detail`, 831 for `skill_demand`, 83 for `skill_dictionary`, and 15 each for `demand_by_role` and `role_opportunity`. Take `snapshot_id` and `snapshot_date` from the marker and run this in Athena; the count must equal the table's `rows` in the marker:
+
+```sql
+SELECT count(*) AS postings
+FROM fact_job_posting FOR VERSION AS OF <snapshot_id>
+WHERE snapshot_date = DATE '<snapshot_date>';
+```
 
 Before switching, I ran Iceberg in "shadow" mode next to the old Parquet tables for several days and compared them row by row (see 5.1.8). The old Parquet tables are kept, read-only, as history.
 

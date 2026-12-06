@@ -41,19 +41,25 @@ The traffic is real data replayed: a scheduled Lambda replays about 98,000 histo
 
 API Gateway (HTTP API), AWS Lambda (.NET 10, arm64), Amazon SQS FIFO, Amazon DynamoDB, Amazon S3, AWS Glue Data Catalog, Amazon Athena, Amazon EventBridge Scheduler, Amazon Cognito, Amazon CloudFront, Amazon CloudWatch, Amazon SNS, AWS IAM, and AWS SAM / CloudFormation. Deployments run from GitHub Actions through OIDC.
 
-## Project Status (23 November 2026)
+## Project Status (6 December 2026)
 
 | Part | Status |
 |---|---|
 | Webhooks, ordered processing, DynamoDB timeline, S3 event lake | Deployed and running |
-| Olist replay every 15 minutes | Running since 16 November; 13,580 of 98,202 orders sent by 23 November |
+| Olist replay every 15 minutes | Running since 16 November; 37,460 of 98,202 orders (38.1%) sent by noon on 6 December |
+| Daily check with 10 items | Latest at 12:51 on 6 December: 11 of 11 lines passed, DLQ 0, both alarms OK |
+| Operating figures, 16 November – 1 December | 16 of 16 days, 1,510 replayer runs, 29,460 shipments, 147,872 events, 0 Lambda errors, exactly one event-lake row per event (see 5.2.6) |
 | Athena SLA reports and API | Deployed |
 | Web dashboard on CloudFront with Cognito login | Deployed |
 | Alarms and email alerts | Deployed; email subscription confirmed |
 | CI/CD through GitHub Actions + OIDC with approval | Working since 20 November |
+| Automated tests | 242 tests passed (30 November) |
+| Architecture decision records (ADR) | 4: SQS FIFO, single DynamoDB table, serverless without a VPC, deploy through OIDC |
 | Chaos test against the deployed API | Passed on 23 and 24 November (see 5.2.6) |
-| Measured cost from Cost Explorer | Done (16–26/11, see 5.2.7) |
+| Measured cost from Cost Explorer | Done, 16 November – 5 December: about 1.25–2.59 USD per month (see 5.2.7) |
 | Saved Pricing Calculator estimate | Done (about 3.04 USD per month, see 5.2.7) |
+| Clean Up rehearsal on a temporary stack | Passed on 2 December (see 5.2.7) |
+| Lambda concurrency quota | Raised by AWS from 10 to 1,000 on 2 December |
 
 ## AI-Assisted Development
 

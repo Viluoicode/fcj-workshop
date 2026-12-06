@@ -55,6 +55,6 @@ Message lỗi năm lần sẽ chuyển sang **dead-letter queue**, hàng đợi 
 
 - **Operational excellence:** toàn bộ stack nằm trong một SAM template. Một lệnh kiểm tra hằng ngày báo cáo 10 hạng mục sức khỏe. Việc deploy được tự động hóa và cần duyệt.
 - **Security:** đăng nhập Cognito có phân quyền, webhook secret, bucket private, header bảo mật trên CloudFront, permissions boundary cho mọi role, throttling cho API, kiểm tra đầu vào và không lưu key.
-- **Reliability:** thứ tự FIFO, ghi idempotent, transaction, partial batch failure kèm DLQ, và replayer không bao giờ bỏ qua đơn gửi lỗi.
+- **Reliability:** DynamoDB bật point-in-time recovery, stack bật termination protection, thứ tự FIFO, ghi idempotent, transaction, partial batch failure kèm DLQ, và replayer không bao giờ bỏ qua đơn gửi lỗi.
 - **Performance efficiency:** trong kiểm thử chaos, thời gian trung vị từ webhook đến khi trạng thái được lưu là 17 ms (p95 40 ms). Cache hai lớp giúp 79% truy vấn báo cáo không phải quét S3.
-- **Cost optimization:** serverless trên arm64, DynamoDB on-demand, giới hạn 1 GB mỗi truy vấn Athena, partition projection và giữ log 14 ngày.
+- **Cost optimization:** serverless trên arm64, DynamoDB on-demand, giới hạn 1 GB mỗi truy vấn Athena, partition projection và giữ log 30 ngày.

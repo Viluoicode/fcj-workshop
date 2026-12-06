@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 5. </b> "
 ---
 
-This workshop shows how I built **Job Market AWS Pipeline**, a data pipeline that runs every night on AWS. It pulls job postings from the public APIs of 36 boards on Greenhouse, Lever, Ashby, and Arbeitnow, keeps the raw copy, cleans and de-duplicates the data, and publishes analysis tables that can be queried with Athena and viewed on a dashboard. Between 15 September and 21 November 2026, all 68 scheduled runs succeeded.
+This workshop shows how I built **Job Market AWS Pipeline**, a data pipeline that runs every night on AWS. It pulls job postings from the public APIs of 36 boards on Greenhouse, Lever, Ashby, and Arbeitnow, keeps the raw copy, cleans and de-duplicates the data, and publishes analysis tables that can be queried with Athena and viewed on a dashboard. Between 15 September and 29 November 2026 (UTC dates), all 76 scheduled runs succeeded.
 
 #### Why this project
 
@@ -39,4 +39,4 @@ Anyone who knows the basics of S3, IAM, and Lambda and wants to see a data pipel
 
 #### Additional project
 
-2. [OnTime Radar - Shipment SLA Service](5.2-ontimeradar/): a serverless service I started on 16 November 2026. It takes shipment status webhooks from several carriers through API Gateway and SQS FIFO, keeps a timeline in DynamoDB, and raises an alert when the late-delivery rate climbs. It is still being finished, so it is included here as a second case study.
+2. [OnTime Radar - Shipment SLA Service](5.2-ontimeradar/): a serverless service I started on 16 November 2026. It takes shipment status webhooks from several carriers through API Gateway and SQS FIFO, keeps a timeline in DynamoDB, and raises an alert when the late-delivery rate climbs. As of 30 November 2026 it is fully deployed and runs every 15 minutes. It is included here as a second case study.

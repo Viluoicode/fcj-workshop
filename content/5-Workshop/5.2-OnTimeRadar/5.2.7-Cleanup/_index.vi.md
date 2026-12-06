@@ -35,6 +35,15 @@ Với replayer chạy mỗi 15 phút (khoảng 1.900 đơn và 9.000 sự kiện
 - Lambda, SQS, CloudFront, Cognito, SNS và CloudWatch đều ở mức 0,00 USD trong khoảng này.
 - **Cost Explorer (1,45 USD)** không phải chi phí vận hành. Đó là phí gọi Cost Explorer API (0,01 USD mỗi lần gọi), tăng từ ngày 24/11, nhiều khả năng do các lần chạy script đo chi phí. Bài học: tự động hóa việc đo chi phí cũng tốn chi phí.
 
+### Đo lại sau 20 ngày
+
+Ngày 06/12 tôi lấy lại số liệu Cost Explorer cho 16/11–05/12, tức 20 ngày, chưa trừ credit. Vì tài khoản chạy chung với dự án khác, tôi tính hai mức:
+
+- **Cận dưới, khoảng 0,84 USD:** chỉ gồm các dịch vụ mà chỉ OnTime Radar dùng: DynamoDB 0,57, API Gateway 0,25 và Athena 0,02 USD.
+- **Cận trên, khoảng 1,73 USD:** cộng thêm toàn bộ S3 (0,89 USD), dù một phần S3 thuộc dự án khác.
+
+Quy ra một tháng là **khoảng 1,25–2,59 USD**. Trong cùng 20 ngày, API nhận 210.224 request, nên mỗi 1.000 request tốn khoảng 0,004–0,008 USD. Lambda, SQS, SNS và Cognito vẫn bằng 0 nhờ free tier.
+
 ### Bản ước tính Pricing Calculator đã lưu
 
 [Bản ước tính AWS Pricing Calculator](https://calculator.aws/#/estimate?id=65af9ad3652b18af07f6f560e59e2e7ff85779cd) (Singapore, làm ngày 27/11/2026) ra **khoảng 3,04 USD mỗi tháng**. Calculator không trừ free tier, nên đây là mức trần theo giá niêm yết:
@@ -48,7 +57,7 @@ Với replayer chạy mỗi 15 phút (khoảng 1.900 đơn và 9.000 sự kiện
 | API Gateway (HTTP API) | 0,3 triệu request | 0,38 |
 | Athena | 5 truy vấn mỗi ngày, mỗi truy vấn 0,1 GB | 0,07 |
 
-Con số này nằm giữa mức trần đo được (khoảng 2,5 USD mỗi tháng) và ước tính ban đầu 3–5 USD. Lambda và SQS có phí ở đây nhưng bằng 0,00 USD trong Cost Explorer vì nằm trong free tier.
+Số đo 20 ngày (khoảng 1,25–2,59 USD mỗi tháng) thấp hơn bản ước tính này, nên tôi giữ 3,04 USD làm mức trần an toàn. Lambda và SQS có phí ở đây nhưng bằng 0,00 USD trong Cost Explorer vì nằm trong free tier.
 
 ## Thiết kế giúp giảm chi phí thế nào
 
@@ -57,33 +66,54 @@ Con số này nằm giữa mức trần đo được (khoảng 2,5 USD mỗi th�
 - **DynamoDB on-demand:** trả tiền theo request, không tốn gì khi hệ thống không có tải.
 - **Giới hạn Athena:** tối đa 1 GB mỗi truy vấn, partition projection để chỉ quét đúng các ngày được hỏi, và cache hai lớp giúp 79% truy vấn báo cáo không phải quét.
 - **Giới hạn tốc độ** ở API Gateway, nên một đợt dồn request bị từ chối trước khi chạy Lambda.
-- **Giữ log 14 ngày** thay vì giữ vĩnh viễn.
+- **Giữ log 30 ngày** thay vì giữ vĩnh viễn.
 
 ## Dọn dẹp tài nguyên
 
-Chỉ xóa tài nguyên sau khi dự án đã được chấm điểm. Làm theo thứ tự sau:
+Viết hướng dẫn xóa thì dễ, nhưng tôi muốn chắc là template xóa được sạch thật. Vì vậy tôi chia phần này làm hai: chạy thử trên một stack tạm, và xóa hệ thống thật sau khi chấm. Hướng dẫn đầy đủ từng lệnh nằm trong `docs/cleanup.md` của repository.
 
-1. Dừng phát lại: đặt `ReplayState` thành `DISABLED` rồi deploy, hoặc tắt lịch trong EventBridge Scheduler.
+### Phần A - Chạy thử trên stack tạm (02/12/2026)
+
+Tôi dựng một stack tên `shipment-sla-test` từ đúng `template.yaml` của hệ thống thật, nhưng đặt ở `us-east-1`. Tôi không đặt cùng vùng vì sẽ đụng hệ thống đang chạy: tên Glue database, tên lịch của Scheduler và tên metric đều cố định, còn giới hạn Lambda chạy cùng lúc lại tính theo vùng.
+
+Stack dựng xong sau 4 phút 57 giây với 39 tài nguyên. Tôi gửi 3 webhook, trong đó một bản trùng, và bảng có đúng 3 item, rồi tải website lên để cả hai bucket đều có file, giống hệ thống thật. Sau đó tôi thử xóa khi vẫn bật termination protection, và CloudFormation từ chối như mong đợi:
+
+![Lệnh aws cloudformation delete-stack với stack shipment-sla-test bị từ chối với ValidationError vì TerminationProtection đang bật, mã thoát 254, stack vẫn ở trạng thái CREATE_COMPLETE](../../../../images/5-Workshop/5.2-OnTimeRadar/cleanup-blocked.png)
+
+*Lệnh xóa bị chặn khi stack còn bật termination protection.*
+
+Tiếp theo tôi xóa đúng thứ tự: chờ hàng đợi về 0, làm rỗng hai bucket, tắt bảo vệ rồi xóa stack. Việc xóa mất 3 phút 55 giây. Cuối cùng tôi đếm lại 16 loại tài nguyên ở `us-east-1` và các tài nguyên toàn cầu, tất cả đều bằng 0. Hệ thống thật đạt 11/11 dòng kiểm tra cả trước và sau khi chạy thử.
+
+![Bảng kiểm tra sau khi xóa: CloudFormation, Lambda, DynamoDB, SQS, S3, CloudWatch Logs, CloudWatch Alarm, API Gateway, Cognito, Glue, Athena, SNS, Scheduler, CloudFront, IAM role và IAM policy đều còn 0; daily-check của hệ thống thật sau đó đạt 11/11](../../../../images/5-Workshop/5.2-OnTimeRadar/cleanup-remaining.png)
+
+*Không còn tài nguyên nào của stack tạm. Chỉ còn bản sao lưu DynamoDB do PITR tự tạo khi xóa bảng.*
+
+### Phần B - Xóa hệ thống thật (sau khi chấm)
+
+Tôi chỉ làm phần này sau khi dự án đã được chấm, theo đúng thứ tự đã thử ở phần A:
+
+1. Tắt phát lại: đặt `ReplayState` thành `DISABLED` rồi deploy, và chờ hàng đợi về 0. Nếu không, file mới sẽ rơi vào bucket vừa làm rỗng.
 2. Lưu lại bằng chứng cần giữ: các file daily-check, ảnh chụp và dữ liệu xuất từ Cost Explorer.
-3. Làm rỗng hai bucket. CloudFormation không xóa được bucket còn chứa object.
+3. Làm rỗng hai bucket, vì CloudFormation không xóa được bucket còn file:
 
    ```powershell
    aws s3 rm "s3://<DataBucketName>" --recursive
-   aws s3 rm "s3://<web bucket>" --recursive
+   aws s3 rm "s3://<WebBucketName>" --recursive
    ```
 
-4. Xóa stack ứng dụng:
+4. Tắt termination protection rồi xóa stack:
 
    ```powershell
-   sam delete --stack-name shipment-sla
+   aws cloudformation update-termination-protection --no-enable-termination-protection --stack-name shipment-sla --region ap-southeast-1
+   sam delete --stack-name shipment-sla --region ap-southeast-1
    ```
 
-   Lệnh này xóa API, các Lambda, hàng đợi, bảng, Cognito user pool, CloudFront distribution, alarm, bảng Glue và workgroup Athena.
-5. Xóa stack dùng để deploy `github-oidc-deploy` (OIDC provider, role deploy và boundary):
+5. Xóa stack deploy `github-oidc-deploy`. Phải xóa sau stack ứng dụng, vì các role vẫn đang gắn boundary nằm trong stack này:
 
    ```powershell
    aws cloudformation delete-stack --stack-name github-oidc-deploy --region ap-southeast-1
    ```
 
-6. Trên GitHub, xóa secret `AWS_DEPLOY_ROLE_ARN` và environment `production`.
-7. Kiểm tra không còn gì sót lại: trên console, xem CloudFormation, S3, CloudFront và các log group của CloudWatch ở `ap-southeast-1`. Sau đó kiểm tra hóa đơn vào ngày hôm sau.
+6. Trên GitHub, xóa secret `AWS_DEPLOY_ROLE_ARN` và environment `production`, rồi kiểm tra hóa đơn vào ngày hôm sau.
+
+Tài khoản này còn tài nguyên của dự án khác, nên khi xóa tôi không đụng tới các stack `Logistics-*` và `CDKToolkit`, CloudFront của "Job Market Radar" và các lịch `job-market-radar-*`.

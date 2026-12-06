@@ -41,17 +41,43 @@ Trước khi publish Silver, Glue Data Quality kiểm tra bảy quy tắc:
 6. Nền tảng thuộc một trong bốn nền tảng được hỗ trợ.
 7. Ít nhất 90% dòng có tên công ty.
 
+Các quy tắc được khai báo bằng DQDL ngay trong job Silver (`glue/jobs/bronze_to_silver.py`):
+
+```python
+DQ_RULESET = """Rules = [
+    RowCount > 0,
+    IsComplete "job_id",
+    IsUnique "job_id",
+    IsComplete "dedup_hash",
+    Completeness "is_remote" >= 0.3,
+    ColumnValues "source" in [ "greenhouse", "lever", "ashby", "arbeitnow" ],
+    Completeness "company" >= 0.9
+]"""
+```
+
 Nếu có quy tắc không đạt, lượt chạy dừng và Silver cũ vẫn là bản đang được publish. Chỉ khi các quy tắc đạt, job mới ghi lượt chạy mới và chuyển `state/silver/latest.json` trỏ tới nó.
+
+Để kiểm tra, đọc con trỏ Silver và so run ID với lượt chạy vừa xong:
+
+```powershell
+$lake = terraform -chdir=infra output -raw lake_bucket
+aws s3 cp "s3://$lake/state/silver/latest.json" - --region ap-southeast-1
+```
 
 ## Từ Silver sang Gold
 
-Gold giữ các tin đang active và được nhìn thấy trong khoảng thời gian còn mới. Có ba bảng:
+Gold giữ các tin đang active và được nhìn thấy trong khoảng thời gian còn mới. Có sáu bảng:
 
 | Bảng | Mỗi dòng là | Dùng để |
 |---|---|---|
 | `fact_job_posting` | một tin đang mở, không trùng | xem tin, công ty, địa điểm, hình thức làm việc và link ứng tuyển |
 | `demand_by_role` | một nhóm vai trò trong một ngày | so sánh nhu cầu giữa các vai trò |
 | `role_opportunity` | một nhóm vai trò trong một ngày | xếp hạng nhu cầu, tỷ lệ remote và công ty tuyển nhiều nhất cho mỗi vai trò |
+| `job_detail` | một tin đang mở | mô tả, kỹ năng tìm được trong tin và khoảng lương khi nguồn có công bố |
+| `skill_demand` | một kỹ năng trong một nhóm vai trò (hoặc mọi vai trò) mỗi ngày | xếp hạng kỹ năng theo số tin và số công ty |
+| `skill_dictionary` | một kỹ năng | từ điển 83 kỹ năng kèm regex mà job dùng để tìm kỹ năng |
+
+Ba bảng cuối được thêm ngày 26/11 và 29/11, phục vụ Job Market Radar, một ứng dụng khác đọc dữ liệu Gold và không thuộc phạm vi workshop này. Vì vậy một số ảnh chụp trước đó chỉ có ba bảng đầu.
 
 Khi cùng một công việc xuất hiện trên hai nền tảng, Gold giữ bản được thấy gần nhất, sau đó đến bản có ngày đăng, rồi đến bản có `job_id` nhỏ nhất, để lựa chọn luôn giống nhau.
 
@@ -63,7 +89,25 @@ Mỗi chức danh được so với 15 nhóm vai trò theo thứ tự ưu tiên 
 
 Mỗi bảng là một bảng Apache Iceberg nằm trong `gold_iceberg/` của lake bucket. Mỗi lượt chạy thay đúng một `snapshot_date` của mỗi bảng trong một lần commit, kể cả khi kết quả rỗng. Vì vậy người đọc chỉ thấy phiên bản hôm qua hoặc hôm nay, không bao giờ thấy một ngày ghi dở.
 
-Sau đó job ghi một bản ghi nhỏ chứa snapshot ID mới của từng bảng. Step Functions kiểm tra bản ghi này thuộc đúng lượt chạy hiện tại rồi chép ba ID vào completion marker. Phía đọc truy vấn bằng `FOR VERSION AS OF <snapshot id>`, nên ba bảng luôn được đọc tại cùng một thời điểm.
+Sau đó job ghi một bản ghi nhỏ chứa snapshot ID mới của từng bảng. Step Functions kiểm tra bản ghi này thuộc đúng lượt chạy hiện tại rồi chép sáu ID vào completion marker. Phía đọc truy vấn bằng `FOR VERSION AS OF <snapshot id>`, nên ba bảng luôn được đọc tại cùng một thời điểm.
+
+### Kiểm tra
+
+Liệt kê các bảng Gold và đọc completion marker:
+
+```powershell
+$db = terraform -chdir=infra output -raw gold_database
+aws glue get-tables --database-name $db --query "TableList[].Name" --output text --region ap-southeast-1
+aws s3 cp "s3://$lake/state/pipeline/latest.json" - --region ap-southeast-1
+```
+
+Kết quả ngày 30/11/2026 có đủ sáu bảng. Marker ghi `fact_job_posting` và `job_detail` 9.015 dòng, `skill_demand` 831 dòng, `skill_dictionary` 83 dòng, `demand_by_role` và `role_opportunity` mỗi bảng 15 dòng. Lấy `snapshot_id` và `snapshot_date` trong marker rồi chạy trên Athena; số đếm phải bằng `rows` của bảng đó trong marker:
+
+```sql
+SELECT count(*) AS postings
+FROM fact_job_posting FOR VERSION AS OF <snapshot_id>
+WHERE snapshot_date = DATE '<snapshot_date>';
+```
 
 Trước khi chuyển hẳn, tôi chạy Iceberg ở chế độ "shadow" song song với các bảng Parquet cũ trong vài ngày và so sánh từng dòng (xem 5.1.8). Các bảng Parquet cũ được giữ lại ở dạng chỉ đọc để làm lịch sử.
 

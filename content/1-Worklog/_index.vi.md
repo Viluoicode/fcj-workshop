@@ -6,11 +6,11 @@ chapter: false
 pre: " <b> 1. </b> "
 ---
 
-Worklog này ghi lại 24 tuần thực tập, chia thành hai giai đoạn, mỗi giai đoạn 12 tuần.
+Worklog này ghi lại 22 tuần thực tập (đến ngày 27/11/2026), chia thành hai giai đoạn: 12 tuần lý thuyết và 10 tuần dự án.
 
 **Giai đoạn A (Tuần 1-12) - Lý thuyết và nền tảng AWS:** học có hệ thống các dịch vụ AWS cốt lõi, thực hành lab và tham gia sự kiện.
 
-**Giai đoạn B (Tuần 13-24) - Dự án:** Project 1 (Tuần 13-20, củng cố thêm ở Tuần 21-22) là Job Market AWS Pipeline, cũng là Workshop chính; Project 2 (Tuần 21-24) là OnTime Radar (Shipment SLA Service), song song với việc hoàn tất Project 1. Bản prototype đầu tiên của Project 1 được bắt đầu từ cuối tháng 6/2026, trước khi thực tập chính thức bắt đầu (03/07/2026), và lịch sử commit trên Git phản ánh điều này. Trong Giai đoạn B, tôi xác định lại phạm vi, thiết kế lại, hardening và triển khai dự án trên AWS bằng kiến thức từ Giai đoạn A (Terraform, Bronze/Silver/Gold, Data Quality, Step Functions, monitoring, testing và tài liệu).
+**Giai đoạn B (Tuần 13-22) - Dự án:** Project 1 (Tuần 13-20, củng cố thêm ở Tuần 21-22) là Job Market AWS Pipeline, cũng là Workshop chính; Project 2 (Tuần 21-22) là OnTime Radar (Shipment SLA Service), song song với việc hoàn tất Project 1. Bản prototype đầu tiên của Project 1 được bắt đầu từ cuối tháng 6/2026, trước khi thực tập chính thức bắt đầu (03/07/2026), và lịch sử commit trên Git phản ánh điều này. Trong Giai đoạn B, tôi xác định lại phạm vi, thiết kế lại, hardening và triển khai dự án trên AWS bằng kiến thức từ Giai đoạn A (Terraform, Bronze/Silver/Gold, Data Quality, Step Functions, monitoring, testing và tài liệu).
 
 ### Giai đoạn A - Lý thuyết (Tuần 1-12)
 
@@ -38,7 +38,7 @@ Worklog này ghi lại 24 tuần thực tập, chia thành hai giai đoạn, m�
 
 **Tuần 12:** [Container, ECS, Fargate và Prove It Day 03](1.12-week12/)
 
-### Giai đoạn B - Dự án (Tuần 13-24)
+### Giai đoạn B - Dự án (Tuần 13-22)
 
 **Tuần 13:** [Xác định lại phạm vi và thiết kế kiến trúc AWS cho Project 1](1.13-week13/)
 
@@ -59,7 +59,3 @@ Worklog này ghi lại 24 tuần thực tập, chia thành hai giai đoạn, m�
 **Tuần 21:** [Khởi động OnTime Radar và củng cố Job Market](1.21-week21/)
 
 **Tuần 22:** [Chuyển reader sang Iceberg và kiểm thử chaos](1.22-week22/)
-
-**Tuần 23:** [Thực hiện dự án](1.23-week23/)
-
-**Tuần 24:** [Thực hiện dự án](1.24-week24/)

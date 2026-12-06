@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 5. </b> "
 ---
 
-Workshop này trình bày cách tôi xây dựng **Job Market AWS Pipeline**, một pipeline dữ liệu chạy mỗi đêm trên AWS. Pipeline lấy tin tuyển dụng từ API công khai của 36 board trên Greenhouse, Lever, Ashby và Arbeitnow, lưu bản gốc, làm sạch và loại trùng, rồi công bố các bảng phân tích để truy vấn bằng Athena và xem trên dashboard. Từ 15/09 đến 21/11/2026, cả 68 lượt chạy theo lịch đều thành công.
+Workshop này trình bày cách tôi xây dựng **Job Market AWS Pipeline**, một pipeline dữ liệu chạy mỗi đêm trên AWS. Pipeline lấy tin tuyển dụng từ API công khai của 36 board trên Greenhouse, Lever, Ashby và Arbeitnow, lưu bản gốc, làm sạch và loại trùng, rồi công bố các bảng phân tích để truy vấn bằng Athena và xem trên dashboard. Từ 15/09 đến 29/11/2026 (tính theo ngày UTC), cả 76 lượt chạy theo lịch đều thành công.
 
 #### Vì sao chọn đề tài này
 
@@ -39,4 +39,4 @@ Người đã nắm cơ bản về S3, IAM và Lambda, muốn xem một pipeline
 
 #### Dự án bổ sung
 
-2. [OnTime Radar - Shipment SLA Service](5.2-ontimeradar/): dịch vụ serverless tôi bắt đầu từ ngày 16/11/2026, nhận webhook trạng thái vận đơn từ nhiều hãng qua API Gateway và SQS FIFO, lưu dòng thời gian trên DynamoDB và cảnh báo khi tỷ lệ giao trễ tăng. Dự án còn đang hoàn thiện nên được để ở đây như một case study thứ hai.
+2. [OnTime Radar - Shipment SLA Service](5.2-ontimeradar/): dịch vụ serverless tôi bắt đầu từ ngày 16/11/2026, nhận webhook trạng thái vận đơn từ nhiều hãng qua API Gateway và SQS FIFO, lưu dòng thời gian trên DynamoDB và cảnh báo khi tỷ lệ giao trễ tăng. Tính đến 30/11/2026, hệ thống đã deploy đầy đủ và đang chạy mỗi 15 phút. Tôi để dự án ở đây như một case study thứ hai.

@@ -10,6 +10,8 @@ pre: " <b> 5.1.1. </b> "
 
 *Architecture as deployed since 25 November 2026, drawn in draw.io with AWS icons. The source file is in the docs/diagrams folder of the repository.*
 
+*In the diagram, the control/ box stands for the pipeline's metadata: the manifests under `control/` and the state files under `state/`. Athena takes the schema from the Data Catalog and then reads the data files in `gold_iceberg/`.*
+
 ## How a Run Flows
 
 ```mermaid
@@ -40,7 +42,7 @@ A run goes through five stages:
 1. At 01:00 Vietnam time, EventBridge starts one Step Functions execution. The first thing it does is take a lock in DynamoDB, so two runs can never write at the same time.
 2. A Glue Python Shell job calls the 36 job boards (five at a time), saves each raw answer to the Bronze area of S3, and writes a manifest last. Nothing later reads a file that the manifest does not list.
 3. A Glue Spark job turns Bronze into Silver. It works out which postings are new, still open, or closed, and stops the run if the Glue Data Quality rules fail.
-4. A second Spark job builds three Gold tables and commits each one as an Apache Iceberg table. Step Functions then writes a completion marker that records the exact Iceberg snapshot of every table.
+4. A second Spark job builds six Gold tables and commits each one as an Apache Iceberg table. Step Functions then writes a completion marker that records the exact Iceberg snapshot of every table.
 5. Every 15 minutes, a health-monitor Lambda checks that the published data is fresh and complete, and alarms through SNS if it is not. A second Lambda, the lock janitor, frees a lock that an aborted run left behind.
 
 ## Why Each Service
@@ -63,9 +65,9 @@ A run goes through five stages:
 - **Security:** each stage has its own IAM role, the dashboard can only read, buckets are private and accept HTTPS only, and no access keys are stored. Checkov scans the Terraform code on every pull request.
 - **Reliability:** the manifest is the commit point, the writer lock is released only on evidence, failed or truncated boards never close postings, and Gold changes are atomic.
 - **Performance efficiency:** API calls run in parallel with a bounded queue that fits the 1 GB Python Shell. Spark runs only where data is joined. Athena reads one pinned snapshot, about 1 MiB per dashboard query.
-- **Cost optimization:** the pipeline runs once a day, uses the smallest Glue workers, sets lifecycle rules on every bucket, and caps each Athena query at 10 GiB. Removing the Glue crawler cut about 44% of the Glue cost per run.
+- **Cost optimization:** the pipeline runs once a day, uses the smallest Glue workers, sets lifecycle rules on every bucket, and caps each Athena query at 10 GiB. The Glue crawler, once about 44% of the Glue cost per run, is gone (the cost was measured again in 5.1.7).
 
 ## Known Trade-offs
 
-- The three Gold tables commit one after another, not in a single transaction. The completion marker solves this for readers: it names one consistent set of snapshot ids.
+- The six Gold tables commit one after another, not in a single transaction. The completion marker solves this for readers: it names one consistent set of snapshot ids.
 - The dashboard runs on my own machine. It is a viewer for the published data, not a public website.

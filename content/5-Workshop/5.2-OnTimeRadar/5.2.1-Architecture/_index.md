@@ -55,6 +55,6 @@ Pushing to `main` runs GitHub Actions. Tests run first, then the workflow waits 
 
 - **Operational excellence:** the whole stack is one SAM template. A one-command daily check reports 10 health items. Deployment is automated and needs approval.
 - **Security:** Cognito login with roles, webhook secret, private buckets, CloudFront security headers, a permissions boundary on every role, API throttling, input validation, and no stored keys.
-- **Reliability:** FIFO ordering, idempotent writes, transactions, partial batch failure with a DLQ, and a replayer that never skips a failed order.
+- **Reliability:** point-in-time recovery on DynamoDB, termination protection on the stack, FIFO ordering, idempotent writes, transactions, partial batch failure with a DLQ, and a replayer that never skips a failed order.
 - **Performance efficiency:** the median time from webhook to stored status was 17 ms (p95 40 ms) in the chaos test. A two-layer cache means 79% of report queries do not scan S3.
-- **Cost optimization:** serverless on arm64, on-demand DynamoDB, a 1 GB cap per Athena query, partition projection, and 14-day log retention.
+- **Cost optimization:** serverless on arm64, on-demand DynamoDB, a 1 GB cap per Athena query, partition projection, and 30-day log retention.

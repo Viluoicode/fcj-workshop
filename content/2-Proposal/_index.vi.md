@@ -54,9 +54,9 @@ Muốn biết thị trường đang tuyển gì, cách đơn giản nhất là v
 
 Hệ thống chạy ở Region ap-southeast-1 và có ba luồng chính:
 
-- **Luồng dữ liệu:** EventBridge kích hoạt Step Functions lúc 01:00 mỗi ngày. Step Functions lấy khóa trên DynamoDB rồi lần lượt chạy ba Glue job: lấy tin từ các API vào `bronze/`, làm sạch và kiểm tra chất lượng vào `silver/`, rồi ghi các bảng phân tích dạng Apache Iceberg vào `gold_iceberg/`. Cuối lượt, pipeline ghi lại phiên bản đã công bố vào `control/`.
+- **Luồng dữ liệu:** EventBridge kích hoạt Step Functions lúc 01:00 mỗi ngày. Step Functions lấy khóa trên DynamoDB rồi lần lượt chạy ba Glue job: lấy tin từ các API vào `bronze/`, làm sạch và kiểm tra chất lượng vào `silver/`, rồi ghi các bảng phân tích dạng Apache Iceberg vào `gold_iceberg/`. Cuối lượt, Step Functions ghi lại phiên bản đã công bố vào `state/`.
 - **Luồng đọc:** dashboard Streamlit chạy trên máy em, nhận một role chỉ-đọc qua AssumeRole, rồi truy vấn bảng Gold bằng Athena thông qua Glue Data Catalog.
-- **Luồng giám sát:** một Lambda health check chạy 15 phút một lần, đọc trạng thái trong `control/` và đẩy metric lên CloudWatch. Alarm gửi email qua SNS. AWS Budgets gửi email khi chi phí đạt 80% ngân sách tháng.
+- **Luồng giám sát:** một Lambda health check chạy 15 phút một lần, đọc trạng thái trong `state/` cùng manifest trong `control/` và đẩy metric lên CloudWatch. Alarm gửi email qua SNS. AWS Budgets gửi email khi chi phí đạt 80% ngân sách tháng.
 
 ## 5. Dịch vụ AWS và lý do lựa chọn
 
@@ -96,22 +96,23 @@ Hạ tầng được viết bằng Terraform, state lưu trên S3. CI chạy tes
 | 15–16 | 05/10 – 16/10 | Rà soát Silver (định danh, vòng đời, chất lượng) và Gold, Catalog, Athena | Đã xong |
 | 17–18 | 19/10 – 30/10 | Sơ đồ kiến trúc, đối chiếu với Terraform, rà soát giám sát | Đã xong |
 | 19–20 | 02/11 – 13/11 | Rà soát toàn bộ dự án, viết tài liệu Workshop | Đã xong |
-| 21–22 | 16/11 – 27/11 | Terraform state trên S3, lock janitor, Checkov, lấy dữ liệu song song, chuyển Gold sang Iceberg và bỏ crawler | Đã xong |
-| 23 | 30/11 – 04/12 | Đo lại chi phí sau khi bỏ crawler, lưu bản AWS Pricing Calculator, bổ sung ảnh console | Dự kiến |
-| 24 | 07/12 – 11/12 | Rà soát Workshop lần cuối và nộp bài | Dự kiến |
+| 21–22 | 16/11 – 27/11 | Terraform state trên S3, lock janitor, Checkov, lấy dữ liệu song song, chuyển Gold sang Iceberg và bỏ crawler, lưu bản AWS Pricing Calculator, bổ sung ảnh console | Đã xong |
+| Hoàn tất | 30/11 | Đo lại chi phí sau khi bỏ crawler, rà soát Workshop lần cuối và nộp bài | Đã xong |
 
 ## 8. Ngân sách
 
-Chi phí được đo bằng script `scripts/run_metrics.py` trên 7 lượt chạy (14–20/11/2026) và đối chiếu với Cost Explorer, tính theo giá niêm yết trước khi trừ credit:
+Chi phí được đo bằng `scripts/run_metrics.py` ở hai đợt, trước và sau khi bỏ crawler (25/11), rồi đối chiếu với Cost Explorer. Đây là giá niêm yết trước khi trừ credit, trung vị mỗi lượt chạy:
 
-| Hạng mục | Mỗi lượt chạy |
-|---|---:|
-| Glue job (3 job) | khoảng 0,064 USD |
-| Glue crawler | khoảng 0,049 USD |
-| Lambda, Step Functions, EventBridge, alarm | trong free tier |
-| S3, DynamoDB | vài cent mỗi ngày |
+| Hạng mục | 14–20/11 (7 lượt) | 26–30/11 (5 lượt) |
+|---|---:|---:|
+| Glue job (3 job) | khoảng 0,064 USD | khoảng 0,084 USD |
+| Glue crawler | khoảng 0,049 USD | đã bỏ |
+| **Tổng Glue mỗi lượt** | **khoảng 0,11 USD** | **khoảng 0,084 USD** |
+| Glue mỗi tháng, một lượt mỗi ngày | khoảng 3,4 USD | khoảng 2,5 USD |
+| Lambda, Step Functions, EventBridge, alarm | trong free tier | trong free tier |
+| S3, DynamoDB | vài cent mỗi ngày | vài cent mỗi ngày |
 
-Với một lượt mỗi ngày, phần Glue tốn khoảng **3,4 USD mỗi tháng**. Từ ngày 25/11 crawler đã được bỏ, nên chi phí ước tính còn khoảng **2 USD mỗi tháng**. Con số này sẽ được đo lại ở Tuần 23 và lưu thành bản AWS Pricing Calculator.
+[Bản ước tính AWS Pricing Calculator](https://calculator.aws/#/estimate?id=68dbe46c901beacca1aad5dc31709c348e7c48c5) (27/11/2026) dùng số đo đợt đầu, ra khoảng **2,41 USD mỗi tháng** gồm Glue 1,89 và S3 0,52 USD. Với số đo đợt sau, tổng là khoảng **3,03 USD mỗi tháng**. Cách đo và lý do chênh lệch nằm ở mục 5.1.7.
 
 ## 9. Rủi ro và cách giảm thiểu
 
@@ -130,5 +131,5 @@ Với một lượt mỗi ngày, phần Glue tốn khoảng **3,4 USD mỗi thá
 - Repository mã nguồn: Terraform, script Glue, Lambda, dashboard Streamlit và test: <https://github.com/Viluoicode/Job-Market-Pipeline-cloud>
 - Sơ đồ kiến trúc draw.io (bản export ở mục 4).
 - Workshop từng bước ở mục 5.1 của báo cáo này.
-- Bằng chứng chạy thật: 68/68 lượt chạy theo lịch thành công từ 15/09 đến 21/11/2026; snapshot ngày 21/11 có 8.672 tin đang mở từ 467 công ty, lấy đủ 36/36 board.
-- Bảng chi phí đo được và bản AWS Pricing Calculator (bổ sung ở Tuần 23).
+- Bằng chứng chạy thật: 76/76 lượt chạy theo lịch thành công từ 15/09 đến 29/11/2026 (ngày UTC); snapshot ngày 21/11 có 8.672 tin đang mở từ 467 công ty, lấy đủ 36/36 board.
+- Bảng chi phí đo được (hai đợt) và bản AWS Pricing Calculator ở mục 8.
