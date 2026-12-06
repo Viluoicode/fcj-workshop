@@ -16,6 +16,21 @@ Bài toán đặt ra khá thực tế: mỗi nền tảng tuyển dụng dùng m
 
 Tôi bắt đầu bản prototype đầu tiên từ cuối tháng 6/2026, trước khi vào thực tập. Lúc đó nó chỉ là vài script tải tin về máy. Trong giai đoạn dự án của kỳ thực tập (Tuần 13-22), tôi dùng những gì học được ở 12 tuần lý thuyết để xác định lại phạm vi, thiết kế lại kiến trúc, siết bảo mật rồi đưa lên AWS bằng Terraform, có Data Quality gate, điều phối, giám sát và test.
 
+## Demo
+
+Video dưới đây tôi dựng từ kết quả các lệnh chạy thật trên hệ thống ngày 06/12/2026: các lượt Step Functions gần nhất, completion marker, truy vấn Athena đọc đúng snapshot đã publish, trạng thái sáu alarm và script kiểm tra độ mới. Xen giữa là sơ đồ kiến trúc và ảnh dashboard có trong báo cáo. Video không có giọng đọc, phần giải thích nằm ở phụ đề.
+
+<video controls preload="metadata" width="100%" title="Demo Job Market AWS Pipeline">
+  <source src="../../../videos/job-market-pipeline-demo.mp4" type="video/mp4">
+</video>
+
+Dữ liệu Gold của pipeline hiện được Job Market Radar dùng, đây là một ứng dụng web riêng mà tôi làm sau, nằm ngoài phạm vi workshop này. Video thứ hai cho thấy dữ liệu từ pipeline được dùng như thế nào: xu hướng kỹ năng, danh sách việc làm và so khớp CV.
+
+<video controls preload="metadata" width="100%" title="Demo Job Market Radar">
+  <source src="../../../videos/job-market-radar-demo.mp4" type="video/mp4">
+</video>
+
+
 ## Mục tiêu dự án
 
 - Thu thập một mẫu dữ liệu tuyển dụng được cấu hình mỗi ngày mà không phụ thuộc vào máy cá nhân.

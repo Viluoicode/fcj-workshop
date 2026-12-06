@@ -28,6 +28,15 @@ OnTime Radar là một backend serverless kèm dashboard web. Hệ thống nhậ
 
 Lưu lượng là dữ liệu thật được phát lại: một Lambda chạy theo lịch phát lại khoảng 98.000 đơn hàng lịch sử của bộ dữ liệu công khai Olist dưới dạng webhook của hãng, mỗi 15 phút một lần. Ngày đặt hàng, ngày giao, ngày hẹn giao và khu vực lấy từ bộ dữ liệu. Tên hãng, mã vận đơn và các bước đang vận chuyển là giả lập.
 
+## Demo
+
+Dashboard cần đăng nhập Cognito, nên phần demo tôi dựng từ kết quả các lệnh chạy thật trên hệ thống ngày 06/12/2026: kiểm tra hằng ngày, dòng thời gian của một vận đơn trong DynamoDB, báo cáo SLA bằng Athena, lịch sử alarm tuần Black Friday 2017, hàng đợi và quota Lambda. Xen giữa là sơ đồ kiến trúc, ảnh dashboard và ảnh lần chạy thử Clean Up. Video không có giọng đọc, phần giải thích nằm ở phụ đề.
+
+<video controls preload="metadata" width="100%" title="Demo OnTime Radar">
+  <source src="../../../videos/ontime-radar-demo.mp4" type="video/mp4">
+</video>
+
+
 ## Ai sử dụng
 
 | Người dùng | Vai trò đăng nhập | Họ cần gì |

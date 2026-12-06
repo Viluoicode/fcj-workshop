@@ -16,6 +16,21 @@ The project addresses a practical problem: public job platforms use different sc
 
 I started the first prototype in late June 2026, before the internship. At that point it was just a few scripts that downloaded postings to my laptop. In the project phase of the internship (Weeks 13-22), I used what I had learned in the 12 theory weeks to redefine the scope, redesign the architecture, tighten security, and move it to AWS with Terraform, a Data Quality gate, orchestration, monitoring, and tests.
 
+## Demo
+
+I built the video below from the output of commands run on the live system on 6 December 2026: the latest Step Functions runs, the completion marker, an Athena query that reads the exact published snapshot, the state of the six alarms, and the freshness check. In between are the architecture diagram and dashboard screenshots from this report. There is no voice-over; the explanations are in the captions.
+
+<video controls preload="metadata" width="100%" title="Job Market AWS Pipeline demo">
+  <source src="../../videos/job-market-pipeline-demo.mp4" type="video/mp4">
+</video>
+
+The pipeline's Gold data is now used by Job Market Radar, a separate web application I built afterwards and outside the scope of this workshop. The second video shows how the pipeline's data is used: skill trends, open roles, and CV matching.
+
+<video controls preload="metadata" width="100%" title="Job Market Radar demo">
+  <source src="../../videos/job-market-radar-demo.mp4" type="video/mp4">
+</video>
+
+
 ## Project Goals
 
 - Collect a configured sample of job postings every day without depending on a personal computer.

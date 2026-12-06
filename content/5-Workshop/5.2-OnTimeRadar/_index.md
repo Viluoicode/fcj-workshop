@@ -28,6 +28,15 @@ OnTime Radar is a serverless backend and web dashboard. It receives status event
 
 The traffic is real data replayed: a scheduled Lambda replays about 98,000 historical orders from the public Olist e-commerce dataset as carrier webhooks, every 15 minutes. Order dates, delivery dates, promised dates, and regions come from the dataset. Carrier names, tracking codes, and in-transit steps are simulated.
 
+## Demo
+
+The dashboard needs a Cognito login, so I built the demo from the output of commands run on the live system on 6 December 2026: the daily check, one shipment's timeline in DynamoDB, the SLA report in Athena, the alarm history of Black Friday week 2017, and the queues and Lambda quota. In between are the architecture diagram, a dashboard screenshot, and the Clean Up rehearsal. There is no voice-over; the explanations are in the captions.
+
+<video controls preload="metadata" width="100%" title="OnTime Radar demo">
+  <source src="../../videos/ontime-radar-demo.mp4" type="video/mp4">
+</video>
+
+
 ## Who Uses It
 
 | User | Login role | What they need |
