@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 4. </b> "
 ---
 
-During the internship I took part in three AWS events: a three-session, hands-on investigation series at the AWS office, a one-day conference that ended with a hands-on workshop on AI agents, and a community day where industry engineers and fellow interns shared their experience. Each event page records what was presented, what I practised, what I learned, and photos from the day.
+During the internship I took part in four AWS events: a three-session, hands-on investigation series at the AWS office, a one-day conference that ended with a hands-on workshop on AI agents, a community day where industry engineers and fellow interns shared their experience, and a re:Invent 2026 watch party with a 90-minute build challenge using Kiro. Each event page records what was presented, what I practised, what I learned, and photos from the day.
 
 ### [Event 1](4.1-event1/)  
 &emsp;**Event Name:** Prove It: Agentic Cloud Investigation Series
@@ -38,3 +38,14 @@ During the internship I took part in three AWS events: a three-session, hands-on
 &emsp;**Location:** Bitexco Financial Tower, Ho Chi Minh City
 
 &emsp;**Role:** Attendee
+
+---
+
+### [Event 4](4.4-event4/)  
+&emsp;**Event Name:** AWS re:Invent 2026 Watch & Build Party – Ho Chi Minh City
+
+&emsp;**Date:** Saturday, December 5, 2026
+
+&emsp;**Location:** AWS office, 26th floor, Bitexco Financial Tower, Ho Chi Minh City
+
+&emsp;**Role:** Attendee; contestant in the Build Time challenge (Take Ownership Build Challenge)

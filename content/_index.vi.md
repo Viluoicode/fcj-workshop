@@ -24,6 +24,8 @@ chapter: false
 
 &emsp; **Thời gian thực tập:** Từ ngày 01/07/2026 đến ngày 31/12/2026
 
+<img src="../images/avatar.jpg" alt="Ảnh đại diện" width="200">
+
 
 
 
