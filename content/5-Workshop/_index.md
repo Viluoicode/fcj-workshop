@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 5. </b> "
 ---
 
-This workshop shows how I built **Job Market AWS Pipeline**, a data pipeline that runs every night on AWS. It pulls job postings from the public APIs of 36 boards on Greenhouse, Lever, Ashby, and Arbeitnow, keeps the raw copy, cleans and de-duplicates the data, and publishes analysis tables that can be queried with Athena and viewed on a dashboard. Between 15 September and 29 November 2026 (UTC dates), all 76 scheduled runs succeeded.
+This workshop shows how I built **Job Market AWS Pipeline**, a data pipeline that runs every night on AWS. It pulls job postings from the public APIs of 36 boards on Greenhouse, Lever, Ashby, and Arbeitnow, keeps the raw copy, cleans and de-duplicates the data, and publishes analysis tables that can be queried with Athena and viewed on a dashboard. Between 15 September and 5 December 2026 (UTC dates), all 82 scheduled runs succeeded.
 
 #### Why this project
 

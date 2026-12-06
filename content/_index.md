@@ -16,7 +16,7 @@ chapter: false
 
 &emsp; **Major:** Information Technology
 
-&emsp; **Class:** AWS082025
+&emsp; **Class:** DNTU - Aws Workforce Bootcamp
 
 &emsp; **Internship Company:** Amazon Web Services Viet Nam Company Limited
 
@@ -24,7 +24,6 @@ chapter: false
 
 &emsp; **Internship Duration:** From 1/07/2026 to 31/12/2026
 
-![Profile picture](/images/avatar.png)
 
 ### Report Content
 

@@ -16,7 +16,7 @@ chapter: false
 
 &emsp; **Ngành:** Công nghệ thông tin
 
-&emsp; **Lớp:** AWS072026
+&emsp; **Lớp:** DNTU - Aws Workforce Bootcamp
 
 &emsp; **Công ty thực tập:** Công ty TNHH Amazon Web Services Viet Nam
 
@@ -24,7 +24,6 @@ chapter: false
 
 &emsp; **Thời gian thực tập:** Từ ngày 01/07/2026 đến ngày 31/12/2026
 
-![Ảnh đại diện](/images/avatar.png)
 
 
 

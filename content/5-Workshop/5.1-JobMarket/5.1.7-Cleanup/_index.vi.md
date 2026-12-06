@@ -6,6 +6,8 @@ chapter: false
 pre: " <b> 5.1.7. </b> "
 ---
 
+Trang này tôi tổng kết lại chi phí thật của pipeline, cách dọn dẹp khi kết thúc và những gì tôi rút ra sau dự án. Con số chi phí được đo hai lần, và lần đo sau cao hơn tôi dự đoán, tôi giải thích lý do ngay bên dưới.
+
 ## Kiểm soát chi phí
 
 Chi phí được giữ thấp nhờ chỉ xử lý theo lô mỗi ngày một lần, truy vấn serverless, Glue worker nhỏ, timeout cho từng bước, quy tắc giữ dữ liệu, giới hạn dữ liệu quét của Athena và cảnh báo ngân sách hằng tháng.

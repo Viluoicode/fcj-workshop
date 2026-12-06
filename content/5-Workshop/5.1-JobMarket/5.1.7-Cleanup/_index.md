@@ -6,6 +6,8 @@ chapter: false
 pre: " <b> 5.1.7. </b> "
 ---
 
+On this page I sum up the real cost of the pipeline, how to clean up at the end, and what I took away from the project. The cost was measured twice, and the second measurement came out higher than I expected; I explain why right below.
+
 ## Cost Controls
 
 The project uses daily batch processing, serverless query, small Glue worker settings, stage timeouts, retention rules, Athena scan limits, and a monthly budget alert.

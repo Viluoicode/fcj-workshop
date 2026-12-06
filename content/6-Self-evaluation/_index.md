@@ -21,7 +21,7 @@ My rating for each criterion and the reason behind it:
 | 1 | **Professional knowledge & skills** | ☐ | ✅ | ☐ | I used AWS serverless and data services to put two projects into real operation. KMS and VPC are still areas I am not sure of. |
 | 2 | **Ability to learn** | ✅ | ☐ | ☐ | I learned most things by reading the documentation and applying them to the projects. Glue, Iceberg, and SAM were all new to me, and I learned them while building. |
 | 3 | **Proactiveness** | ✅ | ☐ | ☐ | I chose the topic myself, built the Job Market prototype before the internship, and started OnTime Radar on my own once the first project was stable. |
-| 4 | **Sense of responsibility** | ✅ | ☐ | ☐ | I keep watching a system after it is deployed rather than stopping when it runs: 76 of 76 scheduled runs succeeded up to 29 November. I was late to notice one source that had been failing since 6 November, and the report says so. |
+| 4 | **Sense of responsibility** | ✅ | ☐ | ☐ | I keep watching a system after it is deployed rather than stopping when it runs: 82 of 82 scheduled runs succeeded up to 5 December. I was late to notice one source that had been failing since 6 November, and the report says so. |
 | 5 | **Discipline** | ✅ | ☐ | ☐ | I came to the office on schedule, followed the rules, and kept a weekly worklog. |
 | 6 | **Progressive mindset** | ☐ | ✅ | ☐ | I review my own work and fix what is not right, but I tend to wait until something is finished before showing it to others. |
 | 7 | **Communication** | ☐ | ✅ | ☐ | I published three posts on AWS Study Group, but I still hesitate to ask the helpers in person. |

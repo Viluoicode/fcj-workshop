@@ -6,6 +6,8 @@ chapter: false
 pre: " <b> 5.1.5. </b> "
 ---
 
+Pipeline chạy lúc 01:00 sáng, lúc tôi đang ngủ, nên tôi cần nó tự lo được ba việc: không để hai lượt ghi chồng lên nhau, tự gỡ lock khi một lượt bị dừng giữa chừng, và báo cho tôi khi có gì không ổn.
+
 ## Workflow
 
 EventBridge khởi động state machine mỗi ngày lúc 18:00 UTC, tức 01:00 sáng hôm sau theo giờ Việt Nam. Các state của Step Functions theo thứ tự:
@@ -110,7 +112,7 @@ aws cloudwatch describe-alarms --alarm-name-prefix jobmarket --query "MetricAlar
 python scripts/check_freshness.py --bucket $lake --region ap-southeast-1
 ```
 
-Ngày 30/11/2026, lịch chạy ở trạng thái ENABLED và cả sáu alarm đều OK.
+Ngày 06/12/2026, lịch chạy ở trạng thái ENABLED và cả sáu alarm đều OK.
 
 Log được giữ 30 ngày với Glue và 14 ngày với Lambda. Log nằm trong CloudWatch Logs, mỗi job và mỗi function có log group riêng.
 

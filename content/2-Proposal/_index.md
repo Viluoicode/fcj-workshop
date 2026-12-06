@@ -131,5 +131,5 @@ The [AWS Pricing Calculator estimate](https://calculator.aws/#/estimate?id=68dbe
 - Source repository with Terraform, Glue scripts, Lambdas, the Streamlit dashboard, and tests: <https://github.com/Viluoicode/Job-Market-Pipeline-cloud>
 - The draw.io architecture diagram (exported in section 4).
 - The step-by-step Workshop in section 5.1 of this report.
-- Evidence from real runs: 76 of 76 scheduled runs succeeded between 15 September and 29 November 2026 (UTC dates); the 21 November snapshot holds 8,672 open postings from 467 companies, collected from all 36 boards.
+- Evidence from real runs: 82 of 82 scheduled runs succeeded between 15 September and 5 December 2026 (UTC dates); the 21 November snapshot holds 8,672 open postings from 467 companies, collected from all 36 boards.
 - The measured cost table (two sets) and the AWS Pricing Calculator estimate in section 8.

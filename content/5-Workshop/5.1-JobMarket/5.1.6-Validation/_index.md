@@ -6,6 +6,8 @@ chapter: false
 pre: " <b> 5.1.6. </b> "
 ---
 
+I did not want a nice dashboard with wrong numbers, so I built it to show nothing rather than show stale data. The end of the page covers the tests and the numbers I measured on AWS.
+
 ## What the Dashboard Checks Before Showing Anything
 
 The Streamlit app always switches to the read-only dashboard role first. Then it:
@@ -79,10 +81,10 @@ These are dated observations, not a live status:
 
 | Measurement | Value |
 |---|---|
-| Scheduled runs that succeeded, 15 Sep – 29 Nov 2026 (UTC) | 76 of 76 |
+| Scheduled runs that succeeded, 15 Sep – 5 Dec 2026 (UTC) | 82 of 82 |
 | Open postings on 21 Nov 2026 | 8,672 from 467 employers |
-| Postings in the 30 Nov 2026 publication | 9,015 |
-| Boards collected on 21 and 30 Nov 2026 | 36 of 36 |
+| Postings in the publication on the morning of 6 Dec 2026 | 8,758 |
+| Boards collected on 21 Nov and 6 Dec 2026 | 36 of 36 |
 | Time from trigger to published Gold (median of 5 runs, 26–30 Nov) | 9 minutes 06 seconds |
 | Glue cost per run (before credits, 26–30 Nov) | about USD 0.084 |
 | Bytes scanned by one dashboard query (30 Nov) | about 0.7 MiB |

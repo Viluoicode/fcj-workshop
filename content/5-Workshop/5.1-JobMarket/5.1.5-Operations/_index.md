@@ -6,6 +6,8 @@ chapter: false
 pre: " <b> 5.1.5. </b> "
 ---
 
+The pipeline runs at 01:00, while I am asleep, so it has to handle three things on its own: never let two runs write over each other, release the lock when a run is stopped halfway, and tell me when something is wrong.
+
 ## The Workflow
 
 EventBridge starts the state machine every day at 18:00 UTC, which is 01:00 the next morning in Vietnam. The Step Functions states, in order:
@@ -110,7 +112,7 @@ aws cloudwatch describe-alarms --alarm-name-prefix jobmarket --query "MetricAlar
 python scripts/check_freshness.py --bucket $lake --region ap-southeast-1
 ```
 
-On 30 November 2026 the schedule was ENABLED and all six alarms were OK.
+On 6 December 2026 the schedule was ENABLED and all six alarms were OK.
 
 Logs are kept for 30 days for Glue and 14 days for Lambda. They live in CloudWatch Logs, under one log group per job and per function.
 

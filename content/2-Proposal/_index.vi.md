@@ -131,5 +131,5 @@ Chi phí được đo bằng `scripts/run_metrics.py` ở hai đợt, trước v
 - Repository mã nguồn: Terraform, script Glue, Lambda, dashboard Streamlit và test: <https://github.com/Viluoicode/Job-Market-Pipeline-cloud>
 - Sơ đồ kiến trúc draw.io (bản export ở mục 4).
 - Workshop từng bước ở mục 5.1 của báo cáo này.
-- Bằng chứng chạy thật: 76/76 lượt chạy theo lịch thành công từ 15/09 đến 29/11/2026 (ngày UTC); snapshot ngày 21/11 có 8.672 tin đang mở từ 467 công ty, lấy đủ 36/36 board.
+- Bằng chứng chạy thật: 82/82 lượt chạy theo lịch thành công từ 15/09 đến 05/12/2026 (ngày UTC); snapshot ngày 21/11 có 8.672 tin đang mở từ 467 công ty, lấy đủ 36/36 board.
 - Bảng chi phí đo được (hai đợt) và bản AWS Pricing Calculator ở mục 8.

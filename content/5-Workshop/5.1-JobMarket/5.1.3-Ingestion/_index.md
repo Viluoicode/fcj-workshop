@@ -6,6 +6,8 @@ chapter: false
 pre: " <b> 5.1.3. </b> "
 ---
 
+Ingestion is the step I had to fix the most. It sounds like just calling APIs, but every platform answers differently, and a board can move without warning: Mistral AI moved from Lever to Ashby and returned 404 from 6 November, which I noticed late (see 5.1.8). So I designed this step to tell a failed board apart from a board that really has no postings.
+
 ## The Boards
 
 `ingestion/sources.json` lists 36 boards on four platforms:

@@ -14,7 +14,7 @@ The project addresses a practical problem: public job platforms use different sc
 
 ## Project History
 
-A first prototype was started in late June 2026, before the internship began. During the internship (Weeks 13-22), it was re-scoped, redesigned, hardened, and deployed on AWS with Terraform, Data Quality gates, orchestration, monitoring, and tests.
+I started the first prototype in late June 2026, before the internship. At that point it was just a few scripts that downloaded postings to my laptop. In the project phase of the internship (Weeks 13-22), I used what I had learned in the 12 theory weeks to redefine the scope, redesign the architecture, tighten security, and move it to AWS with Terraform, a Data Quality gate, orchestration, monitoring, and tests.
 
 ## Project Goals
 
@@ -62,5 +62,5 @@ AI tools supported research, implementation suggestions, code review, testing id
 
 ## Current Evidence
 
-From 15 September to 29 November 2026 (UTC dates), all 76 scheduled nightly runs succeeded. The snapshot of 21 November held 8,672 open postings from 467 employers, collected from 36 of 36 boards; the 30 November publication held 9,015 postings, also from 36 of 36 boards. These numbers describe a past point in time; section 5.1.6 explains how to check the pipeline's current state.
+From 15 September to 5 December 2026 (UTC dates), all 82 scheduled nightly runs succeeded. The snapshot of 21 November held 8,672 open postings from 467 employers, collected from 36 of 36 boards; the publication on the morning of 6 December held 8,758 postings, also from 36 of 36 boards. These numbers describe a past point in time; section 5.1.6 explains how to check the pipeline's current state.
 

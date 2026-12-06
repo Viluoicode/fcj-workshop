@@ -6,6 +6,8 @@ chapter: false
 pre: " <b> 5.1.2. </b> "
 ---
 
+This is what I had to prepare before the first deployment. I kept the schedule off for the first deployment, ran one execution by hand, checked it, and only then turned the schedule on. If you follow along, I suggest doing the same.
+
 ## Required Tools
 
 - An AWS account with permission to create the project resources.

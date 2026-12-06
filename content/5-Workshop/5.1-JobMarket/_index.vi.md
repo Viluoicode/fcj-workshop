@@ -14,7 +14,7 @@ Bài toán đặt ra khá thực tế: mỗi nền tảng tuyển dụng dùng m
 
 ## Lịch sử dự án
 
-Bản prototype đầu tiên được bắt đầu từ cuối tháng 6/2026, trước khi thực tập bắt đầu. Trong thời gian thực tập (Tuần 13-22), dự án được xác định lại phạm vi, thiết kế lại, hardening và triển khai trên AWS với Terraform, Data Quality gate, orchestration, monitoring và test.
+Tôi bắt đầu bản prototype đầu tiên từ cuối tháng 6/2026, trước khi vào thực tập. Lúc đó nó chỉ là vài script tải tin về máy. Trong giai đoạn dự án của kỳ thực tập (Tuần 13-22), tôi dùng những gì học được ở 12 tuần lý thuyết để xác định lại phạm vi, thiết kế lại kiến trúc, siết bảo mật rồi đưa lên AWS bằng Terraform, có Data Quality gate, điều phối, giám sát và test.
 
 ## Mục tiêu dự án
 
@@ -62,5 +62,5 @@ AI hỗ trợ nghiên cứu, đề xuất triển khai, review code, xây dựng
 
 ## Evidence hiện có
 
-Từ 15/09 đến 29/11/2026 (tính theo ngày UTC), cả 76 lượt chạy đêm theo lịch đều thành công. Snapshot ngày 21/11 có 8.672 tin đang mở từ 467 công ty, thu thập từ 36/36 board; bản publish ngày 30/11 có 9.015 tin, cũng từ 36/36 board. Các con số này mô tả một thời điểm trong quá khứ; mục 5.1.6 hướng dẫn cách kiểm tra trạng thái hiện tại của pipeline.
+Từ 15/09 đến 05/12/2026 (tính theo ngày UTC), cả 82 lượt chạy đêm theo lịch đều thành công. Snapshot ngày 21/11 có 8.672 tin đang mở từ 467 công ty, thu thập từ 36/36 board; bản publish sáng 06/12 có 8.758 tin, cũng từ 36/36 board. Các con số này mô tả một thời điểm trong quá khứ; mục 5.1.6 hướng dẫn cách kiểm tra trạng thái hiện tại của pipeline.
 

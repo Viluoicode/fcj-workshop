@@ -6,6 +6,8 @@ chapter: false
 pre: " <b> 5.1.6. </b> "
 ---
 
+Tôi không muốn dashboard đẹp mà số sai, nên dashboard của tôi được viết để thà không hiển thị gì còn hơn hiển thị dữ liệu cũ. Phần cuối trang là các bài kiểm thử và những con số tôi đo được trên AWS.
+
 ## Dashboard kiểm tra gì trước khi hiển thị
 
 Ứng dụng Streamlit luôn chuyển sang role chỉ đọc của dashboard trước. Sau đó nó:
@@ -79,10 +81,10 @@ Kịch bản thứ hai đã xảy ra thật trên AWS, ba kịch bản còn lạ
 
 | Chỉ số | Giá trị |
 |---|---|
-| Lượt chạy theo lịch thành công, 15/09 – 29/11/2026 (UTC) | 76/76 |
+| Lượt chạy theo lịch thành công, 15/09 – 05/12/2026 (UTC) | 82/82 |
 | Số tin đang mở ngày 21/11/2026 | 8.672 tin từ 467 công ty |
-| Số tin trong bản publish ngày 30/11/2026 | 9.015 tin |
-| Số board thu thập được ngày 21/11 và 30/11/2026 | 36/36 |
+| Số tin trong bản publish sáng 06/12/2026 | 8.758 tin |
+| Số board thu thập được ngày 21/11 và 06/12/2026 | 36/36 |
 | Thời gian từ lúc kích hoạt đến khi Gold được publish (trung vị 5 lượt, 26–30/11) | 9 phút 06 giây |
 | Chi phí Glue mỗi lượt (trước credit, 26–30/11) | khoảng 0,084 USD |
 | Số byte quét của một truy vấn dashboard (30/11) | khoảng 0,7 MiB |

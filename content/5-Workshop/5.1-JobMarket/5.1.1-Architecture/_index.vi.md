@@ -6,6 +6,8 @@ chapter: false
 pre: " <b> 5.1.1. </b> "
 ---
 
+Khi vẽ kiến trúc, câu hỏi tôi đặt ra không phải là dùng dịch vụ nào cho hiện đại, mà là nếu một bước hỏng giữa đêm thì sáng hôm sau mình có biết không, và dữ liệu có bị sai không. Mỗi dịch vụ dưới đây được chọn để trả lời một phần câu hỏi đó.
+
 ![Kiến trúc Job Market AWS Pipeline: EventBridge khởi động Step Functions, giữ lock trong DynamoDB và chạy lần lượt Glue ingestion, Bronze sang Silver, Silver sang Gold; Gold lưu dạng bảng Iceberg và được Athena truy vấn; Lambda health monitor và CloudWatch alarm gửi thông báo qua SNS; Lambda lock janitor gỡ lock mồ côi](../../../../images/5-Workshop/5.1-JobMarket/architecture.png)
 
 *Kiến trúc đang chạy từ ngày 25/11/2026, vẽ bằng draw.io với icon AWS. File gốc nằm trong thư mục docs/diagrams của repository.*

@@ -21,7 +21,7 @@ Mức tự chấm và lý do của từng tiêu chí:
 | 1 | **Kiến thức và kỹ năng chuyên môn** | ☐ | ✅ | ☐ | Tôi đã dùng các dịch vụ serverless và dữ liệu của AWS để đưa hai dự án lên chạy thật. KMS và VPC tôi vẫn chưa nắm chắc. |
 | 2 | **Khả năng học hỏi** | ✅ | ☐ | ☐ | Phần lớn kiến thức tôi tự đọc tài liệu rồi áp dụng vào dự án. Glue, Iceberg và SAM đều là kiến thức mới, tôi học trong lúc làm. |
 | 3 | **Chủ động** | ✅ | ☐ | ☐ | Tôi tự chọn đề tài, làm bản prototype Job Market từ trước kỳ thực tập và tự mở thêm OnTime Radar khi dự án đầu đã ổn định. |
-| 4 | **Tinh thần trách nhiệm** | ✅ | ☐ | ☐ | Tôi theo dõi hệ thống sau khi deploy chứ không dừng ở lúc chạy được: 76/76 lượt theo lịch thành công đến 29/11. Có một nguồn lỗi từ 6/11 mà tôi phát hiện muộn, và tôi ghi rõ trong báo cáo. |
+| 4 | **Tinh thần trách nhiệm** | ✅ | ☐ | ☐ | Tôi theo dõi hệ thống sau khi deploy chứ không dừng ở lúc chạy được: 82/82 lượt theo lịch thành công đến 05/12. Có một nguồn lỗi từ 6/11 mà tôi phát hiện muộn, và tôi ghi rõ trong báo cáo. |
 | 5 | **Kỷ luật** | ✅ | ☐ | ☐ | Tôi lên văn phòng đúng lịch, tuân thủ nội quy và ghi worklog theo tuần. |
 | 6 | **Tính cầu tiến** | ☐ | ✅ | ☐ | Tôi tự rà lại và sửa những chỗ chưa ổn, nhưng hay đợi làm xong mới đưa cho người khác xem. |
 | 7 | **Giao tiếp** | ☐ | ✅ | ☐ | Tôi đã đăng ba bài chia sẻ trên AWS Study Group, nhưng còn ngại hỏi trực tiếp các anh chị helper. |

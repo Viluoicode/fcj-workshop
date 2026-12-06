@@ -6,6 +6,8 @@ chapter: false
 pre: " <b> 5.1.4. </b> "
 ---
 
+This is the part I found hardest: knowing whether a posting is still open when a source can fail at any time. The rule I kept throughout is that a failed board must never close a posting.
+
 ## Bronze to Silver
 
 The Silver job reads only the files named in this run's manifest. Before it starts, it checks that the manifest belongs to the same run and UTC date, that the run succeeded, and that the manifest is recent.
@@ -101,7 +103,7 @@ aws glue get-tables --database-name $db --query "TableList[].Name" --output text
 aws s3 cp "s3://$lake/state/pipeline/latest.json" - --region ap-southeast-1
 ```
 
-On 30 November 2026 all six tables were there. The marker recorded 9,015 rows for `fact_job_posting` and `job_detail`, 831 for `skill_demand`, 83 for `skill_dictionary`, and 15 each for `demand_by_role` and `role_opportunity`. Take `snapshot_id` and `snapshot_date` from the marker and run this in Athena; the count must equal the table's `rows` in the marker:
+When I checked on the morning of 6 December 2026, all six tables were there. The marker recorded 8,758 rows for `fact_job_posting` and `job_detail`, 816 for `skill_demand`, 83 for `skill_dictionary`, and 15 each for `demand_by_role` and `role_opportunity`. Take `snapshot_id` and `snapshot_date` from the marker and run this in Athena; the count must equal the table's `rows` in the marker:
 
 ```sql
 SELECT count(*) AS postings

@@ -6,6 +6,8 @@ chapter: false
 pre: " <b> 5.1.2. </b> "
 ---
 
+Phần này là những gì tôi cần chuẩn bị trước khi deploy lần đầu. Tôi để lịch chạy tắt ở lần deploy đầu tiên, chạy tay một lượt, kiểm tra xong mới bật, nên nếu bạn làm theo thì cũng nên làm như vậy.
+
 ## Công cụ cần thiết
 
 - Tài khoản AWS có quyền tạo tài nguyên của dự án.

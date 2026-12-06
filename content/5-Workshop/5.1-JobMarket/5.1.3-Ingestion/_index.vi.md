@@ -6,6 +6,8 @@ chapter: false
 pre: " <b> 5.1.3. </b> "
 ---
 
+Lấy dữ liệu là bước tôi phải sửa nhiều nhất. Nghe thì chỉ là gọi API, nhưng mỗi nền tảng trả về một kiểu, có board đổi địa chỉ mà không báo, như Mistral AI chuyển từ Lever sang Ashby và trả 404 từ ngày 6/11 mà tôi phát hiện muộn (xem 5.1.8). Vì vậy tôi thiết kế bước này để phân biệt rõ một board lỗi với một board thật sự không có tin.
+
 ## Các board nguồn
 
 `ingestion/sources.json` liệt kê 36 board trên bốn nền tảng:

@@ -6,6 +6,8 @@ chapter: false
 pre: " <b> 5.1.4. </b> "
 ---
 
+Đây là phần tôi thấy khó nhất của dự án: biết một tin còn mở hay đã đóng khi nguồn có thể lỗi bất cứ lúc nào. Quy tắc tôi giữ xuyên suốt là một board lỗi không bao giờ được làm đóng tin nào.
+
 ## Từ Bronze sang Silver
 
 Job Silver chỉ đọc các file có tên trong manifest của lượt chạy này. Trước khi bắt đầu, nó kiểm tra manifest thuộc đúng lượt chạy và đúng ngày UTC, lượt chạy đã thành công, và manifest còn mới.
@@ -101,7 +103,7 @@ aws glue get-tables --database-name $db --query "TableList[].Name" --output text
 aws s3 cp "s3://$lake/state/pipeline/latest.json" - --region ap-southeast-1
 ```
 
-Kết quả ngày 30/11/2026 có đủ sáu bảng. Marker ghi `fact_job_posting` và `job_detail` 9.015 dòng, `skill_demand` 831 dòng, `skill_dictionary` 83 dòng, `demand_by_role` và `role_opportunity` mỗi bảng 15 dòng. Lấy `snapshot_id` và `snapshot_date` trong marker rồi chạy trên Athena; số đếm phải bằng `rows` của bảng đó trong marker:
+Lần tôi kiểm tra sáng 06/12/2026 có đủ sáu bảng. Marker ghi `fact_job_posting` và `job_detail` 8.758 dòng, `skill_demand` 816 dòng, `skill_dictionary` 83 dòng, `demand_by_role` và `role_opportunity` mỗi bảng 15 dòng. Lấy `snapshot_id` và `snapshot_date` trong marker rồi chạy trên Athena; số đếm phải bằng `rows` của bảng đó trong marker:
 
 ```sql
 SELECT count(*) AS postings

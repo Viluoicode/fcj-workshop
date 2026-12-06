@@ -6,6 +6,8 @@ chapter: false
 pre: " <b> 5.1.1. </b> "
 ---
 
+When I drew the architecture, the question I kept asking was not which services look modern, but: if a step breaks in the middle of the night, will I know the next morning, and will the data be wrong? Each service below was chosen to answer part of that question.
+
 ![Job Market AWS Pipeline architecture: EventBridge starts Step Functions, which holds a DynamoDB lock and runs Glue ingestion, Bronze to Silver, and Silver to Gold; Gold is stored as Iceberg tables and queried by Athena; a health-monitor Lambda and CloudWatch alarms notify through SNS; a lock-janitor Lambda frees orphaned locks](../../../images/5-Workshop/5.1-JobMarket/architecture.png)
 
 *Architecture as deployed since 25 November 2026, drawn in draw.io with AWS icons. The source file is in the docs/diagrams folder of the repository.*
