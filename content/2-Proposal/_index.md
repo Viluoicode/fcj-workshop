@@ -98,6 +98,7 @@ The infrastructure is written in Terraform with its state stored in S3. CI runs 
 | 19–20 | 02/11 – 13/11 | Full project review, Workshop documentation | Done |
 | 21–22 | 16/11 – 27/11 | Terraform state in S3, lock janitor, Checkov, parallel ingestion, Gold moved to Iceberg and crawler removed, AWS Pricing Calculator estimate saved, console screenshots added | Done |
 | 23 | 30/11 – 04/12 | Re-measure cost without the crawler, update the Workshop to match the running system, final review and submission | Done |
+| 24–25 | 07/12 – 18/12 | Watch the pipeline after submission, relearn VPC, KMS, and secret storage | Done |
 
 ## 8. Budget
 

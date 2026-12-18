@@ -6,11 +6,11 @@ chapter: false
 pre: " <b> 1. </b> "
 ---
 
-This worklog covers 23 weeks of the internship (up to 5 December 2026) in two phases: 12 weeks of theory and 11 weeks of project work.
+This worklog covers 25 weeks of the internship (up to 18 December 2026) in two phases: 12 weeks of theory and 13 weeks of project work. In the last two weeks I watched both running systems and relearned the topics I was still weak in.
 
 **Phase A (Weeks 1-12) - AWS theory and foundations:** structured learning of core AWS services, hands-on labs, and events.
 
-**Phase B (Weeks 13-23) - Projects:** Project 1 (Weeks 13-20, plus hardening in Weeks 21-22) is Job Market AWS Pipeline, the main Workshop; Project 2 (Weeks 21-23) is OnTime Radar (Shipment SLA Service), alongside the close-out of Project 1. Project 1's first prototype was started in late June 2026, before the internship began on 03/07/2026, and its Git commit history reflects that. During Phase B, I re-scoped, redesigned, hardened, and deployed it on AWS using the knowledge from Phase A (Terraform, Bronze/Silver/Gold, Data Quality, Step Functions, monitoring, testing, and documentation).
+**Phase B (Weeks 13-25) - Projects:** Project 1 (Weeks 13-20, plus hardening in Weeks 21-22) is Job Market AWS Pipeline, the main Workshop; Project 2 (Weeks 21-25) is OnTime Radar (Shipment SLA Service), alongside the close-out of Project 1. Project 1's first prototype was started in late June 2026, before the internship began on 03/07/2026, and its Git commit history reflects that. During Phase B, I re-scoped, redesigned, hardened, and deployed it on AWS using the knowledge from Phase A (Terraform, Bronze/Silver/Gold, Data Quality, Step Functions, monitoring, testing, and documentation).
 
 ### Phase A - Theory (Weeks 1-12)
 
@@ -38,7 +38,7 @@ This worklog covers 23 weeks of the internship (up to 5 December 2026) in two ph
 
 **Week 12:** [Containers, ECS, Fargate, and Prove It Day 03](1.12-week12/)
 
-### Phase B - Project (Weeks 13-23)
+### Phase B - Project (Weeks 13-25)
 
 **Week 13:** [Project 1 re-scoping and AWS architecture](1.13-week13/)
 
@@ -61,3 +61,7 @@ This worklog covers 23 weeks of the internship (up to 5 December 2026) in two ph
 **Week 22:** [Iceberg readers and chaos testing](1.22-week22/)
 
 **Week 23:** [Operations, Clean Up rehearsal, and cost re-measured](1.23-week23/)
+
+**Week 24:** [Monitoring, VPC revisited, and a start on KMS](1.24-week24/)
+
+**Week 25:** [Secrets, alarms, SDK v4, and reviewing both projects](1.25-week25/)
