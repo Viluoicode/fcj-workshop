@@ -99,6 +99,7 @@ Hạ tầng được viết bằng Terraform, state lưu trên S3. CI chạy tes
 | 21–22 | 16/11 – 27/11 | Terraform state trên S3, lock janitor, Checkov, lấy dữ liệu song song, chuyển Gold sang Iceberg và bỏ crawler, lưu bản AWS Pricing Calculator, bổ sung ảnh console | Đã xong |
 | 23 | 30/11 – 04/12 | Đo lại chi phí sau khi bỏ crawler, cập nhật Workshop theo hệ thống đang chạy, rà soát lần cuối và nộp bài | Đã xong |
 | 24–25 | 07/12 – 18/12 | Theo dõi pipeline sau khi nộp, tự học lại VPC, KMS và cách lưu secret | Đã xong |
+| 26–27 | 21/12 – 29/12 | Tự học IAM, DynamoDB, Lambda, API Gateway và RDS; tắt lịch chạy để bắt đầu Clean Up | Đã xong |
 
 ## 8. Ngân sách
 
